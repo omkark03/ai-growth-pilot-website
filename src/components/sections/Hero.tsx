@@ -11,7 +11,7 @@ function Title() {
       {before}
       <span className="relative whitespace-nowrap">
         <span className="relative z-10">{hero.titleAccent}</span>
-        <svg aria-hidden viewBox="0 0 300 14" preserveAspectRatio="none" className="absolute -bottom-1 left-0 h-[0.28em] w-full text-accent">
+        <svg aria-hidden viewBox="0 0 300 14" preserveAspectRatio="none" className="absolute -bottom-[0.18em] left-0 h-[0.26em] w-full text-accent">
           <path d="M2 9c60-6 140-8 296-3" stroke="currentColor" strokeWidth="5" strokeLinecap="round" fill="none" />
         </svg>
       </span>

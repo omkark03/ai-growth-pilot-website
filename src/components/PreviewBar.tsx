@@ -14,8 +14,10 @@ export function PreviewBar() {
   const [hidePh, setHidePh] = useState(false);
 
   useEffect(() => {
-    const t = localStorage.getItem("agp-theme");
-    if (t) setTheme(t);
+    // ?theme=premium in the URL wins, then the last choice
+    const q = new URLSearchParams(location.search).get("theme");
+    const t = q || localStorage.getItem("agp-theme");
+    if (t && themes.some((x) => x.id === t)) setTheme(t);
   }, []);
 
   useEffect(() => {
