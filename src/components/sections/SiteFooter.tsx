@@ -3,6 +3,7 @@ import { site } from "@/content/site";
 import { social, routes } from "@/content/links";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { SocialIcon } from "@/components/ui/SocialIcon";
+import { CookieSettingsButton } from "@/components/CookieBar";
 
 /** Footer: big call to action + email box, link columns, social, soft palette glow. */
 export function SiteFooter() {
@@ -76,6 +77,7 @@ export function SiteFooter() {
             <BrandLogo height={26} />
             <span>© {new Date().getFullYear()} AI Growth Pilot. All rights reserved.</span>
           </p>
+          <CookieSettingsButton className="text-ink-2 underline decoration-line underline-offset-4 hover:text-ink" />
         </div>
       </div>
     </footer>

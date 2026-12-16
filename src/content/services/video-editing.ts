@@ -8,18 +8,18 @@ const service: Service = {
   group: "social",
   line: "Short videos and reels, edited to be watched to the end.",
   reel: { title: "Why short video sells", href: defaultReel },
-  intro: "[[Two or three sentences on what video editing is, who it helps and the result a local business can expect.]]",
+  intro: "[[Short videos and reels edited to be watched to the end: hooks, captions, music and your branding. Send us your raw clips and get scroll-stopping videos back.]]",
   includes: ["Reels and shorts", "Captions and subtitles", "Brand intro and outro", "Edits from your raw clips"],
-  forWho: "[[Who this is for: the kind of business and the problem they have before working with us.]]",
+  forWho: "[[Who it's for: Businesses that film on their phones but don't have time to edit.]]",
   steps: [
-    { name: "We look at where you are", body: "[[What we check first and what you get from that review.]]" },
-    { name: "We set it up", body: "[[What we build or change, and how long it takes.]]" },
-    { name: "We run and report", body: "[[What happens every month and how you see results.]]" },
+    { name: "We look at where you are", body: "[[A free review of where you stand today, what competitors are doing and the quickest wins.]]" },
+    { name: "We set it up", body: "[[We set everything up and show you before it goes live. 48-hour turnaround per video.]]" },
+    { name: "We run and report", body: "[[We run it, improve it every month and send a short report in plain words.]]" },
   ],
   faq: [
-    { q: "[[How long before I see results?]]", a: "[[Answer.]]" },
-    { q: "[[How much does it cost?]]", a: "[[Answer.]]" },
-    { q: "[[Do I need a contract?]]", a: "[[Answer.]]" },
+    { q: "[[How long before I see results?]]", a: "[[48-hour turnaround per video. We share early signs in your first monthly report.]]" },
+    { q: "[[How much does it cost?]]", a: "[[From $60 per video (CAD). You get a fixed quote after a free call.]]" },
+    { q: "[[Do I need a contract?]]", a: "[[No long contracts. Monthly services are month to month after the first 3 months.]]" },
   ],
 };
 

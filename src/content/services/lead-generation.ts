@@ -8,18 +8,18 @@ const service: Service = {
   group: "ads-leads",
   line: "A steady flow of enquiries from people ready to buy.",
   reel: { title: "Where local leads really come from", href: defaultReel },
-  intro: "[[Two or three sentences on what lead generation is, who it helps and the result a local business can expect.]]",
+  intro: "[[A steady flow of enquiries from people ready to buy. We build landing pages, run Google and Meta lead campaigns and track every lead to the source and cost.]]",
   includes: ["Google and Meta lead campaigns", "Landing pages built to convert", "Lead tracking", "Cost per lead reporting"],
-  forWho: "[[Who this is for: the kind of business and the problem they have before working with us.]]",
+  forWho: "[[Who it's for: Businesses that need more booked jobs, consultations or quotes every month.]]",
   steps: [
-    { name: "We look at where you are", body: "[[What we check first and what you get from that review.]]" },
-    { name: "We set it up", body: "[[What we build or change, and how long it takes.]]" },
-    { name: "We run and report", body: "[[What happens every month and how you see results.]]" },
+    { name: "We look at where you are", body: "[[A free review of where you stand today, what competitors are doing and the quickest wins.]]" },
+    { name: "We set it up", body: "[[We set everything up and show you before it goes live. First leads in 1 to 2 weeks.]]" },
+    { name: "We run and report", body: "[[We run it, improve it every month and send a short report in plain words.]]" },
   ],
   faq: [
-    { q: "[[How long before I see results?]]", a: "[[Answer.]]" },
-    { q: "[[How much does it cost?]]", a: "[[Answer.]]" },
-    { q: "[[Do I need a contract?]]", a: "[[Answer.]]" },
+    { q: "[[How long before I see results?]]", a: "[[First leads in 1 to 2 weeks. We share early signs in your first monthly report.]]" },
+    { q: "[[How much does it cost?]]", a: "[[From $900 a month + ad spend (CAD). You get a fixed quote after a free call.]]" },
+    { q: "[[Do I need a contract?]]", a: "[[No long contracts. Monthly services are month to month after the first 3 months.]]" },
   ],
 };
 

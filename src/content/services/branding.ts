@@ -8,18 +8,18 @@ const service: Service = {
   group: "brand",
   line: "A name, logo and look people remember.",
   reel: { title: "Why branding matters for small businesses", href: defaultReel },
-  intro: "[[Two or three sentences on what branding is, who it helps and the result a local business can expect.]]",
+  intro: "[[A name, logo and look that people remember and trust. We design your logo, colours, fonts and a simple brand guide, then apply it to cards, signs and social.]]",
   includes: ["Logo and brand mark", "Colours and fonts", "Brand guidelines", "Business cards and stationery"],
-  forWho: "[[Who this is for: the kind of business and the problem they have before working with us.]]",
+  forWho: "[[Who it's for: New businesses, or established ones whose look no longer fits.]]",
   steps: [
-    { name: "We look at where you are", body: "[[What we check first and what you get from that review.]]" },
-    { name: "We set it up", body: "[[What we build or change, and how long it takes.]]" },
-    { name: "We run and report", body: "[[What happens every month and how you see results.]]" },
+    { name: "We look at where you are", body: "[[A free review of where you stand today, what competitors are doing and the quickest wins.]]" },
+    { name: "We set it up", body: "[[We set everything up and show you before it goes live. 3 to 4 weeks.]]" },
+    { name: "We run and report", body: "[[We run it, improve it every month and send a short report in plain words.]]" },
   ],
   faq: [
-    { q: "[[How long before I see results?]]", a: "[[Answer.]]" },
-    { q: "[[How much does it cost?]]", a: "[[Answer.]]" },
-    { q: "[[Do I need a contract?]]", a: "[[Answer.]]" },
+    { q: "[[How long before I see results?]]", a: "[[3 to 4 weeks. We share early signs in your first monthly report.]]" },
+    { q: "[[How much does it cost?]]", a: "[[From $1,800, one time (CAD). You get a fixed quote after a free call.]]" },
+    { q: "[[Do I need a contract?]]", a: "[[No long contracts. Monthly services are month to month after the first 3 months.]]" },
   ],
 };
 

@@ -208,14 +208,14 @@ section[id], [id].anchor { scroll-margin-top: 96px; }
 }
 
 /* Placeholder marker: anything Amit's team must replace */
-.ph {
+/* Highlighted only when the preview bar turns it on, so live pages never show yellow */
+html[data-show-ph] .ph {
   background: color-mix(in oklab, #f5d90a 28%, transparent);
   border-radius: 3px;
   padding-inline: 2px;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
-html[data-hide-ph] .ph { background: none; padding: 0; }
 
 /* ---------------- Motion ---------------- */
 @keyframes marquee { to { transform: translateX(-50%); } }

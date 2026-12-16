@@ -8,18 +8,18 @@ const service: Service = {
   group: "get-found",
   line: "Show up in Google Maps when people nearby search for what you do.",
   reel: { title: "What is Local SEO and why it matters", href: defaultReel },
-  intro: "[[Two or three sentences on what local seo is, who it helps and the result a local business can expect.]]",
+  intro: "[[Local SEO gets your business into the top three results on Google Maps when people nearby search for what you do. We set up and manage your Google Business Profile, build service-area pages and fix your listings across the web.]]",
   includes: ["Google Business Profile set up and managed", "Service-area pages", "Local citations and listings", "Monthly ranking report"],
-  forWho: "[[Who this is for: the kind of business and the problem they have before working with us.]]",
+  forWho: "[[Who it's for: Service businesses and shops that rely on nearby customers and don't show up when people search 'near me'.]]",
   steps: [
-    { name: "We look at where you are", body: "[[What we check first and what you get from that review.]]" },
-    { name: "We set it up", body: "[[What we build or change, and how long it takes.]]" },
-    { name: "We run and report", body: "[[What happens every month and how you see results.]]" },
+    { name: "We look at where you are", body: "[[A free review of where you stand today, what competitors are doing and the quickest wins.]]" },
+    { name: "We set it up", body: "[[We set everything up and show you before it goes live. Most clients see movement in 6 to 12 weeks.]]" },
+    { name: "We run and report", body: "[[We run it, improve it every month and send a short report in plain words.]]" },
   ],
   faq: [
-    { q: "[[How long before I see results?]]", a: "[[Answer.]]" },
-    { q: "[[How much does it cost?]]", a: "[[Answer.]]" },
-    { q: "[[Do I need a contract?]]", a: "[[Answer.]]" },
+    { q: "[[How long before I see results?]]", a: "[[Most clients see movement in 6 to 12 weeks. We share early signs in your first monthly report.]]" },
+    { q: "[[How much does it cost?]]", a: "[[From $750 a month (CAD). You get a fixed quote after a free call.]]" },
+    { q: "[[Do I need a contract?]]", a: "[[No long contracts. Monthly services are month to month after the first 3 months.]]" },
   ],
 };
 

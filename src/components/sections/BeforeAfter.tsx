@@ -1,83 +1,113 @@
 "use client";
 
+/* eslint-disable @next/next/no-img-element */
+
 import { useRef, useState, type PointerEvent } from "react";
 
-/** Old site (dated on purpose). Sizes in cqw so it scales with the frame. */
+const PHOTO = "/images/sample-website-phone.webp";
+
+/** Old site, the way many local sites still look (built ~2016). Sizes in cqw so it scales with the frame. */
 function OldSite() {
   return (
-    <div className="absolute inset-0 bg-[#d8d8d8] font-serif text-[#000]" style={{ fontSize: "1.45cqw" }}>
-      <div className="bg-[#000080] px-[2cqw] py-[1.2cqw] text-center text-[#ffff00]" style={{ fontSize: "2.6cqw", fontFamily: "Times New Roman, serif" }}>
-        ★ Welcome to NORTHLINE PLUMBING &amp; HEATING ★
+    <div className="absolute inset-0 overflow-hidden bg-white text-[#333]" style={{ fontSize: "1.35cqw", fontFamily: "'Open Sans', Arial, sans-serif" }}>
+      <div className="flex items-center justify-between bg-[#222] px-[2.5cqw] py-[1.4cqw] text-[#9d9d9d]">
+        <span className="text-white" style={{ fontSize: "1.9cqw" }}>
+          Northline Plumbing &amp; Heating
+        </span>
+        <span className="flex gap-[1.8cqw]">
+          <span className="text-white">Home</span>
+          <span>About</span>
+          <span>Services</span>
+          <span>Gallery</span>
+          <span>Testimonials</span>
+          <span>Contact</span>
+        </span>
       </div>
-      <div className="flex gap-[1.5cqw] bg-[#c0c0c0] px-[2cqw] py-[0.6cqw] text-[#0000ee] underline">
-        {["Home", "About Us", "Services", "Coupons!!", "Contact Us", "Links"].map((l) => (
-          <span key={l}>{l}</span>
+      {/* carousel */}
+      <div className="relative h-[42%] overflow-hidden">
+        <img src={PHOTO} alt="" className="absolute inset-0 size-full object-cover object-[10%_45%] saturate-[1.35] contrast-[0.9]" />
+        <div className="absolute inset-0 bg-black/35" />
+        <div className="absolute inset-0 grid place-items-center text-center text-white">
+          <div>
+            <p className="font-light" style={{ fontSize: "3.4cqw", textShadow: "0 2px 4px rgba(0,0,0,.6)" }}>
+              Quality Plumbing Services You Can Trust!
+            </p>
+            <span className="mt-[1.5cqw] inline-block rounded-[0.4cqw] bg-[#337ab7] px-[2cqw] py-[0.8cqw]">Read More</span>
+          </div>
+        </div>
+        <span className="absolute left-[2cqw] top-1/2 -translate-y-1/2 text-white/80" style={{ fontSize: "4cqw" }}>‹</span>
+        <span className="absolute right-[2cqw] top-1/2 -translate-y-1/2 text-white/80" style={{ fontSize: "4cqw" }}>›</span>
+        <span className="absolute bottom-[1.2cqw] left-1/2 flex -translate-x-1/2 gap-[0.8cqw]">
+          {[1, 0, 0, 0].map((on, k) => (
+            <i key={k} className={`size-[1cqw] rounded-full border border-white ${on ? "bg-white" : ""}`} />
+          ))}
+        </span>
+      </div>
+      <div className="grid grid-cols-3 gap-[2.5cqw] px-[3cqw] py-[2.5cqw] text-center">
+        {["Residential", "Commercial", "24 Hr Emergency"].map((t) => (
+          <div key={t}>
+            <span className="mx-auto grid size-[5.5cqw] place-items-center rounded-full bg-[#337ab7] text-white" style={{ fontSize: "2.2cqw" }}>
+              ✓
+            </span>
+            <p className="mt-[1cqw] font-semibold" style={{ fontSize: "1.7cqw" }}>
+              {t}
+            </p>
+            <p className="mt-[0.6cqw] text-[#777]">Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.</p>
+            <p className="mt-[0.6cqw] text-[#337ab7]">Learn More »</p>
+          </div>
         ))}
       </div>
-      <div className="grid grid-cols-[1fr_2.2fr] gap-[1.5cqw] p-[2cqw]">
-        <div className="grid content-start gap-[1cqw]">
-          <div className="grid aspect-[4/3] place-items-center border-2 border-[#808080] bg-[#a9b8c9] text-[#333]">[ stock photo ]</div>
-          <div className="border border-[#808080] bg-white p-[1cqw]">Hits: 004817</div>
-          <div className="border border-[#808080] bg-white p-[1cqw] text-[#ff0000]">Best viewed in Internet Explorer</div>
-        </div>
-        <div className="bg-white p-[1.5cqw] leading-tight">
-          <p className="font-bold" style={{ fontSize: "2.2cqw" }}>
-            Family Owned and Operated Since 1987!!!
-          </p>
-          <p className="mt-[1cqw]">
-            We are a full service plumbing company serving the greater area with residential and commercial plumbing services including drains, water heaters, sump pumps, backflow, renovations, emergency service and much more. Please call our office during business hours Monday to Friday 8:30am to 4:30pm for a quote. We accept cash and cheque.
-          </p>
-          <p className="mt-[1cqw] text-[#0000ee] underline">Click here for more information</p>
-          <p className="mt-[1cqw]">Phone: 905-555-0199 &nbsp; Fax: 905-555-0198</p>
-        </div>
-      </div>
+      <div className="absolute inset-x-0 bottom-0 bg-[#f5f5f5] px-[3cqw] py-[1.2cqw] text-[#999]">© 2016 Northline Plumbing &amp; Heating | Call 905-555-0199 | Website by WebPro</div>
     </div>
   );
 }
 
-/** New site: clean, fast, clear actions. */
+/** New site: clear promise, real photo, one-tap actions, proof. */
 function NewSite() {
   return (
-    <div className="absolute inset-0 bg-[#f6f4ef] text-[#14212b]" style={{ fontSize: "1.45cqw" }}>
-      <div className="flex items-center justify-between px-[3cqw] py-[1.8cqw]">
-        <span className="font-display font-bold" style={{ fontSize: "2cqw" }}>
+    <div className="absolute inset-0 overflow-hidden bg-[#f6f4ef] text-[#14212b]" style={{ fontSize: "1.4cqw" }}>
+      <div className="flex items-center justify-between px-[3.5cqw] py-[2cqw]">
+        <span className="font-display font-bold" style={{ fontSize: "2.1cqw" }}>
           Northline <span className="text-[#1f6f8b]">Plumbing</span>
         </span>
-        <span className="flex items-center gap-[2.2cqw] text-[#46525c]">
+        <span className="flex items-center gap-[2.4cqw] text-[#46525c]">
           <span>Services</span>
           <span>Reviews</span>
           <span>Areas</span>
-          <span className="rounded-[0.8cqw] bg-[#14212b] px-[1.6cqw] py-[0.8cqw] text-white">Call 24/7</span>
+          <span className="rounded-[0.9cqw] bg-[#14212b] px-[1.8cqw] py-[0.9cqw] font-semibold text-white">Call 24/7</span>
         </span>
       </div>
-      <div className="mx-[3cqw] grid grid-cols-[1.3fr_1fr] gap-[3cqw] rounded-[1.6cqw] bg-gradient-to-br from-[#16384a] to-[#0f2533] p-[4cqw] text-white">
-        <div>
-          <p className="opacity-70">Mississauga · Brampton · Oakville</p>
-          <p className="mt-[1cqw] font-display font-bold leading-[1.02] tracking-[-0.03em]" style={{ fontSize: "4.6cqw" }}>
-            Leaks fixed today.
-            <br />
-            Not next week.
+      <div className="grid grid-cols-[1.1fr_1fr] gap-[3cqw] px-[3.5cqw]">
+        <div className="pt-[2cqw]">
+          <p className="flex items-center gap-[0.8cqw] text-[#46525c]">
+            <i className="size-[0.9cqw] rounded-full bg-[#1e8e3e]" /> On call now in Mississauga
           </p>
-          <p className="mt-[1.4cqw] max-w-[90%] opacity-80">Licensed plumbers on call 24/7. Upfront prices before we start.</p>
-          <div className="mt-[2.2cqw] flex gap-[1cqw]">
-            <span className="rounded-[0.8cqw] bg-[#f2b33d] px-[2cqw] py-[1cqw] font-bold text-[#14212b]">Call now</span>
-            <span className="rounded-[0.8cqw] border border-white/40 px-[2cqw] py-[1cqw]">Get a quote</span>
+          <p className="mt-[1.4cqw] font-display font-bold leading-[1] tracking-[-0.035em]" style={{ fontSize: "5.4cqw" }}>
+            Leaks fixed today. Not next week.
+          </p>
+          <p className="mt-[1.6cqw] text-[#46525c]" style={{ fontSize: "1.6cqw" }}>
+            Licensed plumbers, upfront prices, and a 2-year guarantee on every job.
+          </p>
+          <div className="mt-[2.4cqw] flex gap-[1.2cqw]">
+            <span className="rounded-[0.9cqw] bg-[#f2b33d] px-[2.4cqw] py-[1.2cqw] font-bold">Call now</span>
+            <span className="rounded-[0.9cqw] border border-[#14212b]/20 bg-white px-[2.4cqw] py-[1.2cqw] font-semibold">Get a quote</span>
+          </div>
+          <div className="mt-[2.6cqw] flex items-center gap-[1.2cqw]">
+            <span className="text-[#f4b400]">★★★★★</span>
+            <span>
+              <b>4.9</b> from 212 Google reviews
+            </span>
           </div>
         </div>
-        <div className="grid content-end gap-[1cqw]">
-          <div className="rounded-[1cqw] bg-white/10 p-[1.5cqw]">
-            <p className="text-[#f2b33d]">★★★★★</p>
-            <p className="mt-[0.4cqw]">4.9 from 212 Google reviews</p>
+        <div className="relative h-[42cqw] overflow-hidden rounded-[2cqw]">
+          <img src={PHOTO} alt="" className="absolute inset-0 size-full object-cover object-[20%_30%]" />
+          <div className="absolute bottom-[1.5cqw] left-[1.5cqw] rounded-[1.2cqw] bg-white/95 px-[1.6cqw] py-[1.2cqw] shadow">
+            <p className="text-[#46525c]">Booked today</p>
+            <p className="font-display font-bold" style={{ fontSize: "2.4cqw" }}>
+              14 jobs
+            </p>
           </div>
-          <div className="rounded-[1cqw] bg-white/10 p-[1.5cqw]">Same-day service · 7 days a week</div>
         </div>
-      </div>
-      <div className="mx-[3cqw] mt-[2cqw] grid grid-cols-4 gap-[1.2cqw]">
-        {["Leaks & bursts", "Drains", "Water heaters", "Sump pumps"].map((s) => (
-          <div key={s} className="rounded-[1cqw] border border-[#e6e1d6] bg-white p-[1.4cqw] font-semibold">
-            {s}
-          </div>
-        ))}
       </div>
     </div>
   );

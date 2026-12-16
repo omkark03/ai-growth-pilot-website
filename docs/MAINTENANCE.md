@@ -18,5 +18,9 @@ Not included: new pages/features/tools, content writing, SEO work, third-party i
 | Products (names, text, pages) | `src/content/products.ts` |
 | Nav and footer | `src/content/site.ts` |
 | Home page text | `src/content/home.ts` |
+| About page | `src/content/about.ts` |
+| Contact page (form options, ways to reach us) | `src/content/contact.ts` |
+| Chat widget text | `src/content/chat.ts` |
+| Privacy, Terms, Cookies, Accessibility text | `src/content/legal.ts` |
 | Colours, radius, fonts | `src/app/globals.css` (tokens), `src/app/layout.tsx` (fonts) |
 | Security headers / CSP (add GA4 domains here) | `next.config.ts` |

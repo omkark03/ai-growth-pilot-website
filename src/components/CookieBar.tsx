@@ -84,3 +84,12 @@ export function CookieBar() {
     </div>
   );
 }
+
+/** Footer link that reopens the cookie choices. */
+export function CookieSettingsButton({ className = "" }: { className?: string }) {
+  return (
+    <button type="button" onClick={() => window.dispatchEvent(new Event("agp-cookie-settings"))} className={className}>
+      Cookie settings
+    </button>
+  );
+}

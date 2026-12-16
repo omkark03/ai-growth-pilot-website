@@ -21,3 +21,12 @@ Two kinds: **review changes** (Omkar's feedback during the build, included) and 
 | R15 | 2026-12-16 | Switching: before/after slider + "we carry over" checklist; steps dropped | Omkar | review change | n/a | Done |
 | R16 | 2026-12-16 | Meet Amit: "A note from Amit" letter, pinned photo, Talk to Amit booking card. Same photo | Omkar | review change | n/a | Done |
 | R17 | 2026-12-16 | Monthly report: email opens into a real-looking report (chart, sources, notes, walkthrough) | Omkar | review change | n/a | Done |
+| R18 | 2026-12-16 | Legal pages built: Privacy, Terms, Cookies, Accessibility (draft text, needs lawyer review) + footer "Cookie settings" | Omkar | review change | n/a | Done |
+| R19 | 2026-12-16 | Dummy data in every placeholder (services, contact, links); yellow highlight only via preview checkbox | Omkar | review change | n/a | Done |
+| R20 | 2026-12-16 | Hero photo fills the first screen, no blank space | Omkar | review change | n/a | Done |
+| R21 | 2026-12-16 | "Sites we've built" renamed "Results for our clients", result line per card | Omkar | review change | n/a | Done |
+| R22 | 2026-12-16 | Dummy products LeadDesk (leads inbox) + ReplyPilot (AI chat), gradient cards with Learn more | Omkar | review change | n/a | Done |
+| R23 | 2026-12-16 | Before/after: old site now 2016 Bootstrap style; new site redesigned | Omkar | review change | n/a | Done |
+| R24 | 2026-12-16 | Nav Services and About open their pages; real About page | Omkar | review change | n/a | Done |
+| R25 | 2026-12-16 | Chat redesigned: branded launcher, one-time teaser, gradient header, quick actions, composer | Omkar | review change | n/a | Done |
+| R26 | 2026-12-16 | Real Contact page (form with validation + success, other ways, next steps). Removed unused planned-page stubs and /ai-chatbot (AI CTA now goes to the AI automation service) | Claude | cleanup | n/a | Done (form sending = TODO server action + email) |

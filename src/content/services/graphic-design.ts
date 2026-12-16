@@ -8,18 +8,18 @@ const service: Service = {
   group: "brand",
   line: "Flyers, menus, posts and signs that look professional.",
   reel: { title: "Good design vs. cheap design", href: defaultReel },
-  intro: "[[Two or three sentences on what graphic design is, who it helps and the result a local business can expect.]]",
+  intro: "[[Professional designs for everything you print and post: social graphics, flyers, menus, signs, banners and ad creatives, all on brand.]]",
   includes: ["Social media graphics", "Flyers and menus", "Signage and banners", "Ad creatives"],
-  forWho: "[[Who this is for: the kind of business and the problem they have before working with us.]]",
+  forWho: "[[Who it's for: Businesses that need a steady supply of good-looking designs.]]",
   steps: [
-    { name: "We look at where you are", body: "[[What we check first and what you get from that review.]]" },
-    { name: "We set it up", body: "[[What we build or change, and how long it takes.]]" },
-    { name: "We run and report", body: "[[What happens every month and how you see results.]]" },
+    { name: "We look at where you are", body: "[[A free review of where you stand today, what competitors are doing and the quickest wins.]]" },
+    { name: "We set it up", body: "[[We set everything up and show you before it goes live. Most designs in 2 to 3 days.]]" },
+    { name: "We run and report", body: "[[We run it, improve it every month and send a short report in plain words.]]" },
   ],
   faq: [
-    { q: "[[How long before I see results?]]", a: "[[Answer.]]" },
-    { q: "[[How much does it cost?]]", a: "[[Answer.]]" },
-    { q: "[[Do I need a contract?]]", a: "[[Answer.]]" },
+    { q: "[[How long before I see results?]]", a: "[[Most designs in 2 to 3 days. We share early signs in your first monthly report.]]" },
+    { q: "[[How much does it cost?]]", a: "[[From $400 a month (CAD). You get a fixed quote after a free call.]]" },
+    { q: "[[Do I need a contract?]]", a: "[[No long contracts. Monthly services are month to month after the first 3 months.]]" },
   ],
 };
 

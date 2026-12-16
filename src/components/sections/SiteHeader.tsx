@@ -46,7 +46,9 @@ export function SiteHeader() {
   }, [open]);
 
   // Close menu after navigation
-  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);

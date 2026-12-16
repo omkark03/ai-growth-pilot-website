@@ -8,18 +8,18 @@ const service: Service = {
   group: "social",
   line: "Local creators who already have your customers' attention.",
   reel: { title: "Do micro-influencers work for local businesses?", href: defaultReel },
-  intro: "[[Two or three sentences on what influencer marketing is, who it helps and the result a local business can expect.]]",
+  intro: "[[We find local creators whose followers are your customers, handle the outreach and briefs, and track what each collaboration brings in.]]",
   includes: ["Creator shortlist in your area", "Outreach and briefs", "Content rights", "Results tracking"],
-  forWho: "[[Who this is for: the kind of business and the problem they have before working with us.]]",
+  forWho: "[[Who it's for: Restaurants, salons, gyms, shops and brands with a visual product.]]",
   steps: [
-    { name: "We look at where you are", body: "[[What we check first and what you get from that review.]]" },
-    { name: "We set it up", body: "[[What we build or change, and how long it takes.]]" },
-    { name: "We run and report", body: "[[What happens every month and how you see results.]]" },
+    { name: "We look at where you are", body: "[[A free review of where you stand today, what competitors are doing and the quickest wins.]]" },
+    { name: "We set it up", body: "[[We set everything up and show you before it goes live. First creators booked in 3 weeks.]]" },
+    { name: "We run and report", body: "[[We run it, improve it every month and send a short report in plain words.]]" },
   ],
   faq: [
-    { q: "[[How long before I see results?]]", a: "[[Answer.]]" },
-    { q: "[[How much does it cost?]]", a: "[[Answer.]]" },
-    { q: "[[Do I need a contract?]]", a: "[[Answer.]]" },
+    { q: "[[How long before I see results?]]", a: "[[First creators booked in 3 weeks. We share early signs in your first monthly report.]]" },
+    { q: "[[How much does it cost?]]", a: "[[From $1,000 per campaign (CAD). You get a fixed quote after a free call.]]" },
+    { q: "[[Do I need a contract?]]", a: "[[No long contracts. Monthly services are month to month after the first 3 months.]]" },
   ],
 };
 

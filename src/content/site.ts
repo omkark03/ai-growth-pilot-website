@@ -6,13 +6,13 @@ export const site = {
   name: "AI Growth Pilot",
   tagline: "Websites and local marketing that bring in real customers.",
 
-  // Nav links scroll to sections on the home page. Products is the one exception:
-  // it opens /products, and its hover menu lists each product (from products.ts).
+  // Services, Products and About open their own pages; Work scrolls to results on the home page.
+  // Products also has a hover menu listing each product (from products.ts).
   nav: [
-    { label: "Services", href: "/#services" },
+    { label: "Services", href: routes.services },
     { label: "Work", href: "/#work" },
     { label: "Products", href: routes.products, menu: "products" },
-    { label: "About", href: "/#about" },
+    { label: "About", href: routes.about },
   ],
   primaryCta: { label: "Book a free call", href: routes.contact },
   secondaryCta: { label: "Check your growth", href: routes.growthCheck },

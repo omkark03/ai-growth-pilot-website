@@ -8,18 +8,18 @@ const service: Service = {
   group: "get-found",
   line: "Helpful articles and pages that answer what your customers ask.",
   reel: { title: "Why content still wins customers", href: defaultReel },
-  intro: "[[Two or three sentences on what content marketing is, who it helps and the result a local business can expect.]]",
+  intro: "[[Helpful articles, guides and pages that answer the exact questions your customers ask before they buy. Every piece is written to rank on Google, show up in AI answers and turn readers into enquiries.]]",
   includes: ["Content plan from real customer questions", "Blog posts and guides", "Service and FAQ pages", "Repurposed for social"],
-  forWho: "[[Who this is for: the kind of business and the problem they have before working with us.]]",
+  forWho: "[[Who it's for: Businesses with expertise to share and customers who research before they call.]]",
   steps: [
-    { name: "We look at where you are", body: "[[What we check first and what you get from that review.]]" },
-    { name: "We set it up", body: "[[What we build or change, and how long it takes.]]" },
-    { name: "We run and report", body: "[[What happens every month and how you see results.]]" },
+    { name: "We look at where you are", body: "[[A free review of where you stand today, what competitors are doing and the quickest wins.]]" },
+    { name: "We set it up", body: "[[We set everything up and show you before it goes live. First pieces live in 2 weeks.]]" },
+    { name: "We run and report", body: "[[We run it, improve it every month and send a short report in plain words.]]" },
   ],
   faq: [
-    { q: "[[How long before I see results?]]", a: "[[Answer.]]" },
-    { q: "[[How much does it cost?]]", a: "[[Answer.]]" },
-    { q: "[[Do I need a contract?]]", a: "[[Answer.]]" },
+    { q: "[[How long before I see results?]]", a: "[[First pieces live in 2 weeks. We share early signs in your first monthly report.]]" },
+    { q: "[[How much does it cost?]]", a: "[[From $600 a month (CAD). You get a fixed quote after a free call.]]" },
+    { q: "[[Do I need a contract?]]", a: "[[No long contracts. Monthly services are month to month after the first 3 months.]]" },
   ],
 };
 

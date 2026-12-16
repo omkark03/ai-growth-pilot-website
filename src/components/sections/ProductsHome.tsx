@@ -19,11 +19,11 @@ export function ProductsHome() {
           </Link>
         </div>
         <ul className="mt-12 grid gap-5 md:grid-cols-2">
-          {products.map((p, i) => (
+          {products.map((p) => (
             <li key={p.slug}>
-              <Link href={productHref(p.slug)} className="group block h-full rounded-xl border border-line bg-surface p-3 transition-shadow duration-300 hover:shadow-lg">
-                <ProductShot index={i} />
-                <div className="flex items-end justify-between gap-4 px-4 pb-4 pt-6">
+              <Link href={productHref(p.slug)} className="group block h-full rounded-xl bg-bg-alt p-3 transition-shadow duration-300 hover:shadow-lg">
+                <ProductShot shot={p.shot} />
+                <div className="px-5 pb-6 pt-7">
                   <div>
                     <h3 className="font-display text-h3 font-semibold">
                       <T>{p.name}</T>
@@ -32,8 +32,8 @@ export function ProductsHome() {
                       <T>{p.line}</T>
                     </p>
                   </div>
-                  <span className="grid size-11 shrink-0 place-items-center rounded-full border border-line transition-transform duration-200 group-hover:translate-x-1">
-                    <Arrow />
+                  <span className="mt-6 inline-flex h-11 items-center gap-2 rounded-md border border-ink/15 px-5 text-small font-semibold transition-colors group-hover:border-ink group-hover:bg-surface">
+                    Learn more <Arrow className="size-3.5 transition-transform group-hover:translate-x-0.5" />
                   </span>
                 </div>
               </Link>

@@ -60,11 +60,11 @@ function HeroCards({ compact = false }: { compact?: boolean }) {
 
 export function Hero() {
   return (
-    <section id="hero" className="pb-6 pt-4 sm:pt-6">
+    <section id="hero" className="pt-3">
       <div className="container-wide">
         <div className="relative overflow-hidden rounded-xl bg-[#1d1813] text-white">
           {/* Photo: full card on desktop, top half on mobile */}
-          <div className="relative aspect-[4/3] sm:aspect-[16/10] lg:absolute lg:inset-0 lg:aspect-auto">
+          <div className="relative aspect-[4/5] sm:aspect-[16/10] lg:absolute lg:inset-0 lg:aspect-auto">
             <Image src={hero.photo.src} alt={hero.photo.alt} fill priority sizes="(min-width: 1440px) 1400px, 100vw" className="object-cover object-[70%_30%]" />
             {/* Fade so white text stays readable on the left */}
             <div aria-hidden className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgb(24_19_14/0.88)_0%,rgb(24_19_14/0.7)_38%,rgb(24_19_14/0)_68%)] lg:block" />
@@ -74,7 +74,8 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="relative grid lg:min-h-[640px] lg:grid-cols-[1.55fr_1fr]">
+          {/* Fills the screen below the header (and a little past it) so there is no gap under the photo */}
+          <div className="relative grid lg:min-h-[max(640px,calc(100svh-84px))] lg:grid-cols-[1.55fr_1fr]">
             <div className="flex flex-col justify-center px-6 pb-10 pt-6 sm:px-12 lg:py-20 lg:pl-16">
               <h1 className="font-display text-h1">
                 <span className="block font-light">{hero.lineLight}</span>

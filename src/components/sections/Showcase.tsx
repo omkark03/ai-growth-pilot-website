@@ -33,6 +33,9 @@ function Card({ item, hidden }: { item: Item; hidden?: boolean }) {
             </div>
             <div className="rounded-lg bg-bg-alt" />
           </div>
+          <p className="border-t border-line px-4 py-3 font-display text-[17px] font-semibold tracking-[-0.01em]">
+            <T>{item.result}</T>
+          </p>
         </div>
         <div className={`mt-3.5 flex items-baseline justify-between gap-3 text-sm ${dark ? "text-brand-ink" : ""}`}>
           <span className="font-semibold">
@@ -70,7 +73,7 @@ export function Showcase() {
     <section id="work" aria-labelledby="work-title" className="scroll-mt-24 py-16 sm:py-24">
       <div className="container-site mb-10 flex flex-wrap items-end justify-between gap-6">
         <SectionHeading id="work-title" strong={showcase.title} quiet={showcase.quiet} />
-        <p className="max-w-xs text-small text-ink-3">Hover to pause. Screenshots of real client sites go here once approved.</p>
+        <p className="max-w-xs text-small text-ink-3">{showcase.note}</p>
       </div>
       <div className="flex flex-col gap-4 [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)]">
         <Row items={showcase.rowA} dur="70s" />

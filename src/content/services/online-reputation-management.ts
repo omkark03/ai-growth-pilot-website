@@ -8,18 +8,18 @@ const service: Service = {
   group: "get-found",
   line: "More good reviews, and a calm reply to every bad one.",
   reel: { title: "How reviews decide who gets the call", href: defaultReel },
-  intro: "[[Two or three sentences on what online reputation management is, who it helps and the result a local business can expect.]]",
+  intro: "[[More five-star reviews, and a calm, professional reply to every review, good or bad. We set up a simple system that asks every happy customer and watches your reputation across Google, Facebook and Yelp.]]",
   includes: ["Review request system", "Replies to every review", "Review monitoring across sites", "Review widgets on your website"],
-  forWho: "[[Who this is for: the kind of business and the problem they have before working with us.]]",
+  forWho: "[[Who it's for: Businesses with few or old reviews, or a bad review that's costing them customers.]]",
   steps: [
-    { name: "We look at where you are", body: "[[What we check first and what you get from that review.]]" },
-    { name: "We set it up", body: "[[What we build or change, and how long it takes.]]" },
-    { name: "We run and report", body: "[[What happens every month and how you see results.]]" },
+    { name: "We look at where you are", body: "[[A free review of where you stand today, what competitors are doing and the quickest wins.]]" },
+    { name: "We set it up", body: "[[We set everything up and show you before it goes live. New reviews in the first week.]]" },
+    { name: "We run and report", body: "[[We run it, improve it every month and send a short report in plain words.]]" },
   ],
   faq: [
-    { q: "[[How long before I see results?]]", a: "[[Answer.]]" },
-    { q: "[[How much does it cost?]]", a: "[[Answer.]]" },
-    { q: "[[Do I need a contract?]]", a: "[[Answer.]]" },
+    { q: "[[How long before I see results?]]", a: "[[New reviews in the first week. We share early signs in your first monthly report.]]" },
+    { q: "[[How much does it cost?]]", a: "[[From $300 a month (CAD). You get a fixed quote after a free call.]]" },
+    { q: "[[Do I need a contract?]]", a: "[[No long contracts. Monthly services are month to month after the first 3 months.]]" },
   ],
 };
 

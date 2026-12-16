@@ -11,7 +11,7 @@ const themes = [
 /** Review-only bar: palette switch + placeholder highlight. Remove before launch. */
 export function PreviewBar() {
   const [theme, setTheme] = useState("neutral");
-  const [hidePh, setHidePh] = useState(false);
+  const [showPh, setShowPh] = useState(false); // off by default; tick the box to see what must be replaced
 
   useEffect(() => {
     // ?theme=premium in the URL wins, then the last choice
@@ -28,8 +28,8 @@ export function PreviewBar() {
   }, [theme]);
 
   useEffect(() => {
-    document.documentElement.toggleAttribute("data-hide-ph", hidePh);
-  }, [hidePh]);
+    document.documentElement.toggleAttribute("data-show-ph", showPh);
+  }, [showPh]);
 
   return (
     <div className="bg-[#111] text-[13px] text-white">
@@ -49,7 +49,7 @@ export function PreviewBar() {
             </button>
           ))}
           <label className="ml-3 flex cursor-pointer items-center gap-1.5 opacity-80">
-            <input type="checkbox" checked={!hidePh} onChange={(e) => setHidePh(!e.target.checked)} />
+            <input type="checkbox" checked={showPh} onChange={(e) => setShowPh(e.target.checked)} />
             Highlight placeholders
           </label>
         </div>

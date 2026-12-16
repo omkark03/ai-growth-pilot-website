@@ -13,9 +13,9 @@ export default function ProductsPage() {
     <div className="container-site py-16 sm:py-24">
       <SectionHeading as="h1" size="h1" strong={c.title} quiet={c.quiet} intro={<T>{c.intro}</T>} />
       <ul className="mt-14 grid gap-16">
-        {products.map((p, i) => (
+        {products.map((p) => (
           <li key={p.slug} className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
-            <ProductShot index={i} />
+            <ProductShot shot={p.shot} />
             <div>
               <h2 className="font-display text-h2 font-semibold">
                 <T>{p.name}</T>

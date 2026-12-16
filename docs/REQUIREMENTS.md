@@ -47,6 +47,8 @@ Each item links to its UX spec section in `UX-SPEC.md` once built.
 - [ ] Replace every yellow `[[placeholder]]` (turn on "Highlight placeholders" in the preview bar to find them)
 - [ ] Real links in `src/content/links.ts` (LinkedIn, Facebook, TikTok, YouTube, WhatsApp, email, Google profile)
 - [ ] Real reel link per service (`src/content/services/*.ts`)
+- [ ] Legal pages (`src/content/legal.ts`) reviewed by a lawyer; real company name and address
+- [ ] Contact form sends email (server action + Resend) and chat connected to the real assistant
 
 ## F. Setup and launch
 - [ ] F1 Deploy on Vercel or Hostinger, Client's account; domain + SSL

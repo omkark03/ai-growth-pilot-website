@@ -39,22 +39,23 @@ export const growthCheck = {
 };
 
 export const work = {
-  title: "Sites we've built.",
-  quiet: "Real businesses, real results.",
-  // Replace with real screenshots (asset R4) in /public/work. Until then: labelled frames.
+  title: "Results for our clients.",
+  quiet: "Real businesses, real numbers.",
+  note: "Hover to pause.",
+  // Dummy results for layout. Replace with real client results and screenshots (asset R4, /public/work).
   rowA: [
-    { name: "[[Dental clinic]]", type: "Website", tone: "tint" },
-    { name: "[[Plumbing company]]", type: "Website + Local SEO", tone: "alt" },
-    { name: "[[Restaurant]]", type: "Website + Google profile", tone: "brand" },
-    { name: "[[Real estate agent]]", type: "Landing page + Ads", tone: "tint" },
-    { name: "[[Hair salon]]", type: "Website + Booking", tone: "alt" },
+    { name: "[[Bright Smile Dental]]", type: "Website", result: "[[+62% calls in 4 months]]", tone: "tint" },
+    { name: "[[Northline Plumbing]]", type: "Website + Local SEO", result: "[[#1 in Maps for 'plumber Mississauga']]", tone: "alt" },
+    { name: "[[Saffron Table]]", type: "Website + Google profile", result: "[[3x online orders]]", tone: "brand" },
+    { name: "[[Priya Shah, Realtor]]", type: "Landing page + Ads", result: "[[48 seller leads in 60 days]]", tone: "tint" },
+    { name: "[[Studio Nine Salon]]", type: "Website + Booking", result: "[[+120 bookings a month]]", tone: "alt" },
   ],
   rowB: [
-    { name: "[[Law firm]]", type: "Website", tone: "alt" },
-    { name: "[[Fitness studio]]", type: "Website + Meta ads", tone: "brand" },
-    { name: "[[HVAC contractor]]", type: "Google Ads", tone: "tint" },
-    { name: "[[Cafe]]", type: "Website + Reviews", tone: "alt" },
-    { name: "[[Auto repair]]", type: "Website + Local SEO", tone: "tint" },
+    { name: "[[Hart & Cole Law]]", type: "Website", result: "[[2x consultation requests]]", tone: "alt" },
+    { name: "[[CoreFit Studio]]", type: "Website + Meta ads", result: "[[$14 per trial sign-up]]", tone: "brand" },
+    { name: "[[ClearAir HVAC]]", type: "Google Ads", result: "[[5.1x return on ad spend]]", tone: "tint" },
+    { name: "[[Harbour & Bean]]", type: "Branding + Reviews", result: "[[4.2 to 4.8 stars]]", tone: "alt" },
+    { name: "[[Lakeview Physio]]", type: "AI follow-up", result: "[[0 missed calls after hours]]", tone: "tint" },
   ],
 };
 
@@ -151,8 +152,8 @@ export const included = {
     subject: "New enquiry: kitchen sink leak",
     time: "9:42 PM",
     fields: [
-      ["Name", "[[Sample: Priya S.]]"],
-      ["Phone", "[[Sample number]]"],
+      ["Name", "[[Priya S.]]"],
+      ["Phone", "[[(416) 555-0148]]"],
       ["Needs", "Leak under kitchen sink, can do tomorrow morning"],
       ["Came from", "Google Maps"],
     ],
@@ -164,7 +165,7 @@ export const assistant = {
   quiet: "answered.",
   intro: "Most enquiries come after hours. Your AI assistant replies in your words, collects the details and hands the lead to you, ready to book.",
   points: ["Answers from your own info, nothing made up", "Hands off to you for anything it can't answer", "Works on your website and WhatsApp"],
-  cta: { label: "See how it works", href: "/ai-chatbot" },
+  cta: { label: "See how it works", href: "/services/ai-automation" },
   chat: [
     { from: "them", text: "Hi, do you do emergency plumbing on weekends?" },
     { from: "bot", text: "Yes, we cover weekends across [[Mississauga and Brampton]]. What's going on?" },
@@ -233,9 +234,9 @@ export const plans = {
   title: "Ways to start.",
   quiet: "Pick one, add more later.",
   items: [
-    { name: "Website", for: "You need a site that brings in work.", points: ["Up to [[6]] pages", "Contact form + auto-reply", "Google-ready setup"], price: "From [[$0,000]]", cta: "Start with a website" },
-    { name: "Website + local growth", for: "You want to show up on Google and Maps.", points: ["Everything in Website", "Google profile setup", "Local SEO for [[3]] areas"], price: "From [[$0,000]] + [[$000]]/mo", cta: "Get found locally", featured: true },
-    { name: "Growth partner", for: "You want one team running it all.", points: ["Website, SEO and ads", "AI follow-up assistant", "Monthly report + call"], price: "From [[$0,000]]/mo", cta: "Talk to us" },
+    { name: "Website", for: "You need a site that brings in work.", points: ["Up to [[6]] pages", "Contact form + auto-reply", "Google-ready setup"], price: "From [[$2,500]]", cta: "Start with a website" },
+    { name: "Website + local growth", for: "You want to show up on Google and Maps.", points: ["Everything in Website", "Google profile setup", "Local SEO for [[3]] areas"], price: "From [[$2,500]] + [[$750]]/mo", cta: "Get found locally", featured: true },
+    { name: "Growth partner", for: "You want one team running it all.", points: ["Website, SEO and ads", "AI follow-up assistant", "Monthly report + call"], price: "From [[$1,500]]/mo", cta: "Talk to us" },
   ],
 };
 

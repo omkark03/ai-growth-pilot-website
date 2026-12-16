@@ -3,9 +3,9 @@
 
 export const contact = {
   email: "[[hello@aigrowthpilot.ca]]",
-  phone: "[[+1 (000) 000-0000]]",
-  phoneHref: "tel:+10000000000", // digits only, used by "call" buttons
-  whatsappHref: "https://wa.me/10000000000", // [[real WhatsApp number]]
+  phone: "[[+1 (416) 555-0123]]",
+  phoneHref: "tel:+14165550123", // digits only, used by "call" buttons
+  whatsappHref: "https://wa.me/14165550123", // [[real WhatsApp number]]
   location: "[[Toronto, ON]]",
   hours: "[[Mon to Fri, 9 to 6 ET]]",
 };
@@ -34,9 +34,9 @@ export const routes = {
   home: "/",
   contact: "/contact",
   book: "/contact#book",
+  meet: "/#about", // home "Talk to Amit" booking card
   services: "/services",
   products: "/products",
   about: "/about",
-  aiChatbot: "/ai-chatbot",
   growthCheck: "/#check",
 };

@@ -8,18 +8,18 @@ const service: Service = {
   group: "get-found",
   line: "Get found on Google and in AI answers like ChatGPT and Gemini.",
   reel: { title: "What are GEO and AEO? SEO for AI search", href: defaultReel },
-  intro: "[[Two or three sentences on what seo, geo, aeo, aio and sxo is, who it helps and the result a local business can expect.]]",
+  intro: "[[Search is changing: people now ask Google, ChatGPT and Gemini for recommendations. We make your site easy for both search engines and AI answers to understand and trust, so you get named in the results and the answers.]]",
   includes: ["Technical SEO fixes", "Content built for Google and AI answers", "Schema and structured data", "Search experience (SXO) improvements"],
-  forWho: "[[Who this is for: the kind of business and the problem they have before working with us.]]",
+  forWho: "[[Who it's for: Businesses that want long-term traffic from Google and to be recommended by AI assistants.]]",
   steps: [
-    { name: "We look at where you are", body: "[[What we check first and what you get from that review.]]" },
-    { name: "We set it up", body: "[[What we build or change, and how long it takes.]]" },
-    { name: "We run and report", body: "[[What happens every month and how you see results.]]" },
+    { name: "We look at where you are", body: "[[A free review of where you stand today, what competitors are doing and the quickest wins.]]" },
+    { name: "We set it up", body: "[[We set everything up and show you before it goes live. 3 to 6 months for steady growth.]]" },
+    { name: "We run and report", body: "[[We run it, improve it every month and send a short report in plain words.]]" },
   ],
   faq: [
-    { q: "[[How long before I see results?]]", a: "[[Answer.]]" },
-    { q: "[[How much does it cost?]]", a: "[[Answer.]]" },
-    { q: "[[Do I need a contract?]]", a: "[[Answer.]]" },
+    { q: "[[How long before I see results?]]", a: "[[3 to 6 months for steady growth. We share early signs in your first monthly report.]]" },
+    { q: "[[How much does it cost?]]", a: "[[From $900 a month (CAD). You get a fixed quote after a free call.]]" },
+    { q: "[[Do I need a contract?]]", a: "[[No long contracts. Monthly services are month to month after the first 3 months.]]" },
   ],
 };
 
