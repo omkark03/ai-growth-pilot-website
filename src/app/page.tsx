@@ -1,6 +1,7 @@
 import { Hero } from "@/components/sections/Hero";
 import { TrustStrip } from "@/components/sections/TrustStrip";
 import { Showcase } from "@/components/sections/Showcase";
+import { Problems } from "@/components/sections/Problems";
 import { SectionPlaceholder } from "@/components/sections/SectionPlaceholder";
 import { homeSections } from "@/content/home";
 
@@ -9,6 +10,7 @@ const built: Record<string, () => React.ReactNode> = {
   hero: () => <Hero />,
   showcase: () => <Showcase />,
   trust: () => <TrustStrip />,
+  problems: () => <Problems />,
 };
 
 export default function HomePage() {

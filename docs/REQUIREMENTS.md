@@ -5,7 +5,7 @@ Status: `[ ]` not started · `[~]` in progress · `[x]` done and Omkar-approved.
 Each item links to its UX spec section in `UX-SPEC.md` once built.
 
 ## A. Main pages (6)
-- [~] A1 Home page, with the free growth tool in the hero
+- [~] A1 Home page (sections 1–5 built), with the free growth tool in the hero
 - [ ] A2 About page (uses Amit's workspace photo)
 - [ ] A3 Services page
 - [ ] A4 Product page

@@ -36,3 +36,13 @@ Every section is specified here before it is built, then tested against it.
 
 ## Home · 4 Trust strip
 - Logos OR 3 numbers (Amit's team picks). Real numbers only; placeholders until then.
+
+## Home · 5 Problems we fix
+- Goal: the visitor recognises their own problem in under 5 seconds and wants the fix.
+- Heading: 2 lines (strong + quiet), centred. One short intro line.
+- 4 problem cards (2×2 desktop, 1 column mobile, 2 columns tablet). Each card: a small drawn "symptom" (our own UI illustration, labelled as illustration for screen readers), problem title, one plain line, and "Our fix" line in brand colour.
+- Cards are **not clickable** → no hover lift, no pointer cursor (no false affordance).
+- Closing row: "Sound familiar?" + text link "Check your score in a minute" → scrolls to the hero tool and focuses the website field.
+- Mobile: illustration above text, card padding 24 px, no horizontal scroll.
+- Motion: none (static section, reads instantly).
+- A11y: section has an h2; each card an h3; illustrations `aria-hidden`, their meaning is in the text.

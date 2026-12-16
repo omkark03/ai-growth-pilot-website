@@ -66,13 +66,46 @@ export const trust = {
   ],
 };
 
+export const problems = {
+  title: "Most local websites look fine.",
+  titleQuiet: "They just don't bring in customers.",
+  intro: "These are the four leaks we see most often. Each one quietly sends customers to a competitor.",
+  items: [
+    {
+      kind: "rank",
+      title: "Nobody finds you on Google",
+      body: "When people nearby search for what you do, you show up on page two, or not at all.",
+      fix: "Local SEO and a fully set-up Google profile.",
+    },
+    {
+      kind: "speed",
+      title: "Visitors leave in seconds",
+      body: "A slow, confusing site on a phone makes people hit back before they read a word.",
+      fix: "A fast, clear website built to get calls.",
+    },
+    {
+      kind: "missed",
+      title: "Leads slip through the cracks",
+      body: "Calls after hours go to voicemail and form messages sit unanswered until the next day.",
+      fix: "Instant replies with an AI assistant and follow-ups.",
+    },
+    {
+      kind: "reviews",
+      title: "Reviews are few and old",
+      body: "A handful of reviews from last year makes a new customer pick the business next door.",
+      fix: "A simple system that asks every happy customer.",
+    },
+  ],
+  closing: { lead: "Sound familiar?", link: "Check your score in a minute", href: "#check" },
+};
+
 // Full planned section list for the Home page (built ones are marked done).
 export const homeSections = [
   { id: "header", name: "Header + menu", done: true },
   { id: "hero", name: "Hero + Check your growth tool", done: true },
   { id: "showcase", name: "Work showcase strip (moving project screenshots)", done: true },
   { id: "trust", name: "Trust strip (logos or numbers)", done: true },
-  { id: "problems", name: "Why local businesses lose customers online", done: false },
+  { id: "problems", name: "Why local businesses lose customers online", done: true },
   { id: "services", name: "Services (website design first, then growth)", done: false },
   { id: "work", name: "Selected work / case studies", done: false },
   { id: "results", name: "What you get (outcomes we track)", done: false },

@@ -50,6 +50,7 @@ export function GrowthCheck() {
               <label className="grid gap-1.5">
                 <span className="text-sm font-medium">{c.fields.website.label}</span>
                 <input
+                  id="website-input"
                   name="website"
                   inputMode="url"
                   autoComplete="url"
