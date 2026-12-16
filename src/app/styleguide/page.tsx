@@ -19,6 +19,7 @@ import {
   WhatsappLogo,
 } from "@phosphor-icons/react/dist/ssr";
 import { Badge } from "@/components/ui/Badge";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { Button, ButtonLink, buttonClass } from "@/components/ui/Button";
 import { FlowDiagram } from "@/components/ui/FlowDiagram";
 import { Input, Select } from "@/components/ui/Field";
@@ -30,6 +31,7 @@ import { FormDemo, LoadingButtonDemo } from "./Demos";
 export const metadata: Metadata = { title: "Design system | AI Growth Pilot", robots: { index: false } };
 
 const nav = [
+  ["logo", "Logo"],
   ["colour", "Colour"],
   ["type", "Type"],
   ["radius", "Radius"],
@@ -152,6 +154,40 @@ export default function Styleguide() {
           ))}
         </nav>
       </header>
+
+      {/* ---------------- Logo ---------------- */}
+      <Block id="logo" title="Logo" quiet="One bird, one per palette.">
+        <div className="grid gap-4 md:grid-cols-3">
+          {palettes.map(([p, name]) => (
+            <div key={p} data-theme={p} className="overflow-hidden rounded-lg border border-line">
+              <div className="grid h-40 place-items-center bg-bg px-6">
+                <BrandLogo height={44} />
+              </div>
+              <div className="grid h-28 place-items-center bg-brand-deep px-6">
+                <BrandLogo tone="dark" height={36} />
+              </div>
+              <p className="border-t border-line bg-surface px-4 py-3 text-tiny text-ink-2">
+                {name}
+                {p === "neutral" ? " · mono stand-in until a palette is picked" : ""}
+              </p>
+            </div>
+          ))}
+        </div>
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
+          <ul className="grid gap-2">
+            <Rule ok>Horizontal lockup in the header (34 px tall), stacked version for big moments.</Rule>
+            <Rule ok>Clear space around it = the height of the “A” in AI.</Rule>
+            <Rule ok>Minimum width 140 px. Below that, use the bird mark alone (favicon, chat avatar).</Rule>
+          </ul>
+          <ul className="grid gap-2">
+            <Rule>Recolouring, stretching, adding shadows or putting it on busy photos.</Rule>
+            <Rule>The dark-background Premium original on light pages: use the light version made from it.</Rule>
+          </ul>
+        </div>
+        <p className="mt-6 max-w-2xl text-small text-ink-2">
+          Files are cut from the two logos Omkar shared (PNG). Ask for SVG versions before launch so they stay sharp at any size.
+        </p>
+      </Block>
 
       {/* ---------------- Colour ---------------- */}
       <Block id="colour" title="Colour" quiet="One file, three palettes.">

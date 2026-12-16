@@ -5,20 +5,12 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { site } from "@/content/site";
 import { ButtonLink } from "@/components/ui/Button";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 
 export function Logo() {
-  // Placeholder wordmark until Amit's logo files arrive (swap for <Image src="/logo.svg" />).
   return (
-    <Link href="/" className="flex items-center gap-2.5" aria-label={`${site.name} home`}>
-      <span aria-hidden className="grid size-9 place-items-center rounded-[10px] bg-brand text-brand-ink">
-        <svg viewBox="0 0 24 24" className="size-5" fill="none">
-          <path d="M4 17l5-5 4 3 7-8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-          <circle cx="20" cy="7" r="1.6" fill="currentColor" />
-        </svg>
-      </span>
-      <span className="font-display text-[19px] font-semibold leading-none tracking-[-0.02em]">
-        AI Growth <span className="text-ink-2">Pilot</span>
-      </span>
+    <Link href="/" className="flex items-center" aria-label={`${site.name} home`}>
+      <BrandLogo height={34} />
     </Link>
   );
 }

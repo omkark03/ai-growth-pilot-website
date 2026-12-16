@@ -27,6 +27,9 @@
   --danger: #b42318;
   --focus: #121211;
 
+  /* ---- Logo shown for this palette (see BrandLogo) ---- */
+  --logo-neutral: block; --logo-premium: none; --logo-coral: none;
+
   /* ---- Radius scale (curved items) ---- */
   --r-xs: 6px;    /* tiny tags, bars */
   --r-sm: 10px;   /* inputs, inset wells */
@@ -69,6 +72,7 @@
   --tint: #e3ebe5;
   --signal: #3f6b5a;
   --focus: #0f3d32;
+  --logo-neutral: none; --logo-premium: block; --logo-coral: none;
 }
 
 /* Coral Mint (shortlisted) */
@@ -88,6 +92,7 @@
   --tint: #ddf7ec;
   --signal: #0f766e;
   --focus: #0f766e;
+  --logo-neutral: none; --logo-premium: none; --logo-coral: block;
 }
 
 /* Map tokens to Tailwind utilities */
@@ -178,6 +183,11 @@ p { text-wrap: pretty; }
   border-radius: var(--r-xl);
   box-shadow: var(--sh-lg);
 }
+
+/* Logo switching: each palette shows its own logo file */
+.logo-neutral { display: var(--logo-neutral); }
+.logo-premium { display: var(--logo-premium); }
+.logo-coral { display: var(--logo-coral); }
 
 /* Dotted canvas used behind flow diagrams */
 .dot-grid {
