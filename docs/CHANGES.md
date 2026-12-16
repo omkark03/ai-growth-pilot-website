@@ -30,3 +30,5 @@ Two kinds: **review changes** (Omkar's feedback during the build, included) and 
 | R24 | 2026-12-16 | Nav Services and About open their pages; real About page | Omkar | review change | n/a | Done |
 | R25 | 2026-12-16 | Chat redesigned: branded launcher, one-time teaser, gradient header, quick actions, composer | Omkar | review change | n/a | Done |
 | R26 | 2026-12-16 | Real Contact page (form with validation + success, other ways, next steps). Removed unused planned-page stubs and /ai-chatbot (AI CTA now goes to the AI automation service) | Claude | cleanup | n/a | Done (form sending = TODO server action + email) |
+| R27 | 2026-12-16 | easyAI Growth palette (Amit's blue/navy) added as default with eagle logo; Neutral removed | Omkar | review change | n/a | Done |
+| R28 | 2026-12-16 | Hero: photo replaced by a 3D low-poly eagle + growth arrow (three.js), mouse tilt, scroll flight, particles; lazy-loaded, paused off screen, still frame for reduced motion, logo image if no WebGL | Omkar | review change | n/a | Done |

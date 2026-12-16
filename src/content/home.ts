@@ -5,12 +5,12 @@ export const hero = {
   lineLight: "We help local businesses",
   lineBold: "get found, called and booked.",
   sub: "Websites, Google, ads and AI follow-up from one small team that knows local business in Canada and the US.",
-  photo: { src: "/images/hero-owner.webp", alt: "A bakery owner smiling at a new booking on her phone" },
+  scene: "A 3D origami eagle, our logo, flying upward along a glowing growth arrow",
   call: { lead: "Rather talk?", label: "Book a free call" },
-  // Floating cards on the photo. Illustrative, not real client data.
+  // Floating cards next to the 3D eagle. Illustrative, not real client data.
   cards: {
     missed: { title: "Missed call · 9:42 PM", steps: ["Auto text sent", "Booked for Thu, 3 PM"] },
-    review: { name: "[[Sarah M.]]", text: "[[Best sourdough in the neighbourhood!]]", when: "Just now" },
+    review: { name: "[[Sarah M.]]", text: "[[Found them on Google, booked the same day.]]", when: "Just now" },
     score: { label: "Growth score", from: 64, to: 82 },
   },
 };

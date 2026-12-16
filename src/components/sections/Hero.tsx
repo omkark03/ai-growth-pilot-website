@@ -1,12 +1,12 @@
-import Image from "next/image";
 import { hero } from "@/content/home";
 import { routes } from "@/content/links";
 import { T } from "@/components/ui/T";
 import { Stars } from "@/components/ui/Stars";
 import { PhoneIncoming } from "@phosphor-icons/react/dist/ssr";
 import { GrowthCheck } from "./GrowthCheck";
+import { HeroScene } from "@/components/hero3d/HeroScene";
 
-/** Floating UI cards over the photo. Decorative: the same story is told in text below. */
+/** Floating UI cards next to the eagle. Decorative: the same story is told in text below. */
 function HeroCards({ compact = false }: { compact?: boolean }) {
   const { missed, review, score } = hero.cards;
   const card = `pop-in ${compact ? "w-[13.5rem] p-3 text-[13px]" : "w-[17.5rem] p-4"} rounded-lg bg-surface/95 text-ink shadow-lg backdrop-blur`;
@@ -62,21 +62,23 @@ export function Hero() {
   return (
     <section id="hero" className="pt-3">
       <div className="container-wide">
-        <div className="relative overflow-hidden rounded-xl bg-[#1d1813] text-white">
-          {/* Photo: full card on desktop, top half on mobile */}
-          <div className="relative aspect-[4/5] sm:aspect-[16/10] lg:absolute lg:inset-0 lg:aspect-auto">
-            <Image src={hero.photo.src} alt={hero.photo.alt} fill priority sizes="(min-width: 1440px) 1400px, 100vw" className="object-cover object-[70%_30%]" />
+        <div className="relative overflow-hidden rounded-xl bg-brand-deep text-white">
+          {/* Soft blue/cyan light behind the eagle */}
+          <div aria-hidden className="absolute inset-0 bg-[radial-gradient(60%_70%_at_75%_40%,rgb(0_153_255/0.28),transparent_70%),radial-gradient(40%_50%_at_85%_20%,rgb(0_240_255/0.14),transparent_70%)]" />
+          {/* 3D eagle: whole card on desktop, top block on mobile */}
+          <div className="relative h-[52svh] max-h-[460px] lg:absolute lg:inset-0 lg:h-auto lg:max-h-none">
+            <HeroScene label={hero.scene} />
             {/* Fade so white text stays readable on the left */}
-            <div aria-hidden className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgb(24_19_14/0.88)_0%,rgb(24_19_14/0.7)_38%,rgb(24_19_14/0)_68%)] lg:block" />
-            <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#1d1813] to-transparent lg:hidden" />
+            <div aria-hidden className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(90deg,var(--brand-deep)_0%,rgb(6_20_35/0.75)_34%,transparent_60%)] lg:block" />
+            <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-brand-deep to-transparent lg:hidden" />
             <div className="absolute bottom-4 left-4 lg:hidden">
               <HeroCards compact />
             </div>
           </div>
 
           {/* Fills the screen below the header (and a little past it) so there is no gap under the photo */}
-          <div className="relative grid lg:min-h-[max(640px,calc(100svh-84px))] lg:grid-cols-[1.55fr_1fr]">
-            <div className="flex flex-col justify-center px-6 pb-10 pt-6 sm:px-12 lg:py-20 lg:pl-16">
+          <div className="pointer-events-none relative grid lg:min-h-[max(640px,calc(100svh-84px))] lg:grid-cols-[1.55fr_1fr]">
+            <div className="pointer-events-auto flex flex-col justify-center px-6 pb-10 pt-2 sm:px-12 lg:py-20 lg:pl-16">
               <h1 className="font-display text-h1">
                 <span className="block font-light">{hero.lineLight}</span>
                 <span className="block font-semibold">{hero.lineBold}</span>
