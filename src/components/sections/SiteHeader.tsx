@@ -15,8 +15,8 @@ export function Logo() {
           <circle cx="20" cy="7" r="1.6" fill="currentColor" />
         </svg>
       </span>
-      <span className="font-display text-[19px] leading-none tracking-[-0.01em]">
-        AI Growth <span className="text-accent-text">Pilot</span>
+      <span className="font-display text-[19px] font-semibold leading-none tracking-[-0.02em]">
+        AI Growth <span className="text-ink-2">Pilot</span>
       </span>
     </Link>
   );
@@ -33,41 +33,36 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-  }, [open]);
-
   return (
-    <header
-      className={`sticky top-0 z-40 transition-[background-color,border-color] duration-200 ${
-        scrolled || open ? "border-b border-line bg-bg/90 backdrop-blur-md" : "border-b border-transparent"
-      }`}
-    >
-      <div className="container-site flex h-[72px] items-center justify-between gap-6">
-        <Logo />
+    <header className="sticky top-0 z-40 pt-3 sm:pt-4">
+      <div className="container-site flex items-center justify-between gap-4">
+        <div className={`rounded-full px-2 py-1.5 transition-colors ${scrolled ? "bg-bg/85 backdrop-blur-md" : ""}`}>
+          <Logo />
+        </div>
 
-        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+        {/* Floating pill nav */}
+        <nav
+          aria-label="Main"
+          className="hidden items-center gap-1 rounded-full bg-ink p-1.5 text-bg shadow-[0_16px_40px_-18px_rgb(0_0_0/0.55)] lg:flex"
+        >
           {site.nav.map((l) => (
             <Link
               key={l.href}
               href={l.href}
-              className="rounded-full px-3.5 py-2 text-[15px] text-ink-2 transition-colors hover:bg-tint hover:text-ink"
+              className="rounded-full px-4 py-2.5 text-[15px] font-medium text-bg/80 transition-colors hover:bg-bg/12 hover:text-bg"
             >
               {l.label}
             </Link>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-2 lg:flex">
-          <ButtonLink href={site.secondaryCta.href} variant="ghost" className="px-3">
-            {site.secondaryCta.label}
-          </ButtonLink>
+        <div className="hidden lg:block">
           <ButtonLink href={site.primaryCta.href}>{site.primaryCta.label}</ButtonLink>
         </div>
 
         <button
           type="button"
-          className="grid size-11 place-items-center rounded-full border border-line bg-surface lg:hidden"
+          className="grid size-12 place-items-center rounded-full bg-ink text-bg lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -77,26 +72,26 @@ export function SiteHeader() {
             {open ? (
               <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
             ) : (
-              <path d="M4 8h16M4 16h16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+              <path d="M4 9h16M4 15h16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
             )}
           </svg>
         </button>
       </div>
 
       {open && (
-        <div id="mobile-menu" className="h-[calc(100dvh-72px)] overflow-y-auto border-t border-line bg-bg lg:hidden">
-          <nav aria-label="Mobile" className="container-site flex flex-col py-4">
+        <div id="mobile-menu" className="container-site mt-3 lg:hidden">
+          <nav aria-label="Mobile" className="panel flex flex-col p-5">
             {site.nav.map((l) => (
               <Link
                 key={l.href}
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="border-b border-line py-4 font-display text-2xl"
+                className="border-b border-line py-3.5 font-display text-2xl font-semibold last-of-type:border-0"
               >
                 {l.label}
               </Link>
             ))}
-            <div className="mt-6 flex flex-col gap-3">
+            <div className="mt-4 flex flex-col gap-3">
               <ButtonLink href={site.primaryCta.href} onClick={() => setOpen(false)}>
                 {site.primaryCta.label}
               </ButtonLink>

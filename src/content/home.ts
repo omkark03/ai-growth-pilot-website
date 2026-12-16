@@ -2,13 +2,13 @@
 // [[...]] = placeholder to be replaced with real info.
 
 export const hero = {
-  eyebrow: "Websites + local marketing for businesses in Canada and the US",
-  title: "Your website should bring you customers, not just look nice.",
-  titleAccent: "bring you customers",
-  sub: "We design fast, clear websites and run the Google, reviews and ads work around them, so more people find you, trust you and get in touch.",
+  badge: "Taking new clients for [[January 2027]]",
+  // Three headline lines: strong, brand colour, quiet
+  lines: ["Websites that win", "local customers.", "Then we keep them coming."],
+  sub: "We design fast, clear websites for local businesses in Canada and the US, then run the Google, reviews and ads work that brings in calls and bookings.",
   ctas: {
     primary: { label: "Book a free call", href: "/contact" },
-    secondary: { label: "See our work", href: "#work" },
+    secondary: { label: "See our work", href: "#showcase" },
   },
   points: ["Website design", "Local SEO + Google profile", "Ads that get calls"],
 };
@@ -36,6 +36,25 @@ export const growthCheck = {
   },
 };
 
+// Work showcase strip under the hero. Replace each with a real project
+// screenshot (1600x1000 JPG/WebP in /public/work) once available.
+export const showcase = {
+  rowA: [
+    { name: "[[Dental clinic]]", type: "Website", tone: "tint" },
+    { name: "[[Plumbing company]]", type: "Website + Local SEO", tone: "alt" },
+    { name: "[[Restaurant]]", type: "Website + Google profile", tone: "brand" },
+    { name: "[[Real estate agent]]", type: "Landing page + Ads", tone: "tint" },
+    { name: "[[Hair salon]]", type: "Website + Booking", tone: "alt" },
+  ],
+  rowB: [
+    { name: "[[Law firm]]", type: "Website", tone: "alt" },
+    { name: "[[Fitness studio]]", type: "Website + Meta ads", tone: "brand" },
+    { name: "[[HVAC contractor]]", type: "Google Ads", tone: "tint" },
+    { name: "[[Cafe]]", type: "Website + Reviews", tone: "alt" },
+    { name: "[[Auto repair]]", type: "Website + Local SEO", tone: "tint" },
+  ],
+};
+
 export const trust = {
   label: "Trusted by local businesses across [[Ontario and the US]]",
   // Replace with real client logos (SVG/PNG, with permission) OR real numbers.
@@ -51,10 +70,11 @@ export const trust = {
 export const homeSections = [
   { id: "header", name: "Header + menu", done: true },
   { id: "hero", name: "Hero + Check your growth tool", done: true },
+  { id: "showcase", name: "Work showcase strip (moving project screenshots)", done: true },
   { id: "trust", name: "Trust strip (logos or numbers)", done: true },
   { id: "problems", name: "Why local businesses lose customers online", done: false },
   { id: "services", name: "Services (website design first, then growth)", done: false },
-  { id: "work", name: "Selected work / portfolio", done: false },
+  { id: "work", name: "Selected work / case studies", done: false },
   { id: "results", name: "What you get (outcomes we track)", done: false },
   { id: "process", name: "How we work (4 steps)", done: false },
   { id: "products", name: "Product highlight", done: false },

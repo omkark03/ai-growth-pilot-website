@@ -9,9 +9,9 @@
 
 :root {
   /* Neutral default (palette not final yet) */
-  --bg: #f6f5f2;          /* page background */
-  --bg-alt: #eeece7;      /* alternate section background */
-  --surface: #ffffff;     /* cards, inputs */
+  --bg: #f2f0eb;          /* page background (warm off-white) */
+  --bg-alt: #e8e5de;      /* alternate section background */
+  --surface: #fbfaf7;     /* cards, panels, inputs */
   --ink: #1b1b1a;         /* main text */
   --ink-2: #5c5b57;       /* secondary text */
   --line: #e0ddd6;        /* borders, dividers */
@@ -23,7 +23,7 @@
   --tint: #e9e7e1;        /* soft highlight background */
   --focus: #121211;
 
-  --radius: 18px;
+  --radius: 28px;
   --radius-sm: 10px;
   --maxw: 1240px;
 }
@@ -32,7 +32,7 @@
 [data-theme="premium"] {
   --bg: #faf9f5;
   --bg-alt: #f1ece2;
-  --surface: #ffffff;
+  --surface: #fdfcf9;
   --ink: #13201b;
   --ink-2: #55615b;
   --line: #e3ddd0;
@@ -77,7 +77,7 @@
   --color-accent-text: var(--accent-text);
   --color-tint: var(--tint);
 
-  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-display: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
 
   --radius-card: var(--radius);
@@ -114,3 +114,18 @@ p { text-wrap: pretty; }
   -webkit-box-decoration-break: clone;
 }
 html[data-hide-ph] .ph { background: none; padding: 0; }
+
+/* Marquee (work showcase). Stops for reduced motion and on hover. */
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee { animation: marquee var(--dur, 60s) linear infinite; }
+.marquee[data-reverse] { animation-direction: reverse; }
+.marquee-wrap:hover .marquee { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .marquee { animation: none; } }
+
+/* Soft panel shadow used by hero panels */
+.panel {
+  background: var(--surface);
+  border: 1px solid color-mix(in oklab, var(--ink) 8%, transparent);
+  border-radius: var(--radius);
+  box-shadow: 0 30px 60px -40px color-mix(in oklab, var(--ink) 35%, transparent);
+}

@@ -1,11 +1,13 @@
 import { Hero } from "@/components/sections/Hero";
 import { TrustStrip } from "@/components/sections/TrustStrip";
+import { Showcase } from "@/components/sections/Showcase";
 import { SectionPlaceholder } from "@/components/sections/SectionPlaceholder";
 import { homeSections } from "@/content/home";
 
 // Built sections, keyed by id. Add each new section here as it is built.
 const built: Record<string, () => React.ReactNode> = {
   hero: () => <Hero />,
+  showcase: () => <Showcase />,
   trust: () => <TrustStrip />,
 };
 

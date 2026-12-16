@@ -18,11 +18,8 @@ export function GrowthCheck() {
   }
 
   return (
-    <div id="check" className="relative scroll-mt-28">
-      {/* offset block behind the card */}
-      <div aria-hidden className="absolute -inset-x-3 -bottom-3 top-6 rounded-[calc(var(--radius)+6px)] bg-tint sm:-right-5 sm:left-5" />
-
-      <div className="relative overflow-hidden rounded-card border border-line bg-surface shadow-[0_24px_60px_-32px_rgb(0_0_0/0.28)]">
+    <div id="check" className="panel flex scroll-mt-28 flex-col p-3 sm:p-4">
+      <div className="flex flex-1 flex-col overflow-hidden rounded-[calc(var(--radius)-10px)] border border-line bg-surface">
         {/* browser-style top bar: hints at "we build websites" */}
         <div className="flex items-center gap-3 border-b border-line bg-bg-alt/60 px-4 py-3">
           <span aria-hidden className="flex gap-1.5">
@@ -35,8 +32,8 @@ export function GrowthCheck() {
           </span>
         </div>
 
-        <div className="p-5 sm:p-7">
-          <h2 className="font-display text-2xl tracking-[-0.01em] sm:text-[28px]">{c.title}</h2>
+        <div className="flex flex-1 flex-col justify-center p-5 sm:p-8">
+          <h2 className="font-display text-[28px] font-semibold tracking-[-0.025em] sm:text-[32px]">{c.title}</h2>
           <p className="mt-1 text-sm text-ink-2">{c.sub}</p>
 
           {state !== "done" ? (
@@ -58,11 +55,24 @@ export function GrowthCheck() {
                 {state !== "loading" && <Arrow />}
               </button>
             </form>
-          ) : (
+          ) : null}
+          {state !== "done" && (
+            <div className="mt-8 border-t border-line pt-5">
+              <p className="text-[13px] text-ink-2">What we check</p>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {c.sample.rows.map((r) => (
+                  <li key={r.label} className="rounded-full bg-bg-alt px-3 py-1.5 text-[13px]">
+                    {r.label}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {state === "done" && (
             <div className="mt-5" aria-live="polite">
               <div className="flex items-end justify-between gap-4">
                 <p className="text-sm text-ink-2">Growth score</p>
-                <p className="font-display text-5xl leading-none tabular-nums">
+                <p className="font-display text-5xl font-semibold leading-none tabular-nums">
                   {c.sample.score}
                   <span className="text-lg text-ink-2">/100</span>
                 </p>

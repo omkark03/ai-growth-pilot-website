@@ -1,38 +1,33 @@
 import { hero } from "@/content/home";
 import { ButtonLink } from "@/components/ui/Button";
 import { Arrow } from "@/components/ui/Arrow";
+import { T } from "@/components/ui/T";
 import { GrowthCheck } from "./GrowthCheck";
 
-/** Splits the title so the accent phrase gets the underline mark. */
-function Title() {
-  const [before, after] = hero.title.split(hero.titleAccent);
-  return (
-    <h1 className="font-display text-[clamp(2.4rem,5.4vw,4.4rem)] leading-[1.04] tracking-[-0.025em]">
-      {before}
-      <span className="relative whitespace-nowrap">
-        <span className="relative z-10">{hero.titleAccent}</span>
-        <svg aria-hidden viewBox="0 0 300 14" preserveAspectRatio="none" className="absolute -bottom-[0.18em] left-0 h-[0.26em] w-full text-accent">
-          <path d="M2 9c60-6 140-8 296-3" stroke="currentColor" strokeWidth="5" strokeLinecap="round" fill="none" />
-        </svg>
-      </span>
-      {after}
-    </h1>
-  );
-}
-
 export function Hero() {
+  const [l1, l2, l3] = hero.lines;
   return (
-    <section id="hero" className="relative overflow-hidden pb-16 pt-10 sm:pb-24 sm:pt-16">
-      <div className="container-site grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
-        <div>
-          <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 text-[13px] text-ink-2">
-            <span aria-hidden className="size-1.5 rounded-full bg-brand" />
-            {hero.eyebrow}
+    <section id="hero" className="pb-10 pt-6 sm:pt-10">
+      <div className="container-site grid gap-4 lg:grid-cols-[1.35fr_1fr] lg:gap-5">
+        {/* Intro panel */}
+        <div className="panel flex flex-col justify-center px-6 py-10 sm:px-12 sm:py-16 lg:min-h-[600px]">
+          <p className="inline-flex w-fit items-center gap-2 rounded-full bg-bg-alt px-3.5 py-1.5 text-[13px] font-medium">
+            <span aria-hidden className="relative flex size-2">
+              <span className="absolute inset-0 animate-ping rounded-full bg-brand opacity-40 motion-reduce:hidden" />
+              <span className="relative size-2 rounded-full bg-brand" />
+            </span>
+            <T>{hero.badge}</T>
           </p>
-          <Title />
-          <p className="mt-6 max-w-[34rem] text-[17px] leading-relaxed text-ink-2 sm:text-lg">{hero.sub}</p>
 
-          <div className="mt-8 flex flex-wrap gap-3">
+          <h1 className="mt-7 font-display text-[clamp(2.5rem,5.6vw,4.6rem)] font-semibold leading-[1.02] tracking-[-0.035em]">
+            <span className="block">{l1}</span>
+            <span className="block text-brand">{l2}</span>
+            <span className="block text-ink-2/45">{l3}</span>
+          </h1>
+
+          <p className="mt-7 max-w-[36rem] text-[17px] leading-relaxed text-ink-2">{hero.sub}</p>
+
+          <div className="mt-9 flex flex-wrap gap-3">
             <ButtonLink href={hero.ctas.primary.href}>
               {hero.ctas.primary.label} <Arrow />
             </ButtonLink>
@@ -41,18 +36,16 @@ export function Hero() {
             </ButtonLink>
           </div>
 
-          <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-2">
+          <ul className="mt-10 flex flex-wrap gap-2 text-[13px] text-ink-2">
             {hero.points.map((p) => (
-              <li key={p} className="flex items-center gap-2">
-                <svg viewBox="0 0 16 16" className="size-4 text-brand" fill="none" aria-hidden>
-                  <path d="M3.5 8.5l3 3 6-7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
+              <li key={p} className="rounded-full border border-line px-3 py-1.5">
                 {p}
               </li>
             ))}
           </ul>
         </div>
 
+        {/* Tool panel */}
         <GrowthCheck />
       </div>
     </section>
