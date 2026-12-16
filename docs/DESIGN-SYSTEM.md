@@ -20,7 +20,7 @@ Not "premium" for its own sake: real photos, real screenshots, real words.
 | signal | live dots in diagrams |
 | success / danger | form states |
 
-Palettes: **Neutral** (default until Amit picks), **Premium Intelligence**, **Coral Mint**. Switch = `data-theme` on `<html>`.
+Palettes: **easyAI Growth** (default; Amit 16 Dec: Ice White #F5F8FA, Ice Grey #DCE4EC, Electric Blue #0099FF, Electric Cyan #00FFFF, Slate Blue #62758A, Midnight Navy #061423, Deep Navy #0A1A2C; light site with a little navy; Electric Blue is never small text, use accent-text #006FBF), **Premium Intelligence**, **Coral Mint**. Neutral removed. Switch = `data-theme` on `<html>`.
 Ratio: ~80% bg + ink, 15% surface + line, 5% brand. One dark band per page at most.
 
 ## Type

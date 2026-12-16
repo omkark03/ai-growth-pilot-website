@@ -3,14 +3,14 @@
 import { useEffect, useState } from "react";
 
 const themes = [
-  { id: "neutral", label: "Neutral" },
+  { id: "growth", label: "easyAI Growth" },
   { id: "premium", label: "Premium Intelligence" },
   { id: "coral", label: "Coral Mint" },
 ];
 
 /** Review-only bar: palette switch + placeholder highlight. Remove before launch. */
 export function PreviewBar() {
-  const [theme, setTheme] = useState("neutral");
+  const [theme, setTheme] = useState("growth");
   const [showPh, setShowPh] = useState(false); // off by default; tick the box to see what must be replaced
 
   useEffect(() => {
@@ -22,7 +22,7 @@ export function PreviewBar() {
 
   useEffect(() => {
     const el = document.documentElement;
-    if (theme === "neutral") el.removeAttribute("data-theme");
+    if (theme === "growth") el.removeAttribute("data-theme");
     else el.setAttribute("data-theme", theme);
     localStorage.setItem("agp-theme", theme);
   }, [theme]);

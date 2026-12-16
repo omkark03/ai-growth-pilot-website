@@ -21,7 +21,7 @@ function Mark({ className = "size-7" }: { className?: string }) {
     <>
       <img src="/brand/mark-premium.png" alt="" className={`logo-premium ${className}`} />
       <img src="/brand/mark-coral.png" alt="" className={`logo-coral ${className}`} />
-      <img src="/brand/mark-neutral.png" alt="" className={`logo-neutral ${className}`} />
+      <img src="/brand/mark-growth.png" alt="" className={`logo-growth ${className}`} />
     </>
   );
 }

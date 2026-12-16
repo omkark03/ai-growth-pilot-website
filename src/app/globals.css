@@ -7,28 +7,28 @@
    Full documentation: docs/DESIGN-SYSTEM.md and the /styleguide page.
    ========================================================================== */
 
-:root, [data-theme="neutral"] {
-  /* ---- Colour: neutral default (palette not final) ---- */
-  --bg: #f2f0eb;          /* page background, warm off-white */
-  --bg-alt: #e8e5de;      /* alternate band, inset wells */
-  --surface: #fbfaf7;     /* cards, panels, inputs */
-  --ink: #1b1b1a;         /* headings, main text */
-  --ink-2: #5c5b57;       /* body copy, secondary text */
-  --ink-3: #8f8d87;       /* quiet text, quiet headline lines, captions */
-  --line: #e0ddd6;        /* borders, dividers, connectors */
-  --brand: #2b2b29;       /* primary buttons, key highlights */
+:root, [data-theme="growth"] {
+  /* ---- Colour: easyAI Growth (Amit's blue/navy palette, default). Light site, a little navy ---- */
+  --bg: #f5f8fa;          /* Ice White: page background */
+  --bg-alt: #eaf0f5;      /* alternate band, inset wells */
+  --surface: #ffffff;     /* cards, panels, inputs */
+  --ink: #0a1a2c;         /* Deep Navy: headings, main text */
+  --ink-2: #44576c;       /* body copy, secondary text */
+  --ink-3: #5a6d82;       /* Slate Blue, darkened to pass 4.5:1 for small text */
+  --line: #dce4ec;        /* Ice Grey: borders, dividers */
+  --brand: #0a1a2c;       /* Deep Navy: primary buttons, dark panels */
   --brand-ink: #ffffff;   /* text on brand */
-  --brand-deep: #121211;  /* hover on brand, dark panels */
-  --accent: #b9b6ad;      /* decorative accent (shapes, underline) */
-  --accent-text: #55534d; /* accent safe for small text */
-  --tint: #e9e7e1;        /* soft highlight background */
-  --signal: #2f80ed;      /* live dots in flow diagrams */
+  --brand-deep: #061423;  /* Midnight Navy: hover on brand, darkest panels */
+  --accent: #0099ff;      /* Electric Blue: highlight buttons, shapes (never small text) */
+  --accent-text: #006fbf; /* blue safe for small text on light */
+  --tint: #e0f1ff;        /* soft blue highlight background */
+  --signal: #0099ff;      /* live dots in flow diagrams */
   --success: #1f7a4d;
   --danger: #b42318;
-  --focus: #121211;
+  --focus: #006fbf;
 
   /* ---- Logo shown for this palette (see BrandLogo) ---- */
-  --logo-neutral: block; --logo-premium: none; --logo-coral: none;
+  --logo-growth: block; --logo-premium: none; --logo-coral: none;
 
   /* ---- Radius scale (curved items) ---- */
   --r-xs: 6px;    /* tiny tags, bars */
@@ -72,7 +72,7 @@
   --tint: #e3ebe5;
   --signal: #3f6b5a;
   --focus: #0f3d32;
-  --logo-neutral: none; --logo-premium: block; --logo-coral: none;
+  --logo-growth: none; --logo-premium: block; --logo-coral: none;
 }
 
 /* Coral Mint (shortlisted) */
@@ -92,7 +92,7 @@
   --tint: #ddf7ec;
   --signal: #0f766e;
   --focus: #0f766e;
-  --logo-neutral: none; --logo-premium: none; --logo-coral: block;
+  --logo-growth: none; --logo-premium: none; --logo-coral: block;
 }
 
 /* Map tokens to Tailwind utilities */
@@ -196,7 +196,7 @@ section[id], [id].anchor { scroll-margin-top: 96px; }
 }
 
 /* Logo switching: each palette shows its own logo file */
-.logo-neutral { display: var(--logo-neutral); }
+.logo-growth { display: var(--logo-growth); }
 .logo-premium { display: var(--logo-premium); }
 .logo-coral { display: var(--logo-coral); }
 

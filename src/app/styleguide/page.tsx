@@ -65,7 +65,7 @@ const colours: [string, string, string][] = [
 ];
 
 const palettes = [
-  ["neutral", "Neutral (now)"],
+  ["growth", "easyAI Growth (Amit, new)"],
   ["premium", "Premium Intelligence"],
   ["coral", "Coral Mint"],
 ];
@@ -168,7 +168,7 @@ export default function Styleguide() {
               </div>
               <p className="border-t border-line bg-surface px-4 py-3 text-tiny text-ink-2">
                 {name}
-                {p === "neutral" ? " · mono stand-in until a palette is picked" : ""}
+                {p === "growth" ? " · eagle logo, default" : ""}
               </p>
             </div>
           ))}
@@ -185,14 +185,14 @@ export default function Styleguide() {
           </ul>
         </div>
         <p className="mt-6 max-w-2xl text-small text-ink-2">
-          Files are cut from the two logos Omkar shared (PNG). Ask for SVG versions before launch so they stay sharp at any size.
+          Files are cut from the logos shared (PNG): eagle for easyAI Growth, birds for Premium and Coral. Ask for SVG versions before launch so they stay sharp at any size.
         </p>
       </Block>
 
       {/* ---------------- Colour ---------------- */}
       <Block id="colour" title="Colour" quiet="One file, three palettes.">
         <p className="max-w-2xl text-ink-2">
-          All colours are roles, not hex values. The site uses <b className="text-ink">Neutral</b> until Amit picks a palette; switching is one attribute. Rule of
+          All colours are roles, not hex values. Default is <b className="text-ink">easyAI Growth</b> (Amit&apos;s blue/navy); Premium and Coral stay as options. Switching is one attribute. Rule of
           thumb: 80% background and ink, 15% surface and line, 5% brand. Accent is for decoration only.
         </p>
         <div className="mt-8 overflow-x-auto">
