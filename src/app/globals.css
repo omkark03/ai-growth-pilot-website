@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   DESIGN TOKENS: the ONLY place colours live.
+   Components never use hex values; they use these names
+   (bg-bg, bg-surface, text-ink, text-ink-2, bg-brand, text-accent-text ...).
+   To change the palette, edit one block below or add a new [data-theme].
+   ========================================================================== */
+
+:root {
+  /* Neutral default (palette not final yet) */
+  --bg: #f6f5f2;          /* page background */
+  --bg-alt: #eeece7;      /* alternate section background */
+  --surface: #ffffff;     /* cards, inputs */
+  --ink: #1b1b1a;         /* main text */
+  --ink-2: #5c5b57;       /* secondary text */
+  --line: #e0ddd6;        /* borders, dividers */
+  --brand: #2b2b29;       /* primary buttons, key highlights */
+  --brand-ink: #ffffff;   /* text on brand */
+  --brand-deep: #121211;  /* dark panels */
+  --accent: #b9b6ad;      /* decorative accent (shapes, rules) */
+  --accent-text: #55534d; /* accent colour safe for small text */
+  --tint: #e9e7e1;        /* soft highlight background */
+  --focus: #121211;
+
+  --radius: 18px;
+  --radius-sm: 10px;
+  --maxw: 1240px;
+}
+
+/* Premium Intelligence (shortlisted) */
+[data-theme="premium"] {
+  --bg: #faf9f5;
+  --bg-alt: #f1ece2;
+  --surface: #ffffff;
+  --ink: #13201b;
+  --ink-2: #55615b;
+  --line: #e3ddd0;
+  --brand: #0f3d32;
+  --brand-ink: #faf9f5;
+  --brand-deep: #0b2e26;
+  --accent: #c9a96e;
+  --accent-text: #7a5b22;
+  --tint: #e3ebe5;
+  --focus: #0f3d32;
+}
+
+/* Coral Mint (shortlisted) */
+[data-theme="coral"] {
+  --bg: #ffffff;
+  --bg-alt: #fff1e6;
+  --surface: #ffffff;
+  --ink: #14211f;
+  --ink-2: #53605d;
+  --line: #ece3da;
+  --brand: #0f766e;
+  --brand-ink: #ffffff;
+  --brand-deep: #0b4f4a;
+  --accent: #ff6b6b;
+  --accent-text: #c2383a;
+  --tint: #ddf7ec;
+  --focus: #0f766e;
+}
+
+/* Map tokens to Tailwind utilities */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-alt: var(--bg-alt);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-deep: var(--brand-deep);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-tint: var(--tint);
+
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: var(--radius);
+  --radius-field: var(--radius-sm);
+}
+
+/* Base */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+/* Layout helper */
+.container-site {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: clamp(18px, 4vw, 40px);
+}
+
+/* Placeholder marker: anything Amit's team must replace */
+.ph {
+  background: color-mix(in oklab, #f5d90a 28%, transparent);
+  border-radius: 3px;
+  padding-inline: 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+html[data-hide-ph] .ph { background: none; padding: 0; }
