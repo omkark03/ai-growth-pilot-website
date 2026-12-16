@@ -6,3 +6,17 @@ Not included: new pages/features/tools, content writing, SEO work, third-party i
 
 | Date | Requested by | Request | Type (bug / tweak / security / CR) | Time | Status |
 |---|---|---|---|---|---|
+
+## Where to change things (content map)
+
+| To change | Edit this file |
+|---|---|
+| Any link, phone, email, WhatsApp, social profile, Google reviews link | `src/content/links.ts` |
+| Instagram reel for one service | that service's file, `reel.href` |
+| A service's page text | `src/content/services/<service>.ts` (one file per service) |
+| Service groups (home page) | `src/content/services/index.ts` |
+| Products (names, text, pages) | `src/content/products.ts` |
+| Nav and footer | `src/content/site.ts` |
+| Home page text | `src/content/home.ts` |
+| Colours, radius, fonts | `src/app/globals.css` (tokens), `src/app/layout.tsx` (fonts) |
+| Security headers / CSP (add GA4 domains here) | `next.config.ts` |

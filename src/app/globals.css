@@ -176,6 +176,17 @@ p { text-wrap: pretty; }
   padding-inline: var(--gutter);
 }
 
+/* Wider container for full-bleed cards (hero) */
+.container-wide {
+  width: 100%;
+  max-width: 1480px;
+  margin-inline: auto;
+  padding-inline: clamp(12px, 2vw, 24px);
+}
+
+/* Anchor targets clear the sticky header */
+section[id], [id].anchor { scroll-margin-top: 96px; }
+
 /* Panel: the signature surface (hero panels, feature cards) */
 .panel {
   background: var(--surface);
@@ -220,8 +231,43 @@ html[data-hide-ph] .ph { background: none; padding: 0; }
 .reveal { opacity: 0; transform: translateY(16px); transition: opacity var(--t-slow) var(--ease), transform var(--t-slow) var(--ease); transition-delay: var(--delay, 0ms); }
 .reveal.in { opacity: 1; transform: none; }
 
+/* Cards that pop in one by one (hero). Set --d for the delay. */
+@keyframes pop-in { from { opacity: 0; transform: translateY(14px) scale(0.97); } }
+.pop-in { animation: pop-in 0.7s var(--ease) both; animation-delay: var(--d, 0ms); }
+
+/* Draw an SVG line when its parent gets .in (set by Reveal) */
+.draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s var(--ease) 0.2s; }
+.in .draw { stroke-dashoffset: 0; }
+
+/* Checklist ticks appear in order when the list gets .in */
+.tick-in { opacity: 0.25; transition: opacity 0.4s var(--ease); transition-delay: var(--d, 0ms); }
+.tick-in svg { transform: scale(0.4); opacity: 0; transition: transform 0.4s var(--ease), opacity 0.3s; transition-delay: var(--d, 0ms); }
+.in .tick-in { opacity: 1; }
+.in .tick-in svg { transform: none; opacity: 1; }
+
+/* Paper texture for letters and printed things */
+.paper {
+  background-color: #fffdf8;
+  background-image:
+    radial-gradient(circle at 20% 10%, rgb(0 0 0 / 0.025), transparent 40%),
+    radial-gradient(circle at 80% 90%, rgb(0 0 0 / 0.03), transparent 45%);
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .pop-in { animation: none; }
+  .draw { stroke-dashoffset: 0; transition: none; }
+  .tick-in, .tick-in svg { opacity: 1; transform: none; transition: none; }
   .marquee, .pulse-ring { animation: none; }
   .marquee-wrap { overflow-x: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* Signal dot moving down an automation flow */
+@keyframes flow-dot { 0% { top: 1.5rem; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { top: calc(100% - 1.75rem); opacity: 0; } }
+.flow-dot { animation: flow-dot 3.2s var(--ease) infinite; }
+@media (prefers-reduced-motion: reduce) { .flow-dot { animation: none; display: none; } }
+
+/* Report opens out of the email row when revealed */
+.report-open { grid-template-rows: 0fr; transition: grid-template-rows 1s var(--ease) 0.3s; }
+.in .report-open { grid-template-rows: 1fr; }
+@media (prefers-reduced-motion: reduce) { .report-open { grid-template-rows: 1fr; transition: none; } }

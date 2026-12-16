@@ -1,5 +1,35 @@
-import { PlannedPage } from "@/components/PlannedPage";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { products, productsIntro as c, productHref } from "@/content/products";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Arrow } from "@/components/ui/Arrow";
+import { T } from "@/components/ui/T";
+import { ProductShot } from "@/components/ProductShot";
 
-export default function Page() {
-  return <PlannedPage slug="products" />;
+export const metadata: Metadata = { title: "Products | AI Growth Pilot" };
+
+export default function ProductsPage() {
+  return (
+    <div className="container-site py-16 sm:py-24">
+      <SectionHeading as="h1" size="h1" strong={c.title} quiet={c.quiet} intro={<T>{c.intro}</T>} />
+      <ul className="mt-14 grid gap-16">
+        {products.map((p, i) => (
+          <li key={p.slug} className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
+            <ProductShot index={i} />
+            <div>
+              <h2 className="font-display text-h2 font-semibold">
+                <T>{p.name}</T>
+              </h2>
+              <p className="mt-4 text-lead text-ink-2">
+                <T>{p.intro}</T>
+              </p>
+              <Link href={productHref(p.slug)} className="mt-8 inline-flex items-center gap-2 font-semibold underline decoration-line decoration-2 underline-offset-4 hover:decoration-brand">
+                See <T>{p.name}</T> <Arrow />
+              </Link>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
 }

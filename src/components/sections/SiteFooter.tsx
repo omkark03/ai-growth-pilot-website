@@ -1,51 +1,81 @@
 import Link from "next/link";
 import { site } from "@/content/site";
+import { social, routes } from "@/content/links";
 import { BrandLogo } from "@/components/ui/BrandLogo";
-import { T } from "@/components/ui/T";
+import { SocialIcon } from "@/components/ui/SocialIcon";
 
+/** Footer: big call to action + email box, link columns, social, soft palette glow. */
 export function SiteFooter() {
+  const f = site.footer;
   return (
-    <footer className="border-t border-line bg-surface">
-      <div className="container-site grid gap-12 py-16 lg:grid-cols-[1.4fr_2fr]">
-        <div>
-          <BrandLogo height={36} />
-          <p className="mt-5 max-w-sm text-body text-ink-2">{site.tagline}</p>
-          <dl className="mt-6 grid gap-1 text-small">
-            <div className="flex gap-2"><dt className="text-ink-3">Email</dt><dd><T>{site.email}</T></dd></div>
-            <div className="flex gap-2"><dt className="text-ink-3">Phone</dt><dd><T>{site.phone}</T></dd></div>
-            <div className="flex gap-2"><dt className="text-ink-3">Hours</dt><dd><T>{site.hours}</T></dd></div>
-            <div className="flex gap-2"><dt className="text-ink-3">Based in</dt><dd><T>{site.location}</T></dd></div>
-          </dl>
-        </div>
-        <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-3">
-          {site.footer.map((col) => (
-            <div key={col.title}>
-              <p className="text-small font-semibold">{col.title}</p>
-              <ul className="mt-4 grid gap-2.5">
-                {col.links.map(([label, href]) => (
-                  <li key={href}>
-                    <Link href={href} className="text-small text-ink-2 transition-colors hover:text-ink">
-                      {label}
+    <footer className="relative isolate overflow-hidden bg-bg">
+      {/* Soft glow in the palette colours (changes with the theme) */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[70%]">
+        <div className="absolute bottom-[-30%] left-1/2 h-[90%] w-[80%] -translate-x-1/2 rounded-[50%] bg-tint opacity-90 blur-[90px]" />
+        <div className="absolute bottom-[-20%] left-[35%] h-[60%] w-[40%] rounded-[50%] bg-signal opacity-25 blur-[100px]" />
+        <div className="absolute bottom-[-25%] right-[15%] h-[50%] w-[30%] rounded-[50%] bg-accent opacity-25 blur-[100px]" />
+        <div className="absolute inset-0 opacity-[0.18] mix-blend-multiply [background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22160%22><filter id=%22n%22><feTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%222%22/></filter><rect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22 opacity=%220.6%22/></svg>')]" />
+      </div>
+
+      <div className="container-site pb-10 pt-[var(--section)]">
+        <h2 className="font-display text-display font-medium leading-[0.98] tracking-[-0.035em]">
+          <span className="block">{f.title}</span>
+          <span className="block">
+            {f.titleAccent.split(" ").slice(0, -1).join(" ")}{" "}
+            <span className="font-[family-name:var(--font-accent)] font-normal italic tracking-[-0.01em]">{f.titleAccent.split(" ").slice(-1)}</span>
+          </span>
+        </h2>
+
+        {/* Email goes to the contact page, pre-filled. No data is sent from here. */}
+        <form action={routes.contact} method="get" className="mt-10 flex w-full max-w-[32rem] items-center gap-2 rounded-full border border-line bg-surface p-1.5 pl-6 shadow-sm focus-within:border-ink-3">
+          <label htmlFor="footer-email" className="sr-only">
+            Email address
+          </label>
+          <input id="footer-email" name="email" type="email" required maxLength={120} autoComplete="email" placeholder={f.emailPlaceholder} className="h-11 min-w-0 flex-1 bg-transparent text-[16px] placeholder:text-ink-3 focus:outline-none" />
+          <button type="submit" className="h-11 shrink-0 rounded-full bg-ink px-5 text-small font-semibold text-bg transition-opacity hover:opacity-90">
+            {f.emailButton}
+          </button>
+        </form>
+
+        <div className="mt-24 grid gap-12 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto]">
+          {f.columns.map((col) => (
+            <nav key={col.title} aria-label={col.title}>
+              <p className="text-body font-semibold">{col.title}</p>
+              <ul className="mt-5 grid gap-3.5">
+                {col.links.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} className="text-body text-ink-2 transition-colors hover:text-ink">
+                      {l.label}
                     </Link>
                   </li>
                 ))}
               </ul>
-            </div>
+            </nav>
           ))}
-        </nav>
-      </div>
-      <div className="border-t border-line">
-        <div className="container-site flex flex-wrap items-center justify-between gap-4 py-6 text-tiny text-ink-3">
-          <p>© {new Date().getFullYear()} AI Growth Pilot. All rights reserved.</p>
-          <ul className="flex flex-wrap gap-5">
-            {site.social.map((s) => (
-              <li key={s.label}>
-                <a href={s.href} className="transition-colors hover:text-ink">
-                  {s.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <nav aria-label="Social" className="lg:min-w-[12rem]">
+            <p className="text-body font-semibold">Social</p>
+            <ul className="mt-5 grid gap-3.5">
+              {social.map((s) => (
+                <li key={s.id}>
+                  <a
+                    href={s.href}
+                    {...(s.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="inline-flex items-center gap-3 text-body text-ink-2 transition-colors hover:text-ink"
+                  >
+                    <SocialIcon id={s.id} className="size-[18px] text-ink" />
+                    {s.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+
+        <div className="mt-28 flex flex-wrap items-center justify-between gap-4 text-small">
+          <p className="flex items-center gap-3">
+            <BrandLogo height={26} />
+            <span>© {new Date().getFullYear()} AI Growth Pilot. All rights reserved.</span>
+          </p>
         </div>
       </div>
     </footer>

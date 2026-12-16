@@ -4,35 +4,6 @@
 export type Planned = { id: string; name: string; note?: string };
 
 export const pages: Record<string, { title: string; intro: string; sections: Planned[] }> = {
-  services: {
-    title: "Services",
-    intro: "Every service in its own block, website design first, so a visitor knows exactly what they get.",
-    sections: [
-      { id: "s-hero", name: "Hero: headline, intro, book-a-call button" },
-      { id: "s-nav", name: "Service jump links (sticky chips)" },
-      { id: "s-web", name: "Website design (lead service): what's included, examples, timeline" },
-      { id: "s-blocks", name: "Growth services: Local SEO + Google profile, Google Ads, Meta Ads, Reviews, Social, AI follow-up" },
-      { id: "s-why", name: "Why us (3-4 real differences)" },
-      { id: "s-process", name: "Our process (4 steps)" },
-      { id: "s-packages", name: "Ways to start (packages / starting prices, optional)" },
-      { id: "s-faq", name: "FAQ (contracts, timelines, reporting)" },
-      { id: "s-cta", name: "Call to action" },
-    ],
-  },
-  products: {
-    title: "Product",
-    intro: "Launch page for Amit's product (name and details to come).",
-    sections: [
-      { id: "p-hero", name: "Hero: product name, promise, screenshot, demo/waitlist button" },
-      { id: "p-problem", name: "The problem it solves" },
-      { id: "p-features", name: "Features (4-6)" },
-      { id: "p-how", name: "How it works (3 steps)" },
-      { id: "p-who", name: "Who it's for" },
-      { id: "p-pricing", name: "Pricing (optional)" },
-      { id: "p-faq", name: "FAQ" },
-      { id: "p-form", name: "Waitlist / demo form" },
-    ],
-  },
   "ai-chatbot": {
     title: "AI Assistant",
     intro: "Meet the site's AI assistant, and sell AI chat as a service to local businesses.",

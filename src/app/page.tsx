@@ -2,6 +2,7 @@ import { Hero } from "@/components/sections/Hero";
 import { Showcase } from "@/components/sections/Showcase";
 import { Problems } from "@/components/sections/Problems";
 import { Services } from "@/components/sections/Services";
+import { ProductsHome } from "@/components/sections/ProductsHome";
 import { Journey } from "@/components/sections/Journey";
 import { Included } from "@/components/sections/Included";
 import { Assistant } from "@/components/sections/Assistant";
@@ -11,10 +12,10 @@ import { Switching } from "@/components/sections/Switching";
 import { Plans } from "@/components/sections/Plans";
 import { Meet } from "@/components/sections/Meet";
 import { Faq } from "@/components/sections/Faq";
-import { FinalCta } from "@/components/sections/FinalCta";
 
-// Home page = Leadbox-style story: promise → work → problems → services → how it works →
-// what's included → AI follow-up → reporting → reviews → switching → plans → founder → FAQ → CTA.
+// Home page = Leadbox-style story: promise → work → problems → services → products → how it works →
+// what's included → AI follow-up → reporting → reviews → switching → plans → founder → FAQ.
+// The closing call to action lives in the footer.
 export default function HomePage() {
   return (
     <>
@@ -22,6 +23,7 @@ export default function HomePage() {
       <Showcase />
       <Problems />
       <Services />
+      <ProductsHome />
       <Journey />
       <Included />
       <Assistant />
@@ -31,7 +33,6 @@ export default function HomePage() {
       <Plans />
       <Meet />
       <Faq />
-      <FinalCta />
     </>
   );
 }

@@ -29,8 +29,3 @@ export function InlineList({ items, className = "" }: { items: ReactNode[]; clas
     </ul>
   );
 }
-
-/** @deprecated kept so old imports compile; renders a Label. */
-export function Badge({ tone, children }: { tone?: string; children: ReactNode }) {
-  return <Label kind={tone === "live" ? "status" : "plain"}>{children}</Label>;
-}

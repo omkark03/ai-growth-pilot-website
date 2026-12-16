@@ -42,6 +42,16 @@ Paste each prompt as is. Ask for landscape 3:2 unless noted.
 **P8 · Social share image** (link previews) · `og.jpg` · 1200×630
 > We will build this in code from the brand kit. Nothing to generate.
 
+## Received and used (16 Dec)
+
+| Id | What | File in site | Notes |
+|---|---|---|---|
+| H1 | Hero photo: bakery owner with phone (ChatGPT) | `public/images/hero-owner.webp` | 1672px wide. A ~3000px version would be sharper on big screens |
+| S1 | Plumber's hand holding green-screen phone (ChatGPT) | `public/images/sample-website-phone.webp` | Sample plumber site composited onto the screen (`/mnt/project-files/agp-website-assets/comp.py`) |
+| S2 | Café flat lay, blank paper items (ChatGPT) | `public/images/sample-brand-flatlay.webp` | Sample "Harbour & Bean" logo printed on with `cafe.py` |
+
+Originals live in `/mnt/project-files/agp-website-assets/` (not in the repo).
+
 ## Drawn in code (nothing needed)
 Flow diagrams (how it works, lead journey, AI assistant hand-off), mini UI symptoms (ranking, speed, missed call, reviews),
 device frames for screenshots, icons (Phosphor).

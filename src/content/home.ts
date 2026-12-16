@@ -2,13 +2,17 @@
 // [[...]] = placeholder to be replaced with real info (shows yellow in preview).
 
 export const hero = {
-  status: "Taking new clients for [[January 2027]]",
   lineLight: "We help local businesses",
   lineBold: "get found, called and booked.",
-  sub: "Websites, Google, ads and AI follow-up from one small team that knows local business in Canada and the US. Every piece is built to work with the others, starting with your website.",
-  primary: { label: "Book a free call", href: "/contact" },
-  phone: { label: "or call [[+1 (000) 000-0000]]", href: "tel:+10000000000" },
-  proof: ["Canadian-owned", "Websites + marketing under one roof", "Reply within [[one business day]]"],
+  sub: "Websites, Google, ads and AI follow-up from one small team that knows local business in Canada and the US.",
+  photo: { src: "/images/hero-owner.webp", alt: "A bakery owner smiling at a new booking on her phone" },
+  call: { lead: "Rather talk?", label: "Book a free call" },
+  // Floating cards on the photo. Illustrative, not real client data.
+  cards: {
+    missed: { title: "Missed call · 9:42 PM", steps: ["Auto text sent", "Booked for Thu, 3 PM"] },
+    review: { name: "[[Sarah M.]]", text: "[[Best sourdough in the neighbourhood!]]", when: "Just now" },
+    score: { label: "Growth score", from: 64, to: 82 },
+  },
 };
 
 export const growthCheck = {
@@ -55,58 +59,64 @@ export const work = {
 };
 
 export const problems = {
-  title: "Most local websites look fine.",
-  titleQuiet: "They just don't bring in customers.",
-  intro: "These are the four leaks we see most often. Each one quietly sends customers to a competitor.",
-  items: [
+  title: "A day of lost customers.",
+  titleQuiet: "Most owners never see it happen.",
+  intro: "One ordinary day for a local business, and every place a customer quietly slipped away.",
+  // kind decides which phone screen is drawn next to the moment
+  moments: [
     {
-      kind: "rank",
-      title: "Nobody finds you on Google",
-      body: "When people nearby search for what you do, you show up on page two, or not at all.",
-      fix: "Local SEO and a fully set-up Google profile.",
+      time: "9:10 AM",
+      kind: "search",
+      title: "Someone nearby searches for you",
+      body: "\"Plumber near me.\" Three competitors show up in Maps. You're on page two.",
+      fix: "Local SEO and a fully set-up Google profile put you in the top three.",
     },
     {
-      kind: "speed",
-      title: "Visitors leave in seconds",
-      body: "A slow, confusing site on a phone makes people hit back before they read a word.",
-      fix: "A fast, clear website built to get calls.",
+      time: "11:30 AM",
+      kind: "slow",
+      title: "A visitor opens your site on their phone",
+      body: "Six seconds of white screen. They hit back before your page even loads.",
+      fix: "A fast, clear website that loads in under 2 seconds.",
     },
     {
+      time: "9:42 PM",
       kind: "missed",
-      title: "Leads slip through the cracks",
-      body: "Calls after hours go to voicemail and form messages sit unanswered until the next day.",
-      fix: "Instant replies with an AI assistant and follow-ups.",
+      title: "A call comes in after hours",
+      body: "It goes to voicemail. Nobody calls back until tomorrow. They've already booked someone else.",
+      fix: "AI follow-up texts them back within a minute, day or night.",
     },
     {
+      time: "Next week",
       kind: "reviews",
-      title: "Reviews are few and old",
-      body: "A handful of reviews from last year makes a new customer pick the business next door.",
-      fix: "A simple system that asks every happy customer.",
+      title: "They compare reviews",
+      body: "You: 3.9 stars, last review 8 months ago. Next door: 4.8 stars and 212 reviews.",
+      fix: "A simple system that asks every happy customer for a review.",
     },
   ],
   closing: { lead: "Sound familiar?", link: "Check your score in a minute", href: "#check" },
 };
 
-export const services = {
+export const servicesHome = {
   title: "Everything you need.",
   quiet: "One team, working together.",
-  intro: "Start with what you need. Every service plugs into your website, so nothing is set up twice.",
-  lead: {
-    id: "websites",
-    name: "Website design",
-    line: "A fast, clear website that turns visitors into calls and bookings.",
-    points: ["Designed for phones first", "Loads in under [[2]] seconds", "Contact form, calls and WhatsApp built in", "Ready for Google from day one"],
-    href: "/services#websites",
-    cta: "See website design",
+  intro: "Real work, by group. Pick a group to see what we'd do for a business like yours.",
+  sampleNote: "Sample project",
+  // One sample business per group (shown next to it). Not real clients.
+  samples: {
+    websites: { business: "Northline Plumbing", place: "Mississauga" },
+    "get-found": { business: "Bright Smile Dental", place: "Oakville" },
+    social: { business: "Studio Nine Salon", place: "Toronto" },
+    "ads-leads": { business: "Priya Shah, Realtor", place: "Brampton" },
+    brand: { business: "Harbour & Bean", place: "Toronto" },
+    ai: { business: "Lakeview Physio", place: "Burlington" },
   },
-  list: [
-    { id: "local-seo", name: "Local SEO + Google profile", line: "Show up when people nearby search for what you do.", href: "/services#local-seo" },
-    { id: "google-ads", name: "Google Ads", line: "Calls from people ready to buy, with every dollar tracked.", href: "/services#google-ads" },
-    { id: "meta-ads", name: "Facebook + Instagram ads", line: "Reach locals before they start searching.", href: "/services#meta-ads" },
-    { id: "reviews", name: "Reviews", line: "A simple way to ask every happy customer for a review.", href: "/services#reviews" },
-    { id: "social", name: "Social media", line: "Regular posts that look like you, not a template.", href: "/services#social" },
-    { id: "ai-follow-up", name: "AI follow-up", line: "Every call and message answered in a minute, day or night.", href: "/ai-chatbot" },
-  ],
+  allLink: "See all services",
+};
+
+export const productsHome = {
+  title: "Our products.",
+  quiet: "Built for local businesses.",
+  allLink: "See all products",
 };
 
 export const journey = {
@@ -166,35 +176,57 @@ export const assistant = {
 export const report = {
   title: "Know what's working.",
   quiet: "Every month, in plain words.",
-  intro: "A short monthly report: what came in, where it came from, and what we'll do next. No jargon, no vanity numbers.",
-  month: "[[Sample month]]",
-  metrics: [
-    { label: "Calls from Google", value: "[[00]]" },
-    { label: "Website enquiries", value: "[[00]]" },
-    { label: "Direction requests", value: "[[00]]" },
-    { label: "New reviews", value: "[[00]]" },
+  intro: "On the first of every month you get a short report: what came in, where it came from, and what we'll do next. No jargon, no vanity numbers.",
+  sampleNote: "Sample report",
+  email: { from: "Amit Parmar", subject: "Your November growth report", file: "growth-report-nov.pdf", date: "Dec 1" },
+  business: "[[Northline Plumbing]]",
+  month: "November 2026",
+  // Calls + enquiries per month (sample data)
+  trend: [
+    { m: "Jun", v: 18 },
+    { m: "Jul", v: 22 },
+    { m: "Aug", v: 27 },
+    { m: "Sep", v: 31 },
+    { m: "Oct", v: 42 },
+    { m: "Nov", v: 49 },
   ],
-  next: "Next month: [[add service-area pages for Brampton and Oakville]].",
+  sources: [
+    { label: "Google Maps", pct: 46 },
+    { label: "Website", pct: 31 },
+    { label: "Ads", pct: 23 },
+  ],
+  did: ["Added service pages for Brampton and Oakville", "Replied to 9 new reviews", "Fixed slow images on the home page"],
+  next: ["Start a Google Ads test for drain cleaning", "Ask last month's 30 customers for reviews", "Add a winter emergency page"],
+  video: "3-min walkthrough from Amit",
 };
 
 export const reviews = {
   title: "What clients say.",
-  quiet: "[[Real reviews go here]]",
+  quiet: "On Google, where it counts.",
+  // Set to false once these are replaced with real Google reviews. While true, a "Sample reviews" note shows.
+  isSample: true,
+  rating: "[[4.9]]",
+  count: "[[37]]",
   items: [
-    { quote: "[[A real quote from a client, up to 40 words, about a result they got.]]", name: "[[Name]]", biz: "[[Business, City]]" },
-    { quote: "[[A real quote from a client, up to 40 words, about working with the team.]]", name: "[[Name]]", biz: "[[Business, City]]" },
-    { quote: "[[A real quote from a client, up to 40 words, about speed or support.]]", name: "[[Name]]", biz: "[[Business, City]]" },
+    { name: "[[Daniel K.]]", meta: "[[Local Guide · 41 reviews]]", when: "[[2 weeks ago]]", text: "[[Our phone actually rings now. We went from page two to the top three in Maps in about three months, and Amit explains everything in plain English.]]" },
+    { name: "[[Meera P.]]", meta: "[[6 reviews]]", when: "[[1 month ago]]", text: "[[New website was live in two weeks. Clean, fast, and customers keep telling us how easy it is to book.]]" },
+    { name: "[[Chris L.]]", meta: "[[Local Guide · 112 reviews]]", when: "[[1 month ago]]", text: "[[The missed-call text back alone paid for itself in the first week.]]" },
+    { name: "[[Aisha R.]]", meta: "[[3 reviews]]", when: "[[2 months ago]]", text: "[[Honest, quick to reply and no long contract. They told us what NOT to spend money on, which I appreciated.]]", reply: "[[Thank you Aisha, it's been a pleasure working with your team!]]" },
+    { name: "[[Tom B.]]", meta: "[[18 reviews]]", when: "[[2 months ago]]", text: "[[Reviews went from 14 to 60-something. Simple system, works every time.]]" },
+    { name: "[[Nadia F.]]", meta: "[[Local Guide · 27 reviews]]", when: "[[3 months ago]]", text: "[[We'd been burned by two agencies before. The monthly report shows exactly where every call came from. Finally feels like a partner.]]" },
+    { name: "[[Ravi S.]]", meta: "[[9 reviews]]", when: "[[3 months ago]]", text: "[[Instagram finally looks like us. Bookings from DMs every week now.]]" },
+    { name: "[[Jen W.]]", meta: "[[4 reviews]]", when: "[[4 months ago]]", text: "[[Professional, fast, and they pick up the phone.]]" },
   ],
 };
 
 export const switching = {
   title: "Switching is easy.",
-  quiet: "We do the heavy lifting.",
-  steps: [
-    { name: "We look at what you have", body: "A free review of your site, Google profile and ads. You keep everything that works." },
-    { name: "We build and move it", body: "New site, same domain and email. We move your content and keep your Google rankings safe." },
-    { name: "You approve, we launch", body: "You see it before it goes live. Launch takes [[about 2 weeks]] from your OK." },
-  ],
+  quiet: "Nothing gets lost.",
+  intro: "Drag to see the difference. We move everything that works and fix what doesn't.",
+  before: "Before",
+  after: "After",
+  checklistTitle: "We carry over",
+  checklist: ["Your domain", "Your email", "Your Google profile", "Your reviews", "Your Google rankings (with redirects)", "All your content"],
 };
 
 export const plans = {
@@ -208,12 +240,25 @@ export const plans = {
 };
 
 export const meet = {
+  kicker: "A note from Amit",
   title: "Partners,",
   quiet: "not vendors.",
-  body: "[[I'm Amit Parmar, founder of AI Growth Pilot in Toronto. I've spent years building technology for businesses, and I started this agency so local owners get the same quality of website and marketing as the big brands, from someone who picks up the phone.]]",
-  name: "Amit Parmar",
-  role: "Founder, AI Growth Pilot",
-  cta: { label: "More about us", href: "/about" },
+  letter: [
+    "[[Hi, I'm Amit.]]",
+    "[[I've spent years building technology for big companies. I started AI Growth Pilot because local owners deserve the same quality of website and marketing, without the agency runaround.]]",
+    "[[When you work with us, you talk to me. Not a ticket system, not a new account manager every month.]]",
+  ],
+  signature: "Amit Parmar",
+  role: "Founder, AI Growth Pilot · Toronto",
+  photo: { src: "/images/amit-workspace.jpg", alt: "Amit Parmar at his desk in Toronto" },
+  booking: {
+    title: "Talk to Amit",
+    meta: "15 min · Free · Video or phone",
+    lead: "Next open slots",
+    slots: ["[[Thu 10:00]]", "[[Thu 14:30]]", "[[Fri 11:00]]"],
+    cta: "Book 15 min",
+  },
+  more: { label: "More about us", href: "/about" },
 };
 
 export const faq = {
@@ -228,17 +273,3 @@ export const faq = {
     { q: "How does the AI assistant know what to say?", a: "It only answers from the information you give us, like your services, hours and prices. Anything else goes straight to you." },
   ],
 };
-
-export const finalCta = {
-  title: "Let's look at your business",
-  quiet: "together.",
-  body: "A free 20-minute call. We'll look at your website and Google profile and tell you the three things we'd fix first.",
-  primary: { label: "Book a free call", href: "/contact" },
-  secondary: { label: "Check your growth", href: "#check" },
-};
-
-// Section order on the Home page (all built)
-export const homeSections = [
-  "hero", "work", "problems", "services", "journey", "included", "assistant", "report",
-  "reviews", "switching", "plans", "meet", "faq", "cta",
-] as const;

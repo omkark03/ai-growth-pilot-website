@@ -1,39 +1,101 @@
+import Image from "next/image";
 import { hero } from "@/content/home";
-import { ButtonLink } from "@/components/ui/Button";
-import { Arrow } from "@/components/ui/Arrow";
-import { T, plain } from "@/components/ui/T";
-import { Label, InlineList } from "@/components/ui/Badge";
+import { routes } from "@/content/links";
+import { T } from "@/components/ui/T";
+import { Stars } from "@/components/ui/Stars";
+import { PhoneIncoming } from "@phosphor-icons/react/dist/ssr";
 import { GrowthCheck } from "./GrowthCheck";
+
+/** Floating UI cards over the photo. Decorative: the same story is told in text below. */
+function HeroCards({ compact = false }: { compact?: boolean }) {
+  const { missed, review, score } = hero.cards;
+  const card = `pop-in ${compact ? "w-[13.5rem] p-3 text-[13px]" : "w-[17.5rem] p-4"} rounded-lg bg-surface/95 text-ink shadow-lg backdrop-blur`;
+  return (
+    <div aria-hidden className="pointer-events-none flex flex-col items-end gap-3">
+      <div className={card} style={{ ["--d" as string]: "500ms" }}>
+        <p className="flex items-center gap-2 text-tiny text-ink-2">
+          <span className="grid size-6 place-items-center rounded-full bg-tint text-brand"><PhoneIncoming className="size-3.5" weight="bold" /></span>
+          {missed.title}
+        </p>
+        <ul className="mt-3 grid gap-2 text-small">
+          {missed.steps.map((s) => (
+            <li key={s} className="flex items-center gap-2.5">
+              <svg viewBox="0 0 16 16" className="size-4 shrink-0 text-success" fill="none">
+                <circle cx="8" cy="8" r="7" fill="currentColor" />
+                <path d="M4.8 8.3l2.1 2.1 4.3-4.6" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              {s}
+            </li>
+          ))}
+        </ul>
+      </div>
+      {!compact && (
+      <div className={`${card} mr-10`} style={{ ["--d" as string]: "900ms" }}>
+        <div className="flex items-center justify-between">
+          <span className="flex items-center gap-2 text-small font-semibold">
+            <span className="grid size-7 place-items-center rounded-full bg-[#5e6ad2] text-[12px] font-semibold text-white">S</span>
+            <T>{review.name}</T>
+          </span>
+          <span className="text-tiny text-ink-3">{review.when}</span>
+        </div>
+        <Stars className="mt-2 size-3.5" />
+        <p className="mt-1.5 text-small text-ink-2">
+          <T>{review.text}</T>
+        </p>
+      </div>
+      )}
+      {!compact && (
+      <div className={`${card} flex w-auto items-center gap-4 px-5`} style={{ ["--d" as string]: "1300ms" }}>
+        <span className="text-small text-ink-2">{score.label}</span>
+        <span className="font-display text-[28px] font-semibold tabular-nums">
+          <span className="text-ink-3 line-through decoration-1">{score.from}</span>
+          <span className="mx-1.5 text-ink-3">→</span>
+          <span className="text-success">{score.to}</span>
+        </span>
+      </div>
+      )}
+    </div>
+  );
+}
 
 export function Hero() {
   return (
-    <section id="hero" className="pb-10 pt-6 sm:pt-10">
-      <div className="container-site grid gap-4 lg:grid-cols-[1.35fr_1fr] lg:gap-5">
-        <div className="panel flex flex-col justify-center px-6 py-10 sm:px-12 sm:py-16 lg:min-h-[620px]">
-          <Label kind="status">
-            <T>{hero.status}</T>
-          </Label>
-
-          <h1 className="mt-7 font-display text-h1">
-            <span className="block font-light">{hero.lineLight}</span>
-            <span className="block font-semibold">{hero.lineBold}</span>
-          </h1>
-
-          <p className="mt-7 max-w-[36rem] text-lead text-ink-2">{hero.sub}</p>
-
-          <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <ButtonLink href={hero.primary.href} size="lg">
-              {hero.primary.label} <Arrow />
-            </ButtonLink>
-            <a href={plain(hero.phone.href)} className="text-[15px] font-semibold underline decoration-line decoration-2 underline-offset-4 transition-colors hover:decoration-brand">
-              <T>{hero.phone.label}</T>
-            </a>
+    <section id="hero" className="pb-6 pt-4 sm:pt-6">
+      <div className="container-wide">
+        <div className="relative overflow-hidden rounded-xl bg-[#1d1813] text-white">
+          {/* Photo: full card on desktop, top half on mobile */}
+          <div className="relative aspect-[4/3] sm:aspect-[16/10] lg:absolute lg:inset-0 lg:aspect-auto">
+            <Image src={hero.photo.src} alt={hero.photo.alt} fill priority sizes="(min-width: 1440px) 1400px, 100vw" className="object-cover object-[70%_30%]" />
+            {/* Fade so white text stays readable on the left */}
+            <div aria-hidden className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgb(24_19_14/0.88)_0%,rgb(24_19_14/0.7)_38%,rgb(24_19_14/0)_68%)] lg:block" />
+            <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#1d1813] to-transparent lg:hidden" />
+            <div className="absolute bottom-4 left-4 lg:hidden">
+              <HeroCards compact />
+            </div>
           </div>
 
-          <InlineList className="mt-10" items={hero.proof.map((p) => <T key={p}>{p}</T>)} />
+          <div className="relative grid lg:min-h-[640px] lg:grid-cols-[1.55fr_1fr]">
+            <div className="flex flex-col justify-center px-6 pb-10 pt-6 sm:px-12 lg:py-20 lg:pl-16">
+              <h1 className="font-display text-h1">
+                <span className="block font-light">{hero.lineLight}</span>
+                <span className="block font-semibold">{hero.lineBold}</span>
+              </h1>
+              <p className="mt-6 max-w-[34rem] text-lead text-white/80">{hero.sub}</p>
+              <div className="mt-9">
+                <GrowthCheck />
+              </div>
+              <p className="mt-6 text-small text-white/75">
+                {hero.call.lead}{" "}
+                <a href={routes.contact} className="font-semibold text-white underline decoration-white/40 decoration-2 underline-offset-4 hover:decoration-white">
+                  {hero.call.label}
+                </a>
+              </p>
+            </div>
+            <div className="hidden items-end justify-end p-10 lg:flex">
+              <HeroCards />
+            </div>
+          </div>
         </div>
-
-        <GrowthCheck />
       </div>
     </section>
   );

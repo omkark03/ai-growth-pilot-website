@@ -41,6 +41,13 @@ Each item links to its UX spec section in `UX-SPEC.md` once built.
 - [ ] E2 Search Console connected + sitemap submitted
 - [ ] E3 Analytics loads only after consent (Consent Mode v2)
 
+## Pre-launch content checks
+
+- [ ] Replace sample reviews with real Google reviews, then set `reviews.isSample = false` (`src/content/home.ts`)
+- [ ] Replace every yellow `[[placeholder]]` (turn on "Highlight placeholders" in the preview bar to find them)
+- [ ] Real links in `src/content/links.ts` (LinkedIn, Facebook, TikTok, YouTube, WhatsApp, email, Google profile)
+- [ ] Real reel link per service (`src/content/services/*.ts`)
+
 ## F. Setup and launch
 - [ ] F1 Deploy on Vercel or Hostinger, Client's account; domain + SSL
 - [ ] F2 Handover: Git repo + short note on editing content and changing the theme

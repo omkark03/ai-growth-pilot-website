@@ -1,25 +1,33 @@
-import { switching } from "@/content/home";
+import { switching as c } from "@/content/home";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { T } from "@/components/ui/T";
+import { Reveal } from "@/components/ui/Reveal";
+import { BeforeAfter } from "./BeforeAfter";
 
 export function Switching() {
   return (
     <section id="switching" aria-labelledby="switching-title" className="py-[var(--section)]">
       <div className="container-site">
-        <SectionHeading id="switching-title" strong={switching.title} quiet={switching.quiet} />
-        <ol className="relative mt-14 grid gap-10 md:grid-cols-3 md:gap-6">
-          {/* connecting line on desktop */}
-          <span aria-hidden className="absolute left-0 right-0 top-[11px] hidden h-px bg-line md:block" />
-          {switching.steps.map((s) => (
-            <li key={s.name} className="relative">
-              <span aria-hidden className="relative z-10 block size-6 rounded-full border-2 border-brand bg-bg" />
-              <h3 className="mt-5 font-display text-h3 font-semibold">{s.name}</h3>
-              <p className="mt-2 max-w-sm text-body text-ink-2">
-                <T>{s.body}</T>
-              </p>
-            </li>
-          ))}
-        </ol>
+        <SectionHeading id="switching-title" strong={c.title} quiet={c.quiet} intro={c.intro} />
+        <div className="mt-14 grid items-center gap-10 lg:grid-cols-[1.6fr_1fr] lg:gap-14">
+          <BeforeAfter before={c.before} after={c.after} />
+          <Reveal>
+            <div className="paper rounded-lg border border-line p-7 shadow-md">
+              <p className="font-display text-h3 font-semibold">{c.checklistTitle}</p>
+              <ul className="mt-5 grid gap-3.5">
+                {c.checklist.map((item, i) => (
+                  <li key={item} className="tick-in flex items-center gap-3 border-b border-dashed border-line pb-3.5 text-body last:border-0 last:pb-0" style={{ ["--d" as string]: `${300 + i * 180}ms` }}>
+                    <span className="grid size-6 shrink-0 place-items-center rounded-full border border-brand">
+                      <svg viewBox="0 0 16 16" className="size-3.5 text-brand" fill="none" aria-hidden>
+                        <path d="M3.5 8.5l3 3 6-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+        </div>
       </div>
     </section>
   );
