@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { site } from "@/content/site";
 import { ButtonLink } from "@/components/ui/Button";
 
@@ -25,6 +26,27 @@ export function Logo() {
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
+  const menuRef = useRef<HTMLElement>(null);
+  const btnRef = useRef<HTMLButtonElement>(null);
+  const isCurrent = (href: string) => href !== "/" && !href.includes("#") && pathname.startsWith(href);
+
+  // Mobile menu: focus first link on open, close on Esc and return focus
+  useEffect(() => {
+    if (!open) return;
+    menuRef.current?.querySelector("a")?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        btnRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  // Close menu after navigation
+  useEffect(() => setOpen(false), [pathname]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -49,7 +71,8 @@ export function SiteHeader() {
             <Link
               key={l.href}
               href={l.href}
-              className="rounded-full px-4 py-2.5 text-[15px] font-medium text-bg/80 transition-colors hover:bg-bg/12 hover:text-bg"
+              aria-current={isCurrent(l.href) ? "page" : undefined}
+              className="rounded-full px-4 py-2.5 text-[15px] font-medium text-bg/80 transition-colors hover:bg-bg/12 hover:text-bg aria-[current=page]:bg-bg/15 aria-[current=page]:text-bg"
             >
               {l.label}
             </Link>
@@ -61,6 +84,7 @@ export function SiteHeader() {
         </div>
 
         <button
+          ref={btnRef}
           type="button"
           className="grid size-12 place-items-center rounded-full bg-ink text-bg lg:hidden"
           aria-expanded={open}
@@ -80,13 +104,14 @@ export function SiteHeader() {
 
       {open && (
         <div id="mobile-menu" className="container-site mt-3 lg:hidden">
-          <nav aria-label="Mobile" className="panel flex flex-col p-5">
+          <nav ref={menuRef} aria-label="Mobile" className="panel flex flex-col p-5">
             {site.nav.map((l) => (
               <Link
                 key={l.href}
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="border-b border-line py-3.5 font-display text-2xl font-semibold last-of-type:border-0"
+                aria-current={isCurrent(l.href) ? "page" : undefined}
+                className="border-b border-line py-3.5 aria-[current=page]:text-brand font-display text-2xl font-semibold last-of-type:border-0"
               >
                 {l.label}
               </Link>

@@ -119,8 +119,8 @@ html[data-hide-ph] .ph { background: none; padding: 0; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 .marquee { animation: marquee var(--dur, 60s) linear infinite; }
 .marquee[data-reverse] { animation-direction: reverse; }
-.marquee-wrap:hover .marquee { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) { .marquee { animation: none; } }
+.marquee-wrap:hover .marquee, .marquee-wrap:focus-within .marquee { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .marquee { animation: none; } .marquee-wrap { overflow-x: auto; } }
 
 /* Soft panel shadow used by hero panels */
 .panel {

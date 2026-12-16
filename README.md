@@ -14,3 +14,10 @@ Next.js 16 (App Router) + TypeScript + Tailwind v4.
 - `src/content/structure.ts`: planned sections for every page.
 - `src/components/sections/`: one file per page section.
 - `src/components/PreviewBar.tsx`: review-only palette switcher. Hide with `NEXT_PUBLIC_PREVIEW_BAR=0`.
+
+## Process
+See `docs/PROCESS.md` (two fixed links, per-section flow, Definition of Done),
+`docs/REQUIREMENTS.md` (Phase 1 checklist), `docs/UX-SPEC.md`, `docs/TEST-LOG.md`,
+`docs/CHANGES.md`, `docs/MAINTENANCE.md`.
+
+Work happens on `dev` (Staging link). `main` (Amit's link) only gets merged after Omkar's OK.

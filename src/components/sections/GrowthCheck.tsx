@@ -9,9 +9,18 @@ const inputCls =
 
 export function GrowthCheck() {
   const [state, setState] = useState<"idle" | "loading" | "done">("idle");
+  const [error, setError] = useState("");
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const site = String(new FormData(e.currentTarget).get("website") || "").trim();
+    // Accept "example.com", "www.example.ca", "https://example.com/page"
+    if (!/^(https?:\/\/)?([\w-]+\.)+[a-z]{2,}(\/\S*)?$/i.test(site)) {
+      setError("Enter a website like yourbusiness.com");
+      e.currentTarget.website.focus();
+      return;
+    }
+    setError("");
     // TODO(phase 1): POST to /api/growth-check and route to /growth-report/[id]
     setState("loading");
     setTimeout(() => setState("done"), 900);
@@ -37,10 +46,24 @@ export function GrowthCheck() {
           <p className="mt-1 text-sm text-ink-2">{c.sub}</p>
 
           {state !== "done" ? (
-            <form onSubmit={onSubmit} className="mt-5 grid gap-3.5">
+            <form noValidate onSubmit={onSubmit} className="mt-5 grid gap-3.5">
               <label className="grid gap-1.5">
                 <span className="text-sm font-medium">{c.fields.website.label}</span>
-                <input required name="website" inputMode="url" autoComplete="url" placeholder={c.fields.website.placeholder} className={inputCls} />
+                <input
+                  name="website"
+                  inputMode="url"
+                  autoComplete="url"
+                  placeholder={c.fields.website.placeholder}
+                  aria-invalid={error ? true : undefined}
+                  aria-describedby={error ? "website-error" : undefined}
+                  onChange={() => error && setError("")}
+                  className={`${inputCls} ${error ? "border-accent-text" : ""}`}
+                />
+                {error && (
+                  <span id="website-error" role="alert" className="text-[13px] font-medium text-accent-text">
+                    {error}
+                  </span>
+                )}
               </label>
               <label className="grid gap-1.5">
                 <span className="text-sm font-medium">{c.fields.gbp.label}</span>

@@ -11,10 +11,10 @@ const toneBg: Record<string, string> = {
 
 /** Placeholder project card: a browser frame with a fake page layout.
  *  Swap the inner mock for <Image src=... /> when real screenshots exist. */
-function Card({ item }: { item: Item }) {
+function Card({ item, hidden }: { item: Item; hidden?: boolean }) {
   const dark = item.tone === "brand";
   return (
-    <li className="w-[300px] shrink-0 sm:w-[400px]" aria-label={plain(item.name)}>
+    <li className="w-[300px] shrink-0 sm:w-[400px]" aria-hidden={hidden || undefined} aria-label={hidden ? undefined : plain(item.name)}>
       <div className={`overflow-hidden rounded-[22px] ${toneBg[item.tone]} p-4 sm:p-5`}>
         <div className="overflow-hidden rounded-xl bg-surface shadow-[0_18px_40px_-24px_rgb(0_0_0/0.45)]">
           <div className="flex items-center gap-1.5 border-b border-line px-3 py-2">
@@ -57,7 +57,7 @@ function Row({ items, reverse, dur }: { items: Item[]; reverse?: boolean; dur: s
           <Card key={`a${i}`} item={it} />
         ))}
         {items.map((it, i) => (
-          <Card key={`b${i}`} item={{ ...it }} />
+          <Card key={`b${i}`} item={it} hidden />
         ))}
       </ul>
     </div>

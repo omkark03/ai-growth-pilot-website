@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "preview:static": "STATIC_EXPORT=1 next build"
+    "preview:static": "STATIC_EXPORT=1 next build",
+    "check": "tsc --noEmit && next build"
   },
   "dependencies": {
     "next": "16.5.2",
