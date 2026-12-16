@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { Outfit, Hanken_Grotesk } from "next/font/google";
 import { SiteHeader } from "@/components/sections/SiteHeader";
 import { PreviewBar } from "@/components/PreviewBar";
+import { SiteFooter } from "@/components/sections/SiteFooter";
+import { CookieBar } from "@/components/CookieBar";
+import { ChatLauncher } from "@/components/ChatLauncher";
 import "./globals.css";
 
 // Fonts are not final either; swap here and every heading/body updates.
@@ -22,6 +25,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {showPreviewBar && <PreviewBar />}
         <SiteHeader />
         <main>{children}</main>
+        <SiteFooter />
+        <ChatLauncher />
+        <CookieBar />
       </body>
     </html>
   );

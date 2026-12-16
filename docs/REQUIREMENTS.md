@@ -5,7 +5,7 @@ Status: `[ ]` not started · `[~]` in progress · `[x]` done and Omkar-approved.
 Each item links to its UX spec section in `UX-SPEC.md` once built.
 
 ## A. Main pages (6)
-- [~] A1 Home page (sections 1–5 built), with the free growth tool in the hero
+- [~] A1 Home page (full v1 built 16 Dec, in review), with the free growth tool in the hero
 - [ ] A2 About page (uses Amit's workspace photo)
 - [ ] A3 Services page
 - [ ] A4 Product page
@@ -32,7 +32,7 @@ Each item links to its UX spec section in `UX-SPEC.md` once built.
 - [x] D2 Colours, fonts, spacing as design tokens in one file (`src/app/globals.css`)
 - [x] D3 Content kept separate from code (`src/content/*.ts`)
 - [ ] D4 Technical SEO: titles, meta, structured data, clean URLs (with Client's content)
-- [ ] D5 Cookie consent pop-up: accept / reject / settings
+- [~] D5 Cookie consent pop-up: accept / reject / settings (UI built; GA4 hookup pending)
 - [ ] D6 WCAG 2.1 AA target (see UX-SPEC global standards)
 - [ ] D7 Design: 1 direction + 2 rounds of changes before development sign-off
 

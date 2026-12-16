@@ -1,4 +1,5 @@
-import { showcase } from "@/content/home";
+import { work as showcase } from "@/content/home";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { T, plain } from "@/components/ui/T";
 
 type Item = (typeof showcase.rowA)[number];
@@ -66,7 +67,11 @@ function Row({ items, reverse, dur }: { items: Item[]; reverse?: boolean; dur: s
 
 export function Showcase() {
   return (
-    <section id="showcase" aria-label="Recent work" className="scroll-mt-24 py-8 sm:py-12">
+    <section id="work" aria-labelledby="work-title" className="scroll-mt-24 py-16 sm:py-24">
+      <div className="container-site mb-10 flex flex-wrap items-end justify-between gap-6">
+        <SectionHeading id="work-title" strong={showcase.title} quiet={showcase.quiet} />
+        <p className="max-w-xs text-small text-ink-3">Hover to pause. Screenshots of real client sites go here once approved.</p>
+      </div>
       <div className="flex flex-col gap-4 [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)]">
         <Row items={showcase.rowA} dur="70s" />
         <Row items={showcase.rowB} dur="80s" reverse />

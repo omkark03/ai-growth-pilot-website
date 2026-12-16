@@ -82,10 +82,13 @@ export function GrowthCheck() {
           ) : null}
           {state !== "done" && (
             <div className="mt-8 border-t border-line pt-5">
-              <p className="text-[13px] text-ink-2">What we check</p>
-              <ul className="mt-3 flex flex-wrap gap-2">
+              <p className="text-tiny text-ink-3">What we check</p>
+              <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-small">
                 {c.sample.rows.map((r) => (
-                  <li key={r.label} className="rounded-full bg-bg-alt px-3 py-1.5 text-[13px]">
+                  <li key={r.label} className="flex items-center gap-2">
+                    <svg viewBox="0 0 16 16" className="size-3.5 shrink-0 text-brand" fill="none" aria-hidden>
+                      <path d="M3.5 8.5l3 3 6-7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
                     {r.label}
                   </li>
                 ))}

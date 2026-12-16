@@ -73,12 +73,12 @@ function Symptom({ kind }: { kind: Kind }) {
 
 export function Problems() {
   return (
-    <section id="problems" aria-labelledby="problems-title" className="py-20 sm:py-28">
+    <section id="problems" aria-labelledby="problems-title" className="py-[var(--section)]">
       <div className="container-site">
         <div className="mx-auto max-w-3xl text-center">
-          <h2 id="problems-title" className="font-display text-[clamp(2rem,4.4vw,3.5rem)] font-semibold leading-[1.05] tracking-[-0.035em]">
+          <h2 id="problems-title" className="font-display text-h2 font-semibold">
             <span className="block">{problems.title}</span>
-            <span className="block text-ink-2/45">{problems.titleQuiet}</span>
+            <span className="block text-ink-3">{problems.titleQuiet}</span>
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-[17px] leading-relaxed text-ink-2">{problems.intro}</p>
         </div>

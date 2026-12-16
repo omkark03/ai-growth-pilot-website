@@ -1,28 +1,37 @@
 import { Hero } from "@/components/sections/Hero";
-import { TrustStrip } from "@/components/sections/TrustStrip";
 import { Showcase } from "@/components/sections/Showcase";
 import { Problems } from "@/components/sections/Problems";
-import { SectionPlaceholder } from "@/components/sections/SectionPlaceholder";
-import { homeSections } from "@/content/home";
+import { Services } from "@/components/sections/Services";
+import { Journey } from "@/components/sections/Journey";
+import { Included } from "@/components/sections/Included";
+import { Assistant } from "@/components/sections/Assistant";
+import { Report } from "@/components/sections/Report";
+import { Reviews } from "@/components/sections/Reviews";
+import { Switching } from "@/components/sections/Switching";
+import { Plans } from "@/components/sections/Plans";
+import { Meet } from "@/components/sections/Meet";
+import { Faq } from "@/components/sections/Faq";
+import { FinalCta } from "@/components/sections/FinalCta";
 
-// Built sections, keyed by id. Add each new section here as it is built.
-const built: Record<string, () => React.ReactNode> = {
-  hero: () => <Hero />,
-  showcase: () => <Showcase />,
-  trust: () => <TrustStrip />,
-  problems: () => <Problems />,
-};
-
+// Home page = Leadbox-style story: promise → work → problems → services → how it works →
+// what's included → AI follow-up → reporting → reviews → switching → plans → founder → FAQ → CTA.
 export default function HomePage() {
   return (
     <>
-      {homeSections
-        .filter((s) => s.id !== "header")
-        .map((s, i) => {
-          const B = built[s.id];
-          return B ? <B key={s.id} /> : <SectionPlaceholder key={s.id} id={s.id} index={i + 2} name={s.name} />;
-        })}
-      <div className="h-16" />
+      <Hero />
+      <Showcase />
+      <Problems />
+      <Services />
+      <Journey />
+      <Included />
+      <Assistant />
+      <Report />
+      <Reviews />
+      <Switching />
+      <Plans />
+      <Meet />
+      <Faq />
+      <FinalCta />
     </>
   );
 }

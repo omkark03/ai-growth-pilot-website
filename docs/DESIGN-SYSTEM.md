@@ -41,15 +41,17 @@ sm (nodes, inputs) · md (raised cards, key node) · lg (hero panels only). Soft
 ## Components
 - **Button**: primary / secondary / ghost / inverse; sm 40, md 48, lg 56 px. States: hover, focus ring, pressed 98%, loading spinner (blocks double click), disabled. One primary per screen.
 - **Field**: Input / Select / Textarea with label above, optional hint, error in plain words (`role=alert`, `aria-invalid`). 16 px text, 48 px tall.
-- **Badge**: neutral / brand / outline / live (pulsing dot).
+- **Label** (replaces badges, 16 Dec): plain text only. status = solid dot + text, meta = hairline + text, InlineList = words with middots. No tinted pills or chip rows (Omkar: they look AI-made).
 - **Cards**: panel (xl + lg shadow) · card (lg + hairline) · well (bg-alt, no border) · dark (final CTA only). Only clickable cards move on hover.
 - **SectionHeading**: badge? + strong + quiet + intro, left or centred.
 - **PhotoFrame**: every image; labelled placeholder that names its asset id until the real file exists.
 - **FlowDiagram**: house illustration (see below).
 - **Reveal**: fade-up once on scroll; instant if already on screen or reduced motion.
 
-## Icons
-Phosphor, regular weight, one set only. 20 px inline, 22 px inside a 44 px tint circle. Always with a text label. No emoji.
+## Icons (revised 16 Dec)
+Phosphor **Light**, 18–20 px, ink colour, only beside words (contact details, list rows, arrows). No icons in tinted circles,
+no icon grids for features, no emoji. Show services with real mini UI drawn in code instead (phone with call button,
+ranking list, lead email, chat transcript, monthly report).
 
 ## Illustration
 Node-flow diagrams on a dotted canvas: white rounded nodes, 2 px hairline connectors, exactly one dark "key step" node,

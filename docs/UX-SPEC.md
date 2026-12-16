@@ -46,3 +46,23 @@ Every section is specified here before it is built, then tested against it.
 - Mobile: illustration above text, card padding 24 px, no horizontal scroll.
 - Motion: none (static section, reads instantly).
 - A11y: section has an h2; each card an h3; illustrations `aria-hidden`, their meaning is in the text.
+
+---
+## Full landing page v1 (16 Dec): interaction notes per section
+- **Hero**: status label (dot), light + bold headline, lead, primary button + phone text link (tel:), proof as middot list. Tool panel unchanged (validation, loading, sample result).
+- **Sites we've built**: marquee, pauses on hover/focus, stops for reduced motion. Cards become links to case studies once real.
+- **Problems**: static cards (not clickable). "Check your score" scrolls to tool + focuses field.
+- **Services**: website = panel with phone sketch + button. Other services = rows; whole row is one link, arrow nudges 4 px on hover/focus, bg shifts.
+- **How it works**: flow diagram (scrolls sideways under 720 px), 5 steps below.
+- **Included**: checklist + drawn lead email (figure with aria-label). Buttons inside the drawing are not interactive (spans).
+- **AI assistant**: dark band (only one per page besides the final CTA… accepted exception, review with Omkar). Inverse button → /ai-chatbot.
+- **Monthly report**: drawn figure, values are placeholders.
+- **Reviews**: placeholders until real reviews with permission.
+- **Switching**: 3 steps on a line (desktop), stacked (mobile).
+- **Plans**: 3 cards, middle featured (brand border). Each button → /contact. Prices placeholders.
+- **Meet Amit**: real photo (PhotoFrame), bio placeholder, secondary button → /about.
+- **FAQ**: native details/summary: Enter/Space toggles, plus turns into minus.
+- **Final CTA**: dark band, inverse primary + text link to tool + phone.
+- **Footer**: logo, contact details, 3 link columns, socials.
+- **Cookie bar**: bottom-left, Accept all / Reject / Settings (analytics toggle), saved in localStorage, fires `agp-consent` event for GA4 loader.
+- **Chat button**: bottom-right, opens panel (Esc closes, focus moves in and back), quick links. Real assistant plugs in later.

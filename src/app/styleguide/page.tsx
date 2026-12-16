@@ -18,7 +18,7 @@ import {
   Storefront,
   WhatsappLogo,
 } from "@phosphor-icons/react/dist/ssr";
-import { Badge } from "@/components/ui/Badge";
+import { Label, InlineList } from "@/components/ui/Badge";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { Button, ButtonLink, buttonClass } from "@/components/ui/Button";
 import { FlowDiagram } from "@/components/ui/FlowDiagram";
@@ -39,7 +39,7 @@ const nav = [
   ["shadow", "Shadows"],
   ["buttons", "Buttons"],
   ["forms", "Forms"],
-  ["badges", "Badges"],
+  ["badges", "Labels"],
   ["cards", "Cards"],
   ["icons", "Icons"],
   ["illustration", "Illustration"],
@@ -141,7 +141,7 @@ export default function Styleguide() {
         <SectionHeading
           as="h1"
           size="h1"
-          badge={<Badge tone="live">Draft v1 · for Omkar&apos;s review</Badge>}
+          badge={<Label kind="status">Draft v2 · for Omkar&apos;s review</Label>}
           strong="Design system."
           quiet="Real, clear, easy to trust."
           intro="Every colour, font, curve and interaction on the AI Growth Pilot site comes from here. Change a token once and the whole site follows."
@@ -403,14 +403,20 @@ export default function Styleguide() {
         </div>
       </Block>
 
-      {/* ---------------- Badges ---------------- */}
-      <Block id="badges" title="Badges" quiet="Small, quiet, sentence case.">
-        <div className="flex flex-wrap gap-3">
-          <Badge tone="live">Taking new clients for January</Badge>
-          <Badge>Website design</Badge>
-          <Badge tone="brand">Included</Badge>
-          <Badge tone="outline">Local SEO</Badge>
+      {/* ---------------- Labels ---------------- */}
+      <Block id="badges" title="Labels" quiet="Plain text, no coloured pills.">
+        <div className="grid gap-6 rounded-lg border border-line bg-surface p-6 sm:p-8">
+          <div className="flex flex-wrap items-center gap-8">
+            <Label kind="status">Taking new clients for January</Label>
+            <Label kind="meta">Local SEO</Label>
+            <Label>Updated 12 Dec</Label>
+          </div>
+          <InlineList items={["Canadian-owned", "Websites + marketing under one roof", "Reply within one business day"]} />
         </div>
+        <ul className="mt-6 grid max-w-3xl gap-2">
+          <Rule ok>Status: a small solid dot + text. Meta: a short hairline + text. Lists: words separated by a middot.</Rule>
+          <Rule>Tinted pill badges and chip rows. They are the first thing that makes a site look AI-made.</Rule>
+        </ul>
       </Block>
 
       {/* ---------------- Cards ---------------- */}
@@ -439,20 +445,43 @@ export default function Styleguide() {
       </Block>
 
       {/* ---------------- Icons ---------------- */}
-      <Block id="icons" title="Icons" quiet="Phosphor, regular weight.">
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
-          {icons.map(([I, name]) => (
-            <li key={name} className="flex flex-col items-center gap-2 rounded-md border border-line bg-surface p-4 text-center">
-              <span className="grid size-11 place-items-center rounded-full bg-tint text-brand">
-                <I size={22} aria-hidden />
-              </span>
-              <span className="text-tiny text-ink-2">{name}</span>
-            </li>
-          ))}
+      <Block id="icons" title="Icons" quiet="Few, small, and only next to words.">
+        <div className="grid gap-4 md:grid-cols-2">
+          <ul className="divide-y divide-line rounded-lg border border-line bg-surface">
+            {icons.slice(0, 6).map(([I, name]) => (
+              <li key={name} className="flex items-center gap-3 px-5 py-3.5 text-body">
+                <I size={20} weight="light" aria-hidden className="text-ink-2" />
+                {name}
+              </li>
+            ))}
+          </ul>
+          <div className="grid content-start gap-4">
+            <div className="rounded-lg border border-line bg-surface p-5">
+              <p className="text-tiny text-ink-3">Inline in a sentence</p>
+              <p className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2 text-body">
+                <span className="inline-flex items-center gap-2"><Phone size={18} weight="light" aria-hidden /> Call <span className="text-ink-2">(000) 000-0000</span></span>
+                <span className="inline-flex items-center gap-2"><WhatsappLogo size={18} weight="light" aria-hidden /> WhatsApp</span>
+                <span className="inline-flex items-center gap-2"><MapPin size={18} weight="light" aria-hidden /> Toronto, ON</span>
+              </p>
+            </div>
+            <div className="rounded-lg border border-line bg-surface p-5">
+              <p className="text-tiny text-ink-3">Checks in lists (drawn, 16 px, brand colour)</p>
+              <ul className="mt-2 grid gap-2 text-body">
+                {["Mobile-first design", "Contact form sent to your email"].map((t) => (
+                  <li key={t} className="flex gap-3">
+                    <svg viewBox="0 0 16 16" className="mt-1 size-4 shrink-0 text-brand" fill="none" aria-hidden><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+        <ul className="mt-6 grid max-w-3xl gap-2">
+          <Rule ok>Phosphor Light, 18–20 px, ink colour, always beside a word: contact details, list rows, buttons (arrow).</Rule>
+          <Rule ok>Show services with real mini UI (a phone with a call button, a ranking list, an email) instead of icons.</Rule>
+          <Rule>Icons in tinted circles or boxes, icon grids for features, emoji, 3D icons.</Rule>
         </ul>
-        <p className="mt-6 max-w-2xl text-small text-ink-2">
-          20 px inline with text, 22 px in a 44 px tinted circle for features. Always with a text label. No emoji, no 3D icons, no mixed icon sets.
-        </p>
       </Block>
 
       {/* ---------------- Illustration ---------------- */}
