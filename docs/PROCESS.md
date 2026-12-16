@@ -8,6 +8,12 @@
 
 No per-section branches or PRs. Vercel's per-commit URLs exist in the dashboard but are never shared.
 
+## Order of work (from 16 Dec)
+1. **Design system** (`DESIGN-SYSTEM.md`, `/styleguide`) → Omkar's OK.
+2. **Full landing page** built in one go on `dev` using the system (structure inspired by leadboxhq.com, feel by the portfolio reference).
+3. Omkar gives changes one by one → each logged in `CHANGES.md` → fixed on `dev`.
+4. Omkar's OK → merge to `main` (Amit's link). Then the other pages the same way.
+
 ## Flow for every section
 1. **Plan**: section goal, content slots, and its UX spec (states, interactions, mobile) written in `UX-SPEC.md`.
 2. **Build** on `dev` with placeholder content from `src/content/`.

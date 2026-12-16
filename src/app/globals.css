@@ -1,31 +1,55 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   DESIGN TOKENS: the ONLY place colours live.
-   Components never use hex values; they use these names
-   (bg-bg, bg-surface, text-ink, text-ink-2, bg-brand, text-accent-text ...).
-   To change the palette, edit one block below or add a new [data-theme].
+   AI GROWTH PILOT DESIGN SYSTEM: tokens
+   The ONLY place colours, radius, shadows, type and motion values live.
+   Components use token names (bg-surface, text-ink-2, rounded-lg, shadow-md…).
+   Full documentation: docs/DESIGN-SYSTEM.md and the /styleguide page.
    ========================================================================== */
 
-:root {
-  /* Neutral default (palette not final yet) */
-  --bg: #f2f0eb;          /* page background (warm off-white) */
-  --bg-alt: #e8e5de;      /* alternate section background */
+:root, [data-theme="neutral"] {
+  /* ---- Colour: neutral default (palette not final) ---- */
+  --bg: #f2f0eb;          /* page background, warm off-white */
+  --bg-alt: #e8e5de;      /* alternate band, inset wells */
   --surface: #fbfaf7;     /* cards, panels, inputs */
-  --ink: #1b1b1a;         /* main text */
-  --ink-2: #5c5b57;       /* secondary text */
-  --line: #e0ddd6;        /* borders, dividers */
+  --ink: #1b1b1a;         /* headings, main text */
+  --ink-2: #5c5b57;       /* body copy, secondary text */
+  --ink-3: #8f8d87;       /* quiet text, quiet headline lines, captions */
+  --line: #e0ddd6;        /* borders, dividers, connectors */
   --brand: #2b2b29;       /* primary buttons, key highlights */
   --brand-ink: #ffffff;   /* text on brand */
-  --brand-deep: #121211;  /* dark panels */
-  --accent: #b9b6ad;      /* decorative accent (shapes, rules) */
-  --accent-text: #55534d; /* accent colour safe for small text */
+  --brand-deep: #121211;  /* hover on brand, dark panels */
+  --accent: #b9b6ad;      /* decorative accent (shapes, underline) */
+  --accent-text: #55534d; /* accent safe for small text */
   --tint: #e9e7e1;        /* soft highlight background */
+  --signal: #2f80ed;      /* live dots in flow diagrams */
+  --success: #1f7a4d;
+  --danger: #b42318;
   --focus: #121211;
 
-  --radius: 28px;
-  --radius-sm: 10px;
+  /* ---- Radius scale (curved items) ---- */
+  --r-xs: 6px;    /* tiny tags, bars */
+  --r-sm: 10px;   /* inputs, inset wells */
+  --r-md: 16px;   /* small cards, diagram nodes, images in cards */
+  --r-lg: 24px;   /* cards */
+  --r-xl: 32px;   /* hero panels, big media */
+  --r-full: 999px;/* buttons, pills, badges, avatars */
+
+  /* ---- Shadows (soft, warm, low) ---- */
+  --sh-sm: 0 1px 2px rgb(27 27 26 / 0.06), 0 1px 1px rgb(27 27 26 / 0.04);
+  --sh-md: 0 12px 28px -16px rgb(27 27 26 / 0.22);
+  --sh-lg: 0 30px 60px -36px rgb(27 27 26 / 0.32);
+
+  /* ---- Layout ---- */
   --maxw: 1240px;
+  --gutter: clamp(18px, 4vw, 40px);
+  --section: clamp(80px, 10vw, 140px);
+
+  /* ---- Motion ---- */
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --t-fast: 150ms;   /* hover, colour */
+  --t-base: 250ms;   /* menus, toggles */
+  --t-slow: 500ms;   /* reveals */
 }
 
 /* Premium Intelligence (shortlisted) */
@@ -35,6 +59,7 @@
   --surface: #fdfcf9;
   --ink: #13201b;
   --ink-2: #55615b;
+  --ink-3: #8a948f;
   --line: #e3ddd0;
   --brand: #0f3d32;
   --brand-ink: #faf9f5;
@@ -42,6 +67,7 @@
   --accent: #c9a96e;
   --accent-text: #7a5b22;
   --tint: #e3ebe5;
+  --signal: #3f6b5a;
   --focus: #0f3d32;
 }
 
@@ -52,6 +78,7 @@
   --surface: #ffffff;
   --ink: #14211f;
   --ink-2: #53605d;
+  --ink-3: #8b9593;
   --line: #ece3da;
   --brand: #0f766e;
   --brand-ink: #ffffff;
@@ -59,6 +86,7 @@
   --accent: #ff6b6b;
   --accent-text: #c2383a;
   --tint: #ddf7ec;
+  --signal: #0f766e;
   --focus: #0f766e;
 }
 
@@ -69,6 +97,7 @@
   --color-surface: var(--surface);
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
   --color-line: var(--line);
   --color-brand: var(--brand);
   --color-brand-ink: var(--brand-ink);
@@ -76,15 +105,52 @@
   --color-accent: var(--accent);
   --color-accent-text: var(--accent-text);
   --color-tint: var(--tint);
+  --color-signal: var(--signal);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
 
   --font-display: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
 
-  --radius-card: var(--radius);
-  --radius-field: var(--radius-sm);
+  --radius-xs: var(--r-xs);
+  --radius-sm: var(--r-sm);
+  --radius-md: var(--r-md);
+  --radius-lg: var(--r-lg);
+  --radius-xl: var(--r-xl);
+  /* legacy names used by earlier sections */
+  --radius-card: var(--r-xl);
+  --radius-field: var(--r-sm);
+
+  --shadow-sm: var(--sh-sm);
+  --shadow-md: var(--sh-md);
+  --shadow-lg: var(--sh-lg);
+
+  --ease-brand: var(--ease);
+
+  /* Type scale (size / line-height / tracking) */
+  --text-display: clamp(2.75rem, 6vw, 5rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.04em;
+  --text-h1: clamp(2.4rem, 5vw, 4.25rem);
+  --text-h1--line-height: 1.04;
+  --text-h1--letter-spacing: -0.035em;
+  --text-h2: clamp(2rem, 4.2vw, 3.5rem);
+  --text-h2--line-height: 1.06;
+  --text-h2--letter-spacing: -0.035em;
+  --text-h3: 1.375rem;
+  --text-h3--line-height: 1.25;
+  --text-h3--letter-spacing: -0.02em;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.65;
+  --text-body: 1rem;
+  --text-body--line-height: 1.65;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+  --text-tiny: 0.8125rem;
+  --text-tiny--line-height: 1.4;
 }
 
-/* Base */
+/* ---------------- Base ---------------- */
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
@@ -96,13 +162,28 @@ body {
 h1, h2, h3 { text-wrap: balance; }
 p { text-wrap: pretty; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--tint); color: var(--ink); }
 
-/* Layout helper */
 .container-site {
   width: 100%;
   max-width: var(--maxw);
   margin-inline: auto;
-  padding-inline: clamp(18px, 4vw, 40px);
+  padding-inline: var(--gutter);
+}
+
+/* Panel: the signature surface (hero panels, feature cards) */
+.panel {
+  background: var(--surface);
+  border: 1px solid color-mix(in oklab, var(--ink) 8%, transparent);
+  border-radius: var(--r-xl);
+  box-shadow: var(--sh-lg);
+}
+
+/* Dotted canvas used behind flow diagrams */
+.dot-grid {
+  background-color: var(--surface);
+  background-image: radial-gradient(color-mix(in oklab, var(--ink) 14%, transparent) 1px, transparent 1.2px);
+  background-size: 22px 22px;
 }
 
 /* Placeholder marker: anything Amit's team must replace */
@@ -115,17 +196,22 @@ p { text-wrap: pretty; }
 }
 html[data-hide-ph] .ph { background: none; padding: 0; }
 
-/* Marquee (work showcase). Stops for reduced motion and on hover. */
+/* ---------------- Motion ---------------- */
 @keyframes marquee { to { transform: translateX(-50%); } }
 .marquee { animation: marquee var(--dur, 60s) linear infinite; }
 .marquee[data-reverse] { animation-direction: reverse; }
 .marquee-wrap:hover .marquee, .marquee-wrap:focus-within .marquee { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) { .marquee { animation: none; } .marquee-wrap { overflow-x: auto; } }
 
-/* Soft panel shadow used by hero panels */
-.panel {
-  background: var(--surface);
-  border: 1px solid color-mix(in oklab, var(--ink) 8%, transparent);
-  border-radius: var(--radius);
-  box-shadow: 0 30px 60px -40px color-mix(in oklab, var(--ink) 35%, transparent);
+/* Signal dot travelling along a flow connector (SVG animateMotion is used in FlowDiagram) */
+@keyframes pulse-ring { 0% { transform: scale(1); opacity: 0.5; } 100% { transform: scale(2.6); opacity: 0; } }
+.pulse-ring { animation: pulse-ring 1.8s var(--ease) infinite; transform-origin: center; transform-box: fill-box; }
+
+/* Reveal on scroll (added by <Reveal>) */
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity var(--t-slow) var(--ease), transform var(--t-slow) var(--ease); transition-delay: var(--delay, 0ms); }
+.reveal.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee, .pulse-ring { animation: none; }
+  .marquee-wrap { overflow-x: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
 }
