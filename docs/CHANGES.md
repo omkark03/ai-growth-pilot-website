@@ -40,3 +40,4 @@ Two kinds: **review changes** (Omkar's feedback during the build, included) and 
 | R34 | 2026-12-17 | Accent words in every main heading (blue to cyan gradient, `{{...}}` in content), Electric Cyan added for navy blocks and live dots; dash bullets in the report replaced with cyan dots (no em dashes in site text) | Omkar | review change | n/a | Done |
 | R35 | 2026-12-17 | Logo wordmark redrawn in Syne (site SVGs + whole logo kit zip); footer wordmark now edge to edge, less space above it, bigger bottom bar text, kept clear of the chat button | Omkar | review change | n/a | Done |
 | R36 | 2026-12-17 | Preview bar (placeholder highlight) removed from the site; dummy text stays marked `[[...]]` in content files | Omkar | review change | n/a | Done |
+| R37 | 2026-12-17 | Home "Every call, answered" AI assistant band removed | Omkar | review change | n/a | Done |

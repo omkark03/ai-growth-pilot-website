@@ -160,20 +160,6 @@ export const included = {
   },
 };
 
-export const assistant = {
-  title: "{{Every call,}}",
-  quiet: "answered.",
-  intro: "Most enquiries come after hours. Your AI assistant replies in your words, collects the details and hands the lead to you, ready to book.",
-  points: ["Answers from your own info, nothing made up", "Hands off to you for anything it can't answer", "Works on your website and WhatsApp"],
-  cta: { label: "See how it works", href: "/services/ai-automation" },
-  chat: [
-    { from: "them", text: "Hi, do you do emergency plumbing on weekends?" },
-    { from: "bot", text: "Yes, we cover weekends across [[Mississauga and Brampton]]. What's going on?" },
-    { from: "them", text: "Water leaking under the kitchen sink." },
-    { from: "bot", text: "Thanks. Can I get your name and number? [[Mike]] will call you back within 15 minutes." },
-  ],
-};
-
 export const report = {
   title: "Know {{what's working.}}",
   quiet: "Every month, in plain words.",

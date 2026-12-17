@@ -55,7 +55,6 @@ Every section is specified here before it is built, then tested against it.
 - **Services**: website = panel with phone sketch + button. Other services = rows; whole row is one link, arrow nudges 4 px on hover/focus, bg shifts.
 - **How it works**: flow diagram (scrolls sideways under 720 px), 5 steps below.
 - **Included**: checklist + drawn lead email (figure with aria-label). Buttons inside the drawing are not interactive (spans).
-- **AI assistant**: dark band (only one per page besides the final CTA… accepted exception, review with Omkar). Inverse button → /services/ai-automation.
 - **Monthly report**: drawn figure, values are placeholders.
 - **Reviews**: placeholders until real reviews with permission.
 - **Switching**: 3 steps on a line (desktop), stacked (mobile).

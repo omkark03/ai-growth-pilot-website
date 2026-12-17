@@ -5,7 +5,6 @@ import { Services } from "@/components/sections/Services";
 import { ProductsHome } from "@/components/sections/ProductsHome";
 import { Journey } from "@/components/sections/Journey";
 import { Included } from "@/components/sections/Included";
-import { Assistant } from "@/components/sections/Assistant";
 import { Report } from "@/components/sections/Report";
 import { Reviews } from "@/components/sections/Reviews";
 import { Switching } from "@/components/sections/Switching";
@@ -26,7 +25,6 @@ export default function HomePage() {
       <ProductsHome />
       <Journey />
       <Included />
-      <Assistant />
       <Report />
       <Reviews />
       <Switching />
