@@ -3,7 +3,7 @@ import Link from "next/link";
 import { blogPage as c, posts, topics, postHref } from "@/content/blog";
 import { T } from "@/components/ui/T";
 import { BlogIndex } from "@/components/blog/BlogIndex";
-import { BlogCta } from "@/components/blog/BlogCta";
+import { CtaBand } from "@/components/ui/CtaBand";
 
 export const metadata: Metadata = { title: "Blog | AI Growth Pilot", description: c.intro };
 
@@ -47,7 +47,7 @@ export default function BlogPage() {
       </section>
 
       <div className="mt-28">
-        <BlogCta />
+        <CtaBand text={c.cta} />
       </div>
     </div>
   );

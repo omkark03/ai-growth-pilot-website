@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { blogPage } from "@/content/blog";
 import { routes, extProps } from "@/content/links";
 import { T } from "@/components/ui/T";
 import { Arrow } from "@/components/ui/Arrow";
 
-/** Navy band that closes the blog pages. */
-export function BlogCta() {
-  const c = blogPage.cta;
+export type CtaBandText = { label: string; title: string; body: string; primary: string; secondary: string };
+
+/** Navy band that closes a page: book a call (Calendly) + growth check. Text comes from the page's content file. */
+export function CtaBand({ text: c }: { text: CtaBandText }) {
   return (
     <section aria-label={c.label} className="on-dark relative overflow-hidden rounded-xl bg-brand-deep px-6 py-12 text-brand-ink sm:px-12 sm:py-14">
       <div aria-hidden className="pointer-events-none absolute -right-20 -top-24 size-[26rem] rounded-full bg-accent/25 blur-[90px]" />

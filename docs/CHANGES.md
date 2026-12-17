@@ -48,3 +48,9 @@ Two kinds: **review changes** (Omkar's feedback during the build, included) and 
 | R42 | 2026-12-17 | Blog (no CMS yet): /blog listing (topic tabs, search, featured + latest, all posts, topics, CTA) and /blog/<slug> post page (In short box, contents sidebar with scroll highlight, tables, steps, tips, FAQ, author, prev/next, keep reading, Article + FAQ structured data). 3 sample posts in our own words; drawn covers until photos. Blog added to nav and footer | Omkar | review change | n/a | Done |
 | R43 | 2026-12-17 | Contact page: "Contact us", form = Full name, Email, Mobile number, Select service, Your message, Submit (labels in content/contact.ts); tighter spacing (form rows no longer stretch); navbar "Book a free call" opens /contact | Omkar | review change | n/a | Done |
 | R44 | 2026-12-17 | Contact: navy "What happens next" card under the form tried, Omkar preferred the original section: restored. Gap fixed instead with contact cards in a 2x2 grid that stretches, so both columns end on the same line | Omkar | review change | n/a | Done |
+
+## R45 (17 Dec): Services page as a customer journey
+- /services rebuilt as 5 stages in order: Look the part, Get found, Stay visible, Bring in leads, Convert and keep.
+- Stage order and text: src/content/services/journey.ts (only place to change it). Service text still comes from each service file.
+- Line fills as you scroll, sticky stage map shows the current stage, cards zigzag on desktop, line on the left on mobile. Ends with a loop back + CTA band.
+- BlogCta generalised to ui/CtaBand (blog + services share it).

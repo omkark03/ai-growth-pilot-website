@@ -10,7 +10,7 @@ import { PostBody } from "@/components/blog/PostBody";
 import { PostCard, Meta } from "@/components/blog/PostCard";
 import { Toc } from "@/components/blog/Toc";
 import { CopyLink } from "@/components/blog/CopyLink";
-import { BlogCta } from "@/components/blog/BlogCta";
+import { CtaBand } from "@/components/ui/CtaBand";
 import { Inline } from "@/components/blog/Inline";
 
 export const dynamicParams = false;
@@ -188,7 +188,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       )}
 
       <div className="mt-24">
-        <BlogCta />
+        <CtaBand text={blogPage.cta} />
       </div>
     </article>
   );
