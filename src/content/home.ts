@@ -15,6 +15,14 @@ export const hero = {
   },
 };
 
+// KPI strip under the hero. Dummy numbers (Omkar edits later); they count up on scroll.
+export const kpis = [
+  { value: "[[12+]]", label: "Years of experience" },
+  { value: "[[180+]]", label: "Projects delivered" },
+  { value: "[[60+]]", label: "Clients served" },
+  { value: "[[4.9]]", label: "Average Google rating" },
+];
+
 // Under the hero: who we are in one bold line (NoGood-style) + AI search as the lead offer.
 export const positioning = {
   label: "Why AI Growth Pilot",
@@ -266,4 +274,47 @@ export const faq = {
     { q: "Which areas do you serve?", a: "[[Businesses across Canada and the US, with most clients in the Greater Toronto Area.]]" },
     { q: "How does the AI assistant know what to say?", a: "It only answers from the information you give us, like your services, hours and prices. Anything else goes straight to you." },
   ],
+};
+
+export const industries = {
+  title: "Industries we {{serve.}}",
+  quiet: "If customers search for you, we can help.",
+  items: [
+    { name: "Home services and trades", line: "Plumbers, electricians, HVAC, renovation, cleaning." },
+    { name: "Health and clinics", line: "Dental, physio, chiro, medical and vet clinics." },
+    { name: "Real estate", line: "Agents, brokerages and property managers." },
+    { name: "Restaurants and cafes", line: "Dine-in, takeout, catering and food trucks." },
+    { name: "Retail and ecommerce", line: "Shops, online stores, Amazon and Shopify sellers." },
+    { name: "Professional services", line: "Law, accounting, insurance and consulting firms." },
+    { name: "Education and coaching", line: "Tutoring, training institutes and coaches." },
+    { name: "Beauty and wellness", line: "Salons, spas, gyms and studios." },
+  ],
+};
+
+export const whyUs = {
+  title: "Why choose {{us.}}",
+  quiet: "What you get that most agencies don't give you.",
+  reasons: [
+    { name: "One team, everything connected", body: "Website, Google, social, ads and follow-up from the same people, so nothing falls between agencies." },
+    { name: "AI built in, not bolted on", body: "Missed-call text back, instant replies and smart follow-ups come as standard, not as an upsell." },
+    { name: "A report you can actually read", body: "Every month: calls, leads and bookings, where they came from, and what we do next. In plain words." },
+    { name: "You own everything", body: "Your domain, website, Google profile and ad accounts stay in your name. Always." },
+    { name: "No long contracts", body: "Month to month after the first 3 months. We keep you by getting results, not by locking you in." },
+    { name: "Senior people on your account", body: "You talk to the people doing the work, with Amit overseeing every account." },
+  ],
+};
+
+export const blogHome = {
+  title: "Guides from {{our blog.}}",
+  quiet: "Plain-English advice on getting found and winning customers.",
+  allLink: "All guides",
+};
+
+// Closing call to action before the FAQ footer: the free audit (scrolls back to the hero tool).
+export const auditCta = {
+  label: "Free business growth audit",
+  title: "See where you're losing {{customers.}}",
+  body: "Enter your website and Google profile. In about a minute you'll see what's working, what's not and the quickest wins. Free, no sign-up.",
+  primary: "Get my free audit",
+  secondary: "Book a free call",
 };

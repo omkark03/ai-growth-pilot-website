@@ -60,6 +60,11 @@ export const stages: Stage[] = [
   },
 ];
 
+/** The stage a service sits in (for breadcrumbs and links). */
+export const stageOf = (slug: string) => stages.find((s) => s.services.includes(slug));
+/** Link to a stage on the services page. */
+export const stageHref = (id: string) => `/services#stage-${id}`;
+
 /** The services of a stage, in order. Fails the build if a slug is wrong. */
 export function stageServices(stage: Stage): Service[] {
   return stage.services.map((slug) => {

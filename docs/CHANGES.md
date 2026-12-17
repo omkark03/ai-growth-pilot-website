@@ -70,3 +70,9 @@ Two kinds: **review changes** (Omkar's feedback during the build, included) and 
 
 ## R48 (17 Dec): Audience wording
 - No "local businesses" anywhere (Omkar). Now "small and growing businesses" / SMBs. Local SEO stays as a service name.
+
+## R49 (17 Dec): Home in the approved order + hackathon page
+- Home order: hero + growth check, KPI strip (dummy, counts up), positioning, challenges, services, products, industries (new), case studies + before/after, process, why choose us (new) + monthly report, engagement model, testimonials, about Amit, blog (new, latest 3), FAQ, free growth audit CTA (new). Awards only when real ones exist.
+- /hackathon page, all dummy text in src/content/hackathon.ts; linked from the footer.
+- Footer services links and service-page breadcrumbs now point at the 5 journey stages.
+- CtaBand takes optional primaryHref/secondaryHref.

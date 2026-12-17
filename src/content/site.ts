@@ -1,6 +1,6 @@
 // Site-wide text: name, navigation, footer. Links and contact details live in links.ts.
 import { routes } from "./links";
-import { groups } from "./services";
+import { stages, stageHref } from "./services/journey";
 
 export const site = {
   name: "AI Growth Pilot",
@@ -28,7 +28,7 @@ export const site = {
     emailPlaceholder: "Enter your email",
     emailButton: "Book a free call",
     columns: [
-      { title: "Services", links: groups.map((g) => ({ label: g.name, href: `${routes.services}#${g.id}` })) },
+      { title: "Services", links: stages.map((s) => ({ label: s.name, href: stageHref(s.id) })) },
       {
         title: "Company",
         links: [
@@ -37,6 +37,7 @@ export const site = {
           { label: "Blog", href: routes.blog },
           { label: "Contact", href: routes.contact },
           { label: "Check your growth", href: routes.growthCheck },
+          { label: "Hackathon", href: routes.hackathon },
         ],
       },
       {

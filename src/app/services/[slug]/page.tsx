@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { services, groups, getService, servicesIn, serviceHref } from "@/content/services";
+import { services, getService, serviceHref } from "@/content/services";
+import { stageOf, stageHref, stageServices } from "@/content/services/journey";
 import { routes, extProps } from "@/content/links";
 import { ButtonLink } from "@/components/ui/Button";
 import { Arrow } from "@/components/ui/Arrow";
@@ -19,8 +20,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
   const s = getService((await params).slug);
   if (!s) notFound();
-  const group = groups.find((g) => g.id === s.group)!;
-  const related = servicesIn(s.group).filter((r) => r.slug !== s.slug);
+  const stage = stageOf(s.slug);
+  const related = stage ? stageServices(stage).filter((r) => r.slug !== s.slug) : [];
 
   return (
     <article className="container-site py-16 sm:py-24">
@@ -29,9 +30,11 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           Services
         </Link>
         <span aria-hidden> / </span>
-        <Link href={`${routes.services}#${group.id}`} className="hover:text-ink">
-          {group.name}
-        </Link>
+        {stage && (
+          <Link href={stageHref(stage.id)} className="hover:text-ink">
+            {stage.name}
+          </Link>
+        )}
       </nav>
 
       <header className="mt-6 grid items-end gap-10 lg:grid-cols-[1.3fr_1fr]">
@@ -113,7 +116,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       {related.length > 0 && (
         <section aria-labelledby="related" className="mt-20 border-t border-line pt-12">
           <h2 id="related" className="font-display text-h3 font-semibold">
-            Also in {group.name}
+            Also in {stage?.name}
           </h2>
           <ul className="mt-5 flex flex-wrap gap-x-8 gap-y-3">
             {related.map((r) => (
