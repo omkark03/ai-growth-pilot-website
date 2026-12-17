@@ -44,5 +44,6 @@ export const routes = {
   services: "/services",
   products: "/products",
   about: "/about",
+  blog: "/blog",
   growthCheck: "/#check",
 };

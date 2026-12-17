@@ -19,6 +19,7 @@ Not included: new pages/features/tools, content writing, SEO work, third-party i
 | Nav and footer (incl. footer wordmark, copyright, location line) | `src/content/site.ts` |
 | Logo files | `public/brand/` (logo.svg, logo-dark.svg, mark.svg, mark-dark.svg), used via `BrandLogo` |
 | Fonts | `src/app/layout.tsx` (Syne + Inter), mapped in `src/app/globals.css` |
+| Blog posts | `src/content/blog/posts/<slug>.ts` (one file per post), listed in `src/content/blog/index.ts`; topics in `categories.ts`, authors in `authors.ts`. Block types in `types.ts`. Page parts in `src/components/blog/` |
 | Home page text | `src/content/home.ts` |
 | 3D hero eagle (pose, flap, size) | `POSE` in `src/components/hero3d/scene.ts`; model `public/models/eagle.glb` (rebuild with Blender script agp-website-assets/eagle-3d/model_eagle.py); trail in `eagle.ts` |
 | About page | `src/content/about.ts` |

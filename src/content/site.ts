@@ -13,6 +13,7 @@ export const site = {
     { label: "Work", href: "/#work" },
     { label: "Products", href: routes.products, menu: "products" },
     { label: "About", href: routes.about },
+    { label: "Blog", href: routes.blog },
   ],
   primaryCta: { label: "Book a free call", href: routes.book },
   secondaryCta: { label: "Check your growth", href: routes.growthCheck },
@@ -33,6 +34,7 @@ export const site = {
         links: [
           { label: "About", href: routes.about },
           { label: "Products", href: routes.products },
+          { label: "Blog", href: routes.blog },
           { label: "Contact", href: routes.contact },
           { label: "Check your growth", href: routes.growthCheck },
         ],

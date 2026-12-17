@@ -55,3 +55,10 @@ Originals live in `/mnt/project-files/agp-website-assets/` (not in the repo).
 ## Drawn in code (nothing needed)
 Flow diagrams (how it works, lead journey, AI assistant hand-off), mini UI symptoms (ranking, speed, missed call, reviews),
 device frames for screenshots, icons (Phosphor).
+
+
+## Blog covers (optional, replace the drawn covers)
+Save as /public/images/blog/<slug>.webp (1600x1000) and set `cover: { src, alt }` in the post file.
+- B1 types-of-backlinks: "Overhead photo of a desk with a printed website link audit checklist, a pen and a laptop, natural daylight, soft blue and white tones, realistic, no text readable"
+- B2 not-showing-on-google-maps: "Small business owner holding a phone showing a map app outside their shop, shallow depth of field, daylight, realistic, Canadian street"
+- B3 get-more-google-reviews: "Customer at a cafe counter smiling while typing a review on their phone, barista in background, warm natural light, realistic"
