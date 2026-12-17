@@ -8,30 +8,13 @@ export function Switching() {
   return (
     <section id="switching" aria-labelledby="switching-title" className="py-[var(--section)]">
       <div className="container-site">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
-          <SectionHeading id="switching-title" strong={c.title} quiet={c.quiet} intro={c.intro} />
-
-          {/* What every new website comes with */}
-          <div className="lg:pt-2">
-            <h3 className="font-display text-[clamp(1.5rem,2.4vw,2rem)] font-semibold leading-tight tracking-[-0.025em]">
-              <T>{c.included.title}</T> <span className="text-ink-3">{c.included.quiet}</span>
-            </h3>
-            <p className="mt-3 max-w-xl text-body text-ink-2">{c.included.intro}</p>
-            <ul className="mt-5 grid gap-x-8 sm:grid-cols-2">
-              {c.included.items.map((it) => (
-                <li key={it} className="flex gap-3 border-b border-line py-3 text-body">
-                  <svg viewBox="0 0 16 16" className="mt-1 size-4 shrink-0 text-accent-text" fill="none" aria-hidden>
-                    <path d="M3.5 8.5l3 3 6-7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                  <span>
-                    <T>{it}</T>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
+        {/* Heading left, intro right */}
+        <div className="grid items-end gap-6 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+          <SectionHeading id="switching-title" strong={c.title} quiet={c.quiet} />
+          <p className="max-w-xl text-lead text-ink-2 lg:pb-2">{c.intro}</p>
         </div>
-        <div className="mt-14 grid items-center gap-10 lg:grid-cols-[1.6fr_1fr] lg:gap-14">
+
+        <div className="mt-12 grid items-center gap-10 lg:grid-cols-[1.6fr_1fr] lg:gap-14">
           <BeforeAfter before={c.before} after={c.after} />
           <Reveal>
             <div className="paper rounded-lg border border-line p-7 shadow-md">
@@ -50,6 +33,28 @@ export function Switching() {
               </ul>
             </div>
           </Reveal>
+        </div>
+
+        {/* What every new website comes with: full-width strip */}
+        <div className="glow-card mt-10 grid gap-8 rounded-xl border border-line bg-surface p-7 sm:p-9 lg:grid-cols-[0.62fr_2.2fr] lg:gap-10">
+          <div>
+            <h3 className="font-display text-[clamp(1.5rem,2.2vw,1.9rem)] font-semibold leading-tight tracking-[-0.025em]">
+              <T>{c.included.title}</T> <span className="text-ink-3">{c.included.quiet}</span>
+            </h3>
+            <p className="mt-3 text-body text-ink-2">{c.included.intro}</p>
+          </div>
+          <ul className="grid content-center gap-x-6 gap-y-4 sm:grid-cols-2 xl:grid-cols-4">
+            {c.included.items.map((it) => (
+              <li key={it} className="flex gap-2.5 text-[15px] leading-snug">
+                <svg viewBox="0 0 16 16" className="mt-1 size-4 shrink-0 text-accent-text" fill="none" aria-hidden>
+                  <path d="M3.5 8.5l3 3 6-7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                <span>
+                  <T>{it}</T>
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
