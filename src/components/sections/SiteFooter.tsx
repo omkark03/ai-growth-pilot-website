@@ -19,7 +19,7 @@ export function SiteFooter() {
         <div className="absolute inset-0 opacity-[0.18] mix-blend-multiply [background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22160%22><filter id=%22n%22><feTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%222%22/></filter><rect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22 opacity=%220.6%22/></svg>')]" />
       </div>
 
-      <div className="container-site pb-10 pt-[var(--section)]">
+      <div className="container-site pt-[var(--section)]">
         <h2 className="font-display text-display font-medium leading-[0.98] tracking-[-0.035em]">
           <span className="block">{f.title}</span>
           <span className="block">
@@ -73,8 +73,8 @@ export function SiteFooter() {
         </div>
       </div>
 
-      {/* Giant wordmark: SVG text stretched to the full width, navy fading to Electric Blue at the end */}
-      <div className="container-site mt-20 sm:mt-28">
+      {/* Giant wordmark: SVG text stretched edge to edge, navy fading to Electric Blue at the end */}
+      <div className="mt-14 px-[clamp(14px,2.2vw,36px)] sm:mt-20">
         <svg aria-hidden viewBox="0 0 1000 100" className="block h-auto w-full select-none overflow-visible">
           <defs>
             <linearGradient id="footer-wordmark" x1="0" x2="1000" y1="0" y2="0" gradientUnits="userSpaceOnUse">
@@ -89,8 +89,8 @@ export function SiteFooter() {
       </div>
 
       {/* Bottom bar */}
-      <div className="container-site">
-        <div className="mt-5 flex flex-col gap-3 border-t border-line py-6 text-small text-ink-2 sm:mt-7 md:flex-row md:items-center md:justify-between">
+      <div className="px-[clamp(14px,2.2vw,36px)]">
+        <div className="mt-5 flex flex-col gap-3 border-t border-ink/10 py-7 pb-24 text-body text-ink-2 sm:mt-8 md:flex-row md:pb-7 md:pr-24 md:items-center md:justify-between">
           <p>
             © {new Date().getFullYear()} {f.copyright}
           </p>

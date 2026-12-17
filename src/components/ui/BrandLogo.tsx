@@ -4,7 +4,7 @@
  * AI Growth Pilot logo (eagle + wordmark), vector files from the logo kit.
  * Files: public/brand/logo.svg (light backgrounds), logo-dark.svg (dark backgrounds).
  */
-const RATIO = 1585.62 / 280; // width / height of the horizontal lockup
+const RATIO = 1910.07 / 280; // width / height of the horizontal lockup
 
 export function BrandLogo({ tone = "light", height = 36, className = "" }: { tone?: "light" | "dark"; height?: number; className?: string }) {
   return (
