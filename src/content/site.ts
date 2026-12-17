@@ -3,6 +3,20 @@ import { routes } from "./links";
 import { stages, stageHref } from "./services/journey";
 
 export const site = {
+  // 404 page (app/not-found.tsx)
+  notFound: {
+    code: "404",
+    title: "This page took a {{wrong turn.}}",
+    body: "The link may be old, or the page has moved. Here are the places most people are looking for.",
+    home: "Back to home",
+    links: [
+      { label: "Services", href: routes.services },
+      { label: "Products", href: routes.products },
+      { label: "Blog", href: routes.blog },
+      { label: "Contact", href: routes.contact },
+    ],
+  },
+
   name: "AI Growth Pilot",
   tagline: "Websites and growth marketing that bring in real customers.",
 

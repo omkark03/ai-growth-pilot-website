@@ -1,9 +1,12 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { contactPage as c } from "@/content/contact";
 import { Input, Textarea, Select } from "@/components/ui/Field";
 import { Button } from "@/components/ui/Button";
+import { contact, routes, extProps } from "@/content/links";
+import { T } from "@/components/ui/T";
+import { Arrow } from "@/components/ui/Arrow";
 
 type Field = "name" | "email" | "mobile" | "service" | "message";
 type Errors = Partial<Record<Field, string>>;
@@ -14,6 +17,12 @@ export function ContactForm() {
   const [email, setEmail] = useState("");
   const [errors, setErrors] = useState<Errors>({});
   const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
+  const thanks = useRef<HTMLDivElement>(null);
+
+  // Focus the thank-you message so screen readers announce it and it scrolls into view
+  useEffect(() => {
+    if (state === "sent") thanks.current?.focus();
+  }, [state]);
 
   // Pre-fill from the footer email box (/contact?email=...)
   useEffect(() => {
@@ -40,13 +49,36 @@ export function ContactForm() {
     setTimeout(() => setState("sent"), 900);
   }
 
-  if (state === "sent")
+  if (state === "sent") {
+    const t = c.success;
     return (
-      <div className="self-start rounded-xl border border-line bg-surface p-8 shadow-md" role="status">
-        <p className="font-display text-h3 font-semibold">{c.success.title}</p>
-        <p className="mt-2 text-body text-ink-2">{c.success.body}</p>
+      <div ref={thanks} tabIndex={-1} role="status" className="on-dark relative flex flex-col justify-center overflow-hidden rounded-xl bg-brand-deep p-8 text-brand-ink shadow-md outline-none sm:p-10">
+        <div aria-hidden className="pointer-events-none absolute -right-20 -top-20 size-72 rounded-full bg-cyan/20 blur-[80px]" />
+        <div className="relative">
+          <svg viewBox="0 0 48 48" className="thanks-tick size-14" fill="none" aria-hidden>
+            <circle cx="24" cy="24" r="22" stroke="#00e5ff" strokeWidth="2" pathLength={1} />
+            <path d="M14 25l7 7 13-15" stroke="#00e5ff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" pathLength={1} />
+          </svg>
+          <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.14em] text-cyan">{t.label}</p>
+          <p className="mt-2 font-display text-[clamp(28px,3vw,40px)] font-semibold leading-tight">
+            <T>{t.title}</T>
+          </p>
+          <p className="mt-3 max-w-md text-body text-white/75">{t.body}</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href={routes.book} {...extProps(routes.book)} className="magnetic inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 font-semibold text-white">
+              {t.book} <Arrow />
+            </a>
+            <a href={contact.whatsappHref} {...extProps(contact.whatsappHref)} className="inline-flex h-12 items-center rounded-full border border-white/25 px-6 font-semibold hover:border-white/60">
+              {t.whatsapp}
+            </a>
+          </div>
+          <button type="button" onClick={() => setState("idle")} className="mt-6 text-small font-semibold text-white/60 underline underline-offset-4 hover:text-white">
+            {t.again}
+          </button>
+        </div>
       </div>
     );
+  }
 
   return (
     <form noValidate onSubmit={onSubmit} className="grid content-start gap-4 rounded-xl border border-line bg-surface p-5 shadow-md sm:grid-cols-2 sm:p-7">

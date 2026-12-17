@@ -24,7 +24,14 @@ export const contactPage = {
       message: "Tell us a little about what you need",
     },
   },
-  success: { title: "Thanks, we've got it.", body: "Amit will reply within one business day. Want to talk sooner? Book a call or message us on WhatsApp." },
+  success: {
+    label: "Message received",
+    title: "Thanks, {{we've got it.}}",
+    body: "Amit will reply within one business day. Want to talk sooner? Book a call or message us on WhatsApp.",
+    book: "Book a 15-min call",
+    whatsapp: "Message on WhatsApp",
+    again: "Send another message",
+  },
   ways: [
     { id: "book", label: "Book a 15-min call", detail: "Pick a time on Calendly" },
     { id: "whatsapp", label: "WhatsApp", detail: "[[Replies within the hour]]" },

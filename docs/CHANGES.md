@@ -79,3 +79,9 @@ Two kinds: **review changes** (Omkar's feedback during the build, included) and 
 
 ## R50 (17 Dec): Services flip cards
 - Each journey card turns over (hover on desktop, "Why it matters" button on phone/keyboard). Back: why it matters (new `impact` field in each service file), Instagram reel tile, View details.
+
+## R51 (17 Dec): Pre-launch basics
+- 404 page (app/not-found.tsx, text in site.ts notFound), noindex.
+- sitemap.xml (app/sitemap.ts, all public pages incl. services, products, posts), robots.txt (styleguide disallowed), llms.txt (built from the content files), share image (app/opengraph-image.png from the logo kit).
+- Contact thank-you state: navy card, tick draws in, focus moves to it, book/WhatsApp/send another.
+- /styleguide kept for internal use: noindex, disallowed in robots, not in sitemap, not linked.

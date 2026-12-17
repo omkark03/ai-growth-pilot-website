@@ -330,3 +330,9 @@ html.intro-out .intro-screen { transform: translateY(-100%); }
 .flip.is-flipped .flip-inner { transform: rotateY(180deg); }
 @media (hover: hover) and (pointer: fine) { .flip:hover .flip-inner { transform: rotateY(180deg); } }
 @media (prefers-reduced-motion: reduce) { .flip-inner { transition: none; } }
+
+/* Contact thank-you tick draws in */
+.thanks-tick circle, .thanks-tick path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: tick-draw 0.7s var(--ease) forwards; }
+.thanks-tick path { animation-delay: 0.45s; }
+@keyframes tick-draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .thanks-tick circle, .thanks-tick path { animation: none; stroke-dashoffset: 0; } }
