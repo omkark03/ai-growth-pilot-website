@@ -24,11 +24,12 @@ export function HeroScene({ label }: { label: string }) {
       const { createHeroScene } = await import("./scene");
       if (cancelled) return;
       const lg = window.matchMedia("(min-width: 1024px)").matches;
-      api = createHeroScene(el, {
+      api = await createHeroScene(el, {
         lite: !lg || navigator.hardwareConcurrency <= 4,
         still: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
         shiftX: lg ? 0.5 : 0,
       });
+      if (cancelled) return api.dispose();
       setReady(true);
 
       const hero = el.closest("section") ?? el;

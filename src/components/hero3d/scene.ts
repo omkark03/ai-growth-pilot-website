@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { createEagle, createTrail } from "./eagle";
+import { loadEagle, createTrail } from "./eagle";
 
 export type SceneOptions = {
   /** Lighter version for phones: fewer particles, lower pixel ratio. */
@@ -12,18 +12,19 @@ export type SceneOptions = {
 
 /** Eagle pose and motion. Tweak here to change how the eagle sits and flies. */
 export const POSE = {
-  rotX: -0.12, // lean back a touch
-  rotY: 0.22, // turn so the plates show their depth
-  rotZ: 0.12, // nose up: climbing
-  beat: 0.32, // wing beat strength (radians)
-  speed: 1.6, // wing beats per ~4 s
+  rotX: 0.35, // bank: show the top of the wings
+  rotY: -0.5, // turn: flying right and a little towards the viewer
+  rotZ: 0.22, // nose up: climbing
+  lift: 0.45, // wings raised at rest (radians)
+  beat: 0.35, // wing beat strength
+  speed: 1.6, // beats per ~4 s
 };
 
 /**
  * The hero 3D scene: logo eagle + glowing growth trail over a navy field of drifting light.
  * Plain three.js (no framework). Returns controls the React wrapper uses.
  */
-export function createHeroScene(canvas: HTMLCanvasElement, opts: SceneOptions) {
+export async function createHeroScene(canvas: HTMLCanvasElement, opts: SceneOptions) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, opts.lite ? 1.25 : 1.75));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -45,8 +46,9 @@ export function createHeroScene(canvas: HTMLCanvasElement, opts: SceneOptions) {
   scene.add(key, key2, rim, fill);
 
   // Eagle (from the logo) + the growth trail it leaves behind
-  const eagle = createEagle();
+  const eagle = await loadEagle();
   eagle.group.rotation.set(POSE.rotX, POSE.rotY, POSE.rotZ);
+  eagle.group.position.set(0.4, -0.4, 0); // tail sits at the end of the trail
   const trail = createTrail();
   const pose = new THREE.Group();
   pose.add(trail.group, eagle.group);
@@ -106,16 +108,17 @@ export function createHeroScene(canvas: HTMLCanvasElement, opts: SceneOptions) {
     const ease = 1 - Math.pow(1 - intro, 3);
 
     // Wing beat: glide, beat, glide
-    const beat = opts.still ? 0.12 : Math.sin(t * POSE.speed * 1.6) * POSE.beat * (0.6 + 0.4 * Math.sin(t * 0.5));
-    eagle.flap(beat);
+    const phase = t * POSE.speed * 1.6;
+    const beat = opts.still ? 0 : Math.sin(phase) * POSE.beat * (0.6 + 0.4 * Math.sin(t * 0.5));
+    eagle.flap(POSE.lift + beat, Math.sin(phase - 0.6) * POSE.beat * 0.5);
     trail.update(t, ease);
 
     // Pointer tilt + idle bob + scroll flight (up and away)
     pointer.x += (pointer.tx - pointer.x) * 0.05;
     pointer.y += (pointer.ty - pointer.y) * 0.05;
-    eagle.group.rotation.y = POSE.rotY + pointer.x * 0.4;
-    eagle.group.rotation.x = POSE.rotX - pointer.y * 0.2;
-    pose.position.y = (opts.shiftX > 0 ? 0.75 : 0.2) + Math.sin(t * 1.2) * 0.08 + scroll * 1.6 - (1 - ease) * 0.6;
+    eagle.group.rotation.y = POSE.rotY + pointer.x * 0.25;
+    eagle.group.rotation.x = POSE.rotX - pointer.y * 0.12;
+    pose.position.y = (opts.shiftX > 0 ? 1.05 : 0.35) + Math.sin(t * 1.2) * 0.08 + scroll * 1.6 - (1 - ease) * 0.6;
     pose.rotation.z = scroll * 0.25;
     camera.position.x = pointer.x * 0.35;
     camera.position.y = 0.3 + pointer.y * 0.2;

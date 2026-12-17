@@ -1,95 +1,54 @@
 import * as THREE from "three";
-import { LOGO } from "./logo-shape";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 
 /**
- * The logo eagle in 3D: every flat-colour facet of the logo becomes a thin extruded plate,
- * raised and tilted a little so light catches each fold like paper. Wings bend around a hinge
- * line (vertices are re-bent each frame), so the eagle can beat its wings.
+ * The eagle: a low-poly 3D model built in Blender (agp-website-assets/eagle-3d/model_eagle.py),
+ * served from /models/eagle.glb. Nodes: body, tail, eyes, and wingL_arm / wingR_arm with their
+ * wingX_hand children (pivots at shoulder and wrist) so the wings can beat.
+ * Facets get a light white / ice / slate variation like the logo.
  */
 
-const ROLE_COLOR = { white: "#f5f8fa", grey: "#dce4ec", slate: "#62758a" } as const;
-const ROLE_LIFT = { white: 0.07, grey: 0.045, slate: 0.02 } as const;
+const FACETS = [new THREE.Color("#f5f8fa"), new THREE.Color("#f5f8fa"), new THREE.Color("#dce4ec"), new THREE.Color("#c3ceda")];
 
-/** Wing hinges in logo units (the logo is 3 tall, centred): a point on each side of the shoulder. */
-const HINGES = [
-  { a: new THREE.Vector2(0.13, -0.17), b: new THREE.Vector2(-0.37, -0.69), side: -1 }, // near wing, upper left
-  { a: new THREE.Vector2(0.47, -0.07), b: new THREE.Vector2(0.96, -0.2), side: 1 }, // far wing, upper right
-];
-
-function shape(p: number[][], holes: number[][][]) {
-  const s = new THREE.Shape(p.map(([x, y]) => new THREE.Vector2(x, y)));
-  holes.forEach((h) => s.holes.push(new THREE.Path(h.map(([x, y]) => new THREE.Vector2(x, y)))));
-  return s;
+function facetColours(mesh: THREE.Mesh) {
+  const g = mesh.geometry.index ? mesh.geometry.toNonIndexed() : mesh.geometry;
+  const n = g.attributes.position.count;
+  const col = new Float32Array(n * 3);
+  for (let f = 0; f < n / 3; f++) {
+    const c = FACETS[(f * 7 + (f >> 2)) % FACETS.length];
+    for (let k = 0; k < 3; k++) col.set([c.r, c.g, c.b], (f * 3 + k) * 3);
+  }
+  g.setAttribute("color", new THREE.BufferAttribute(col, 3));
+  mesh.geometry = g;
 }
 
-function plate(p: number[][], h: number[][][], depth: number) {
-  const g = new THREE.ExtrudeGeometry(shape(p, h), { depth, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.008, bevelSegments: 1, curveSegments: 1 });
-  return g.toNonIndexed();
-}
-
-export function createEagle() {
-  const group = new THREE.Group();
-  const mats = Object.fromEntries(
-    Object.entries(ROLE_COLOR).map(([r, c]) => [r, new THREE.MeshStandardMaterial({ color: c, flatShading: true, roughness: 0.42, metalness: 0.08 })]),
-  ) as Record<keyof typeof ROLE_COLOR, THREE.MeshStandardMaterial>;
-
-  // Dark backing plate (the whole silhouette) so seams between facets read as folds, not holes
-  const backMat = new THREE.MeshStandardMaterial({ color: "#2a3d52", flatShading: true, roughness: 0.6 });
-  const parts: { geo: THREE.BufferGeometry; rest: Float32Array }[] = [];
-  const add = (geo: THREE.BufferGeometry, mat: THREE.Material) => {
-    group.add(new THREE.Mesh(geo, mat));
-    parts.push({ geo, rest: (geo.attributes.position.array as Float32Array).slice() });
-  };
-  LOGO.base.forEach((b) => {
-    const g = plate(b.p, b.h, 0.06);
-    g.translate(0, 0, -0.06);
-    add(g, backMat);
+export async function loadEagle(url = "/models/eagle.glb") {
+  const gltf = await new GLTFLoader().loadAsync(url);
+  const root = gltf.scene;
+  const white = new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.38, metalness: 0.12 });
+  const eye = new THREE.MeshStandardMaterial({ color: "#061423", roughness: 0.2 });
+  root.traverse((o) => {
+    const m = o as THREE.Mesh;
+    if (!m.isMesh) return;
+    if (m.name.startsWith("eye")) m.material = eye;
+    else {
+      facetColours(m);
+      m.material = white;
+    }
   });
-
-  // Facets: lifted by colour, each tilted a touch around its own centre (deterministic, not random)
-  LOGO.pieces.forEach((piece, i) => {
-    const g = plate(piece.p, piece.h, 0.035);
-    g.computeBoundingBox();
-    const c = new THREE.Vector3();
-    g.boundingBox!.getCenter(c);
-    g.translate(-c.x, -c.y, 0);
-    g.applyMatrix4(new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(Math.sin(i * 2.3) * 0.1, Math.cos(i * 1.7) * 0.1, 0)));
-    g.translate(c.x, c.y, ROLE_LIFT[piece.r]);
-    add(g, mats[piece.r]);
-  });
-
-  const axis = new THREE.Vector3();
-  const q = new THREE.Quaternion();
-  const v = new THREE.Vector3();
-  const pivot = new THREE.Vector3();
-
-  /** angle: wing beat in radians (positive lifts the wings towards the viewer). */
-  const flap = (angle: number) => {
-    for (const { geo, rest } of parts) {
-      const pos = geo.attributes.position as THREE.BufferAttribute;
-      const out = pos.array as Float32Array;
-      out.set(rest);
-      for (const h of HINGES) {
-        const dir = new THREE.Vector2().subVectors(h.b, h.a).normalize();
-        axis.set(dir.x, dir.y, 0);
-        pivot.set(h.a.x, h.a.y, 0);
-        for (let i = 0; i < out.length; i += 3) {
-          // signed distance from the hinge line, positive on the wing side
-          const d = ((out[i] - h.a.x) * dir.y - (out[i + 1] - h.a.y) * dir.x) * h.side;
-          if (d <= 0) continue;
-          const w = Math.min(1, d / 0.6);
-          q.setFromAxisAngle(axis, angle * w * w * h.side * -1);
-          v.set(out[i], out[i + 1], out[i + 2]).sub(pivot).applyQuaternion(q).add(pivot);
-          out[i] = v.x;
-          out[i + 1] = v.y;
-          out[i + 2] = v.z;
-        }
-      }
-      pos.needsUpdate = true;
+  const node = (name: string) => root.getObjectByName(name)!;
+  const wings = [
+    { arm: node("wingL_arm"), hand: node("wingL_hand"), sign: 1 },
+    { arm: node("wingR_arm"), hand: node("wingR_hand"), sign: -1 },
+  ];
+  /** lift: wing angle in radians (positive = raised); the hand follows a little behind. */
+  const flap = (lift: number, handLift: number) => {
+    for (const w of wings) {
+      w.arm.rotation.x = lift * w.sign;
+      w.hand.rotation.x = handLift * w.sign;
     }
   };
-
-  return { group, flap };
+  return { group: root, flap };
 }
 
 /**
