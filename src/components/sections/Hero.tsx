@@ -62,7 +62,7 @@ export function Hero() {
   return (
     <section id="hero" className="pt-3">
       <div className="container-wide">
-        <div className="on-dark relative overflow-hidden rounded-xl bg-brand-deep text-white">
+        <div className="on-dark glow-spot relative overflow-hidden rounded-xl bg-brand-deep text-white">
           {/* Soft blue/cyan light behind the eagle */}
           <div aria-hidden className="absolute inset-0 bg-[radial-gradient(60%_70%_at_75%_40%,rgb(0_153_255/0.28),transparent_70%),radial-gradient(40%_50%_at_85%_20%,rgb(0_240_255/0.14),transparent_70%)]" />
           {/* 3D eagle: whole card on desktop, top block on mobile */}

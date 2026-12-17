@@ -93,7 +93,7 @@ export function Report() {
                     {c.sources.map((s, i) => (
                       <li key={s.label} className="flex items-center gap-1.5">
                         <span className="size-2 rounded-full" style={{ background: ["var(--brand)", "var(--signal)", "var(--accent)"][i] }} />
-                        {s.label} {s.pct}%
+                        {s.label} <span data-count>{s.pct}%</span>
                       </li>
                     ))}
                   </ul>

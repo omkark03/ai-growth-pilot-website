@@ -28,3 +28,7 @@ Not included: new pages/features/tools, content writing, SEO work, third-party i
 | Privacy, Terms, Cookies, Accessibility text | `src/content/legal.ts` |
 | Colours, radius, fonts | `src/app/globals.css` (tokens), `src/app/layout.tsx` (fonts) |
 | Security headers / CSP (add GA4 domains here) | `next.config.ts` |
+
+| Animations and effects | src/components/motion/config.ts (timings), classes listed in docs/CHANGES.md R46 |
+| Home positioning + AI search block | src/content/home.ts `positioning` |
+| Services journey stages | src/content/services/journey.ts |

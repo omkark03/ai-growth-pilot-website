@@ -24,7 +24,7 @@ export function PhotoFrame({
 }) {
   const r = radius === "md" ? "rounded-md" : radius === "lg" ? "rounded-lg" : "rounded-xl";
   return (
-    <figure className={`relative overflow-hidden border border-line bg-bg-alt ${r} ${className}`} style={{ aspectRatio: ratio }}>
+    <figure className={`media-reveal parallax relative overflow-hidden border border-line bg-bg-alt ${r} ${className}`} style={{ aspectRatio: ratio }}>
       {src ? (
         <Image src={src} alt={alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" priority={priority} />
       ) : (

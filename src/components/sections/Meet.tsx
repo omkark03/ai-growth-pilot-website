@@ -14,7 +14,7 @@ export function Meet() {
         <div className="relative mx-auto w-full max-w-[34rem] lg:mx-0">
           <figure className="relative rotate-[-2.5deg] bg-white p-3 pb-12 shadow-lg">
             <span aria-hidden className="absolute -top-3 left-1/2 h-6 w-24 -translate-x-1/2 rotate-[3deg] bg-[#e9e2d4]/80 shadow-sm" />
-            <div className="relative aspect-[4/3] overflow-hidden">
+            <div className="media-reveal parallax relative aspect-[4/3] overflow-hidden">
               <Image src={c.photo.src} alt={c.photo.alt} fill sizes="(min-width: 1024px) 540px, 90vw" className="object-cover object-[30%_50%]" />
             </div>
             <figcaption className="absolute bottom-3 left-4 font-[family-name:var(--font-sign)] text-[26px] text-ink-2">Toronto, ON</figcaption>

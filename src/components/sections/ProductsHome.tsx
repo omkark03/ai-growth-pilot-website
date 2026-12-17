@@ -21,7 +21,7 @@ export function ProductsHome() {
         <ul className="mt-12 grid gap-5 md:grid-cols-2">
           {products.map((p) => (
             <li key={p.slug}>
-              <Link href={productHref(p.slug)} className="group block h-full rounded-xl bg-bg-alt p-3 transition-shadow duration-300 hover:shadow-lg">
+              <Link href={productHref(p.slug)} className="glow-card group block h-full rounded-xl bg-bg-alt p-3 transition-shadow duration-300 hover:shadow-lg">
                 <ProductShot shot={p.shot} />
                 <div className="px-5 pb-6 pt-7">
                   <div>

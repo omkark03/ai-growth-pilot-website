@@ -112,7 +112,7 @@ export function SiteHeader() {
             <Link
               href={site.primaryCta.href}
               {...extProps(site.primaryCta.href)}
-              className="group hidden h-12 items-center gap-3 rounded-full bg-ink pl-6 pr-1.5 text-[15px] font-semibold text-bg transition-colors hover:bg-brand-deep lg:inline-flex"
+              className="magnetic group hidden h-12 items-center gap-3 rounded-full bg-ink pl-6 pr-1.5 text-[15px] font-semibold text-bg transition-colors hover:bg-brand-deep lg:inline-flex"
             >
               {site.primaryCta.label}
               <span aria-hidden className="grid size-9 place-items-center rounded-full bg-bg/15 transition-transform duration-200 group-hover:translate-x-0.5">

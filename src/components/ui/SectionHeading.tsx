@@ -28,7 +28,7 @@ export function SectionHeading({
   return (
     <div className={align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}>
       {badge && <div className={`mb-6 ${align === "center" ? "flex justify-center" : ""}`}>{badge}</div>}
-      <Tag id={id} className={`font-display font-semibold ${sizeCls}`}>
+      <Tag id={id} data-anim="rise" className={`font-display font-semibold ${sizeCls}`}>
         <span className="block">
           <T>{strong}</T>
         </span>
@@ -37,7 +37,7 @@ export function SectionHeading({
           </span>}
       </Tag>
       {intro && (
-        <p className={`mt-5 text-lead text-ink-2 ${align === "center" ? "mx-auto max-w-xl" : "max-w-xl"}`}>{intro}</p>
+        <p data-anim="fade" style={{ ["--delay" as string]: "150ms" }} className={`mt-5 text-lead text-ink-2 ${align === "center" ? "mx-auto max-w-xl" : "max-w-xl"}`}>{intro}</p>
       )}
     </div>
   );

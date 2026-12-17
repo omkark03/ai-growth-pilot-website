@@ -6,7 +6,7 @@ const service: Service = {
   slug: "seo-geo-aeo",
   name: "SEO, GEO, AEO, AIO and SXO",
   group: "get-found",
-  line: "Get found on Google and in AI answers like ChatGPT and Gemini.",
+  line: "Be the business AI recommends. Get found on Google and in ChatGPT and Gemini answers.",
   reel: { title: "What are GEO and AEO? SEO for AI search", href: defaultReel },
   intro: "[[Search is changing: people now ask Google, ChatGPT and Gemini for recommendations. We make your site easy for both search engines and AI answers to understand and trust, so you get named in the results and the answers.]]",
   includes: ["Technical SEO fixes", "Content built for Google and AI answers", "Schema and structured data", "Search experience (SXO) improvements"],

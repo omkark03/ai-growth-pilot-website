@@ -23,7 +23,7 @@ export const blogPage = {
     label: "Put this into practice",
     title: "Want this done for your {{business?}}",
     body: "Book a free call and we'll look at your website and Google profile with you. You get a short plan, with or without us.",
-    primary: "Book a free call",
+    primary: "Get your free 2027 growth plan",
     secondary: "Check your growth",
   },
 };

@@ -10,7 +10,7 @@ export function Plans() {
         <SectionHeading id="plans-title" strong={plans.title} quiet={plans.quiet} />
         <ul className="mt-14 grid gap-4 lg:grid-cols-3">
           {plans.items.map((p) => (
-            <li key={p.name} className={`flex flex-col rounded-lg border p-6 sm:p-8 ${p.featured ? "border-brand bg-surface shadow-md" : "border-line bg-surface"}`}>
+            <li key={p.name} className={`glow-card flex flex-col rounded-lg border p-6 sm:p-8 ${p.featured ? "border-brand bg-surface shadow-md" : "border-line bg-surface"}`}>
               {p.featured && <p className="mb-3 text-small font-medium text-brand">Most clients start here</p>}
               <h3 className="font-display text-[26px] font-semibold tracking-[-0.025em]">{p.name}</h3>
               <p className="mt-2 text-body text-ink-2">{p.for}</p>

@@ -54,3 +54,10 @@ Two kinds: **review changes** (Omkar's feedback during the build, included) and 
 - Stage order and text: src/content/services/journey.ts (only place to change it). Service text still comes from each service file.
 - Line fills as you scroll, sticky stage map shows the current stage, cards zigzag on desktop, line on the left on mobile. Ends with a loop back + CTA band.
 - BlogCta generalised to ui/CtaBand (blog + services share it).
+
+## R46 (17 Dec): Motion, effects and positioning (approved items 1-9, 11, 12, 16, 17)
+- Motion system in src/components/motion/: config.ts (all timings), Motion.tsx (Lenis smooth scroll, glide to #anchors, reveals), effects.ts (in-view, count-up, cyan pointer glow, magnetic CTAs, marquee speed), PageTransition.tsx (navy wipe with cyan edge on page change + first-visit intro with eagle and 0-100 counter, once per tab session).
+- Opt-in classes: data-anim="rise|fade", data-count, .glow-card, .glow-spot, .magnetic, .media-reveal, .parallax, .grow-band, .wordmark-rise. CSS in globals.css "Motion" block. All off with reduced motion.
+- Accent words get a one-time cyan shine; footer wordmark rises and a cyan sheen passes.
+- Home: new Positioning section under the hero (bold line + AI search offer with drawn AI answer). CTA "Get your free 2027 growth plan" (positioning, services + blog CTA bands).
+- New dependency: lenis.

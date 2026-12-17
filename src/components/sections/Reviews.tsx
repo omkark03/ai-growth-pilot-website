@@ -10,7 +10,7 @@ const avatar = ["#5e6ad2", "#1e8e3e", "#d93025", "#e37400", "#8430ce", "#127c8a"
 
 export function Reviews() {
   const cards = c.items.map((r, i) => (
-    <figure key={i} className="rounded-lg border border-line bg-surface p-5 shadow-sm">
+    <figure key={i} className="glow-card rounded-lg border border-line bg-surface p-5 shadow-sm">
       <figcaption className="flex items-center gap-3">
         <span aria-hidden className="grid size-10 place-items-center rounded-full font-semibold text-white" style={{ background: avatar[i % avatar.length] }}>
           {plain(r.name).charAt(0)}
@@ -57,7 +57,7 @@ export function Reviews() {
             <GoogleG className="size-8" />
             <div>
               <p className="flex items-center gap-2">
-                <span className="font-display text-[28px] font-semibold leading-none">
+                <span data-count className="font-display text-[28px] font-semibold leading-none">
                   <T>{c.rating}</T>
                 </span>
                 <Stars className="size-4" />

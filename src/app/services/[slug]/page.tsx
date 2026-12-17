@@ -78,7 +78,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </h2>
         <ol className="mt-8 grid gap-6 md:grid-cols-3">
           {s.steps.map((st, i) => (
-            <li key={st.name} className="rounded-lg border border-line bg-surface p-6">
+            <li key={st.name} className="glow-card rounded-lg border border-line bg-surface p-6">
               <p className="font-display text-small font-semibold text-ink-3">Step {i + 1}</p>
               <h3 className="mt-2 font-display text-h3 font-semibold">{st.name}</h3>
               <p className="mt-2 text-body text-ink-2">

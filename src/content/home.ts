@@ -15,6 +15,24 @@ export const hero = {
   },
 };
 
+// Under the hero: who we are in one bold line (NoGood-style) + AI search as the lead offer.
+export const positioning = {
+  label: "Why AI Growth Pilot",
+  line: "Not another agency. {{Your growth team.}}",
+  body: "One small team that builds your website, gets you found and follows up every lead, with AI doing the busywork. You get one plan, one report and one person to call.",
+  ai: {
+    label: "New: AI search",
+    title: "Be the business {{AI recommends.}}",
+    body: "People now ask ChatGPT, Gemini and Google's AI for the best plumber, dentist or salon near them. We make sure your name is in the answer.",
+    link: "How AI search works",
+    // Drawn chat, illustrative only
+    prompt: "Who's the best emergency plumber in Mississauga?",
+    answerIntro: "Here are three well reviewed options near you:",
+    answers: ["[[Your business]] · 4.9 stars, open 24/7", "[[Competitor A]] · 4.6 stars", "[[Competitor B]] · 4.4 stars"],
+  },
+  cta: "Get your free 2027 growth plan",
+};
+
 export const growthCheck = {
   title: "Check your growth",
   sub: "Free. Takes about a minute. No sign-up.",

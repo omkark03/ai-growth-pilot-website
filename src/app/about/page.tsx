@@ -17,7 +17,7 @@ export default function AboutPage() {
     <>
       <section className="container-site grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-[1fr_1.1fr]">
         <SectionHeading as="h1" size="h1" strong={c.title} quiet={c.quiet} intro={<T>{c.intro}</T>} />
-        <div className="relative aspect-[3/2] overflow-hidden rounded-xl">
+        <div className="media-reveal parallax relative aspect-[3/2] overflow-hidden rounded-xl">
           <Image src={c.photo.src} alt={c.photo.alt} fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
         </div>
       </section>

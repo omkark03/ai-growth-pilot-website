@@ -27,7 +27,7 @@ export default function ContactPage() {
           <ul id="book" className="anchor mt-8 grid flex-1 auto-rows-fr gap-2.5 sm:grid-cols-2">
             {ways.map(({ Icon, label, detail, href, external }) => (
               <li key={label}>
-                <a href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="flex h-full items-center gap-3 rounded-lg border border-line bg-surface px-4 py-3.5 transition-colors hover:border-ink-3">
+                <a href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="glow-card flex h-full items-center gap-3 rounded-lg border border-line bg-surface px-4 py-3.5 transition-colors hover:border-ink-3">
                   <Icon className="size-5 shrink-0 text-brand" aria-hidden />
                   <span className="min-w-0 break-words">
                     <span className="block font-semibold">{label}</span>

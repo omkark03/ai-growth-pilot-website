@@ -8,7 +8,7 @@ import { Stars, GoogleG } from "@/components/ui/Stars";
 
 function Websites() {
   return (
-    <div className="relative mx-auto aspect-[4/5] w-full max-w-[26rem] overflow-hidden rounded-xl">
+    <div className="media-reveal parallax relative mx-auto aspect-[4/5] w-full max-w-[26rem] overflow-hidden rounded-xl">
       <Image src="/images/sample-website-phone.webp" alt="" fill sizes="(min-width: 1024px) 420px, 90vw" className="object-cover" />
     </div>
   );
@@ -159,7 +159,7 @@ function AdsLeads() {
 
 function Brand() {
   return (
-    <div className="relative mx-auto aspect-[4/3] w-full overflow-hidden rounded-xl">
+    <div className="media-reveal parallax relative mx-auto aspect-[4/3] w-full overflow-hidden rounded-xl">
       <Image src="/images/sample-brand-flatlay.webp" alt="" fill sizes="(min-width: 1024px) 560px, 90vw" className="object-cover" />
     </div>
   );

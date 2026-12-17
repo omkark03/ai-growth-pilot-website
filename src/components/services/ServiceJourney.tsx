@@ -77,7 +77,7 @@ export function ServiceJourney() {
 
 function ServiceCard({ s, label }: { s: Service; label: string }) {
   return (
-    <article className="group relative rounded-xl border border-line bg-surface p-6 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-[0_18px_40px_-20px_rgba(10,26,44,0.25)] sm:p-7">
+    <article className="glow-card group relative rounded-xl border border-line bg-surface p-6 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-[0_18px_40px_-20px_rgba(10,26,44,0.25)] sm:p-7">
       <p className="font-mono text-[11px] tracking-[0.14em] text-ink-3">{label}</p>
       <h3 className="mt-2 font-display text-h3 font-semibold">
         <Link href={serviceHref(s.slug)} className="after:absolute after:inset-0 after:rounded-xl">

@@ -8,7 +8,7 @@ export type CtaBandText = { label: string; title: string; body: string; primary:
 /** Navy band that closes a page: book a call (Calendly) + growth check. Text comes from the page's content file. */
 export function CtaBand({ text: c }: { text: CtaBandText }) {
   return (
-    <section aria-label={c.label} className="on-dark relative overflow-hidden rounded-xl bg-brand-deep px-6 py-12 text-brand-ink sm:px-12 sm:py-14">
+    <section aria-label={c.label} className="on-dark glow-spot grow-band relative overflow-hidden rounded-xl bg-brand-deep px-6 py-12 text-brand-ink sm:px-12 sm:py-14">
       <div aria-hidden className="pointer-events-none absolute -right-20 -top-24 size-[26rem] rounded-full bg-accent/25 blur-[90px]" />
       <div aria-hidden className="pointer-events-none absolute -bottom-32 right-1/3 size-[18rem] rounded-full bg-cyan/15 blur-[90px]" />
       <div className="relative grid items-center gap-8 md:grid-cols-[1.4fr_auto]">
@@ -20,7 +20,7 @@ export function CtaBand({ text: c }: { text: CtaBandText }) {
           <p className="mt-4 max-w-xl text-lead text-white/75">{c.body}</p>
         </div>
         <div className="flex flex-col gap-3 sm:flex-row md:flex-col">
-          <a href={routes.book} {...extProps(routes.book)} className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-accent px-6 font-semibold text-white transition-colors hover:bg-[#0088e6]">
+          <a href={routes.book} {...extProps(routes.book)} className="magnetic inline-flex h-12 items-center justify-center gap-2 rounded-full bg-accent px-6 font-semibold text-white transition-colors hover:bg-[#0088e6]">
             {c.primary} <Arrow />
           </a>
           <Link href={routes.growthCheck} className="inline-flex h-12 items-center justify-center rounded-full border border-white/25 px-6 font-semibold transition-colors hover:border-white/60">

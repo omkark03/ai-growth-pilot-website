@@ -22,7 +22,7 @@ export const journeyPage = {
     label: "Free first call",
     title: "Not sure where {{to start?}}",
     body: "Tell us about your business and we'll tell you which stage needs work first. Free, no pressure.",
-    primary: "Book a free call",
+    primary: "Get your free 2027 growth plan",
     secondary: "Run the free growth check",
   },
 };

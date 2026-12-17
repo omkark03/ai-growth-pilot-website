@@ -20,7 +20,7 @@ export function SiteFooter() {
       </div>
 
       <div className="container-site pt-[var(--section)]">
-        <h2 className="font-display text-display font-medium leading-[0.98] tracking-[-0.035em]">
+        <h2 data-anim="rise" className="font-display text-display font-medium leading-[0.98] tracking-[-0.035em]">
           <span className="block">{f.title}</span>
           <span className="block">
             <T>{f.titleAccent}</T>
@@ -33,7 +33,7 @@ export function SiteFooter() {
             Email address
           </label>
           <input id="footer-email" name="email" type="email" required maxLength={120} autoComplete="email" placeholder={f.emailPlaceholder} className="h-11 min-w-0 flex-1 bg-transparent text-[16px] placeholder:text-ink-3 focus:outline-none" />
-          <button type="submit" className="h-11 shrink-0 rounded-full bg-ink px-5 text-small font-semibold text-bg transition-opacity hover:opacity-90">
+          <button type="submit" className="magnetic h-11 shrink-0 rounded-full bg-ink px-5 text-small font-semibold text-bg transition-opacity hover:opacity-90">
             {f.emailButton}
           </button>
         </form>
@@ -74,17 +74,31 @@ export function SiteFooter() {
       </div>
 
       {/* Giant wordmark: SVG text stretched edge to edge, navy fading to Electric Blue at the end */}
-      <div className="mt-14 px-[clamp(14px,2.2vw,36px)] sm:mt-20">
+      <div data-anim="wordmark" className="wordmark-rise relative mt-14 px-[clamp(14px,2.2vw,36px)] sm:mt-20">
         <svg aria-hidden viewBox="0 0 1000 100" className="block h-auto w-full select-none overflow-visible">
           <defs>
             <linearGradient id="footer-wordmark" x1="0" x2="1000" y1="0" y2="0" gradientUnits="userSpaceOnUse">
               <stop offset="0.55" stopColor="var(--ink)" />
               <stop offset="1" stopColor="var(--accent)" />
             </linearGradient>
+            {/* Cyan sheen that sweeps across once (CSS: .wordmark-sheen) */}
+            <linearGradient id="footer-sheen" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0.3" stopColor="#00e5ff" stopOpacity="0" />
+              <stop offset="0.5" stopColor="#00e5ff" stopOpacity="0.95" />
+              <stop offset="0.7" stopColor="#00e5ff" stopOpacity="0" />
+            </linearGradient>
+            <clipPath id="footer-wordmark-clip">
+              <text x="0" y="96" textLength="1000" lengthAdjust="spacingAndGlyphs" className="font-display" style={{ fontSize: 133, fontWeight: 700, letterSpacing: "-0.045em" }}>
+                {f.wordmark}
+              </text>
+            </clipPath>
           </defs>
           <text x="0" y="96" textLength="1000" lengthAdjust="spacingAndGlyphs" fill="url(#footer-wordmark)" className="font-display" style={{ fontSize: 133, fontWeight: 700, letterSpacing: "-0.045em" }}>
             {f.wordmark}
           </text>
+          <g clipPath="url(#footer-wordmark-clip)">
+            <rect className="wordmark-sheen" x="0" y="0" width="420" height="110" fill="url(#footer-sheen)" />
+          </g>
         </svg>
       </div>
 

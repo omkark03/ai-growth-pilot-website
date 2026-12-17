@@ -5,6 +5,8 @@ import { SiteFooter } from "@/components/sections/SiteFooter";
 import { CookieBar } from "@/components/CookieBar";
 import { ChatLauncher } from "@/components/ChatLauncher";
 import { domain } from "@/content/links";
+import { Motion } from "@/components/motion/Motion";
+import { PageTransition, introScript } from "@/components/motion/PageTransition";
 import "./globals.css";
 
 // Fonts (same pair as altostudio.in): Syne = headings + footer wordmark, Inter = body. Swap here, everything follows.
@@ -23,13 +25,18 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${syne.variable} ${inter.variable} ${mono.variable} ${sign.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${syne.variable} ${inter.variable} ${mono.variable} ${sign.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
+      </head>
       <body>
         <SiteHeader />
         <main>{children}</main>
         <SiteFooter />
         <ChatLauncher />
         <CookieBar />
+        <PageTransition />
+        <Motion />
       </body>
     </html>
   );

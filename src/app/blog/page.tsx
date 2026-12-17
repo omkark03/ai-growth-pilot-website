@@ -26,7 +26,7 @@ export default function BlogPage() {
         </h2>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {topics.map((t) => (
-            <div key={t.id} className="rounded-lg border border-line bg-surface p-6">
+            <div key={t.id} className="glow-card rounded-lg border border-line bg-surface p-6">
               <p className="flex items-center justify-between font-display text-[18px] font-semibold">
                 {t.name}
                 <span className="rounded-xs bg-bg-alt px-2 py-0.5 text-tiny font-medium text-ink-3">{t.posts.length}</span>
