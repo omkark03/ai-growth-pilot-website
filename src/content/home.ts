@@ -133,33 +133,6 @@ export const journey = {
   ],
 };
 
-export const included = {
-  title: "Included with",
-  quiet: "every website.",
-  intro: "No surprise add-ons for the basics. Every site we build comes with these.",
-  items: [
-    "Mobile-first design",
-    "Fast, secure hosting setup",
-    "Contact form sent to your email",
-    "Automatic reply to every enquiry",
-    "Google Analytics + Search Console",
-    "Basic SEO for every page",
-    "Cookie consent (Canada + US ready)",
-    "[[30]] days of free fixes after launch",
-  ],
-  email: {
-    from: "Your website",
-    subject: "New enquiry: kitchen sink leak",
-    time: "9:42 PM",
-    fields: [
-      ["Name", "[[Priya S.]]"],
-      ["Phone", "[[(416) 555-0148]]"],
-      ["Needs", "Leak under kitchen sink, can do tomorrow morning"],
-      ["Came from", "Google Maps"],
-    ],
-  },
-};
-
 export const report = {
   title: "Know {{what's working.}}",
   quiet: "Every month, in plain words.",
@@ -213,6 +186,22 @@ export const switching = {
   before: "Before",
   after: "After",
   checklistTitle: "We carry over",
+  // Shown beside the Switching heading (merged from the old "Included" section)
+  included: {
+    title: "Included with",
+    quiet: "every website.",
+    intro: "No surprise add-ons for the basics. Every site we build comes with these.",
+    items: [
+      "Mobile-first design",
+      "Fast, secure hosting setup",
+      "Contact form sent to your email",
+      "Automatic reply to every enquiry",
+      "Google Analytics + Search Console",
+      "Basic SEO for every page",
+      "Cookie consent (Canada + US ready)",
+      "[[30]] days of free fixes after launch",
+    ],
+  },
   checklist: ["Your domain", "Your email", "Your Google profile", "Your reviews", "Your Google rankings (with redirects)", "All your content"],
 };
 

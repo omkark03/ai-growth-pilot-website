@@ -54,7 +54,7 @@ Every section is specified here before it is built, then tested against it.
 - **Problems**: static cards (not clickable). "Check your score" scrolls to tool + focuses field.
 - **Services**: website = panel with phone sketch + button. Other services = rows; whole row is one link, arrow nudges 4 px on hover/focus, bg shifts.
 - **How it works**: flow diagram (scrolls sideways under 720 px), 5 steps below.
-- **Included**: checklist + drawn lead email (figure with aria-label). Buttons inside the drawing are not interactive (spans).
+- **Included**: now part of Switching (checklist beside the heading, no lead email drawing).
 - **Monthly report**: drawn figure, values are placeholders.
 - **Reviews**: placeholders until real reviews with permission.
 - **Switching**: 3 steps on a line (desktop), stacked (mobile).

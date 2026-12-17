@@ -41,3 +41,4 @@ Two kinds: **review changes** (Omkar's feedback during the build, included) and 
 | R35 | 2026-12-17 | Logo wordmark redrawn in Syne (site SVGs + whole logo kit zip); footer wordmark now edge to edge, less space above it, bigger bottom bar text, kept clear of the chat button | Omkar | review change | n/a | Done |
 | R36 | 2026-12-17 | Preview bar (placeholder highlight) removed from the site; dummy text stays marked `[[...]]` in content files | Omkar | review change | n/a | Done |
 | R37 | 2026-12-17 | Home "Every call, answered" AI assistant band removed | Omkar | review change | n/a | Done |
+| R38 | 2026-12-17 | "Included with every website" merged into the Switching section (beside its heading); lead email card and the separate section removed | Omkar | review change | n/a | Done |
