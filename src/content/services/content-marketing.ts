@@ -7,6 +7,7 @@ const service: Service = {
   name: "Content marketing",
   group: "get-found",
   line: "Helpful articles and pages that answer what your customers ask.",
+  impact: "Helpful content answers buyers' questions before they ask, so they arrive already trusting you. Google ranks you higher for it too.",
   reel: { title: "Why content still wins customers", href: defaultReel },
   intro: "[[Helpful articles, guides and pages that answer the exact questions your customers ask before they buy. Every piece is written to rank on Google, show up in AI answers and turn readers into enquiries.]]",
   includes: ["Content plan from real customer questions", "Blog posts and guides", "Service and FAQ pages", "Repurposed for social"],

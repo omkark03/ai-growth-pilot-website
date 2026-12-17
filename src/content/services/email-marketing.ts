@@ -7,6 +7,7 @@ const service: Service = {
   name: "Email marketing",
   group: "ads-leads",
   line: "Emails that bring past customers back.",
+  impact: "Your past customers are your easiest sales. A simple email keeps you top of mind for repeat visits and referrals.",
   reel: { title: "Is email marketing still worth it?", href: defaultReel },
   intro: "[[Newsletters and automated emails that bring past customers back: reminders, offers, reviews and seasonal campaigns. Set up once, working every month.]]",
   includes: ["List setup and sign-up forms", "Monthly newsletters", "Automated follow-ups", "Open and click reporting"],

@@ -7,6 +7,7 @@ const service: Service = {
   name: "Social media marketing",
   group: "social",
   line: "Paid reach on Facebook, Instagram, LinkedIn, X, YouTube and Pinterest.",
+  impact: "Ads put you in front of the exact people who need you this week, and you can see what every dollar brought in.",
   reel: { title: "Organic vs paid social, explained", href: defaultReel },
   intro: "[[Paid campaigns on Facebook, Instagram, LinkedIn, X, YouTube and Pinterest that reach the right people near you before they start searching. Every dollar tracked to leads and sales.]]",
   includes: ["Campaigns on Facebook and Instagram", "LinkedIn, X, YouTube and Pinterest", "Audience and retargeting setup", "Creative testing"],

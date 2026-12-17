@@ -7,6 +7,7 @@ const service: Service = {
   name: "Graphic design",
   group: "brand",
   line: "Flyers, menus, posts and signs that look professional.",
+  impact: "People judge your business by how it looks before they ever call. Clean, consistent design makes you look like the safe choice.",
   reel: { title: "Good design vs. cheap design", href: defaultReel },
   intro: "[[Professional designs for everything you print and post: social graphics, flyers, menus, signs, banners and ad creatives, all on brand.]]",
   includes: ["Social media graphics", "Flyers and menus", "Signage and banners", "Ad creatives"],

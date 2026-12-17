@@ -7,6 +7,7 @@ const service: Service = {
   name: "AI automation",
   group: "ai",
   line: "n8n and AI workflows that answer, follow up and book for you.",
+  impact: "Every lead that waits loses interest. Automations reply, follow up and book in seconds, even at 10 PM.",
   reel: { title: "What AI automation can do for your business", href: defaultReel },
   intro: "[[AI and n8n workflows that do the busywork for you: text back missed calls, answer questions on your site and WhatsApp, follow up with leads, book appointments and update your CRM.]]",
   includes: ["Missed-call text back", "AI chat on website and WhatsApp", "n8n workflows between your tools", "CRM and booking automations"],

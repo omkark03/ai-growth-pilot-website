@@ -321,3 +321,12 @@ html.intro-out .intro-screen { transform: translateY(-100%); }
   .wordmark-rise > svg { transform: none; transition: none; }
   .wordmark-rise.in .wordmark-sheen { animation: none; }
 }
+
+/* Service flip cards (components/services/FlipCard.tsx): both faces share one grid cell, so height = taller face */
+.flip { perspective: 1400px; }
+.flip-inner { display: grid; transform-style: preserve-3d; transition: transform 0.7s cubic-bezier(0.3, 0.7, 0.2, 1); }
+.flip-face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flip-back { transform: rotateY(180deg); }
+.flip.is-flipped .flip-inner { transform: rotateY(180deg); }
+@media (hover: hover) and (pointer: fine) { .flip:hover .flip-inner { transform: rotateY(180deg); } }
+@media (prefers-reduced-motion: reduce) { .flip-inner { transition: none; } }

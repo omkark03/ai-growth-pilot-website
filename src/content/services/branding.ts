@@ -7,6 +7,7 @@ const service: Service = {
   name: "Branding",
   group: "brand",
   line: "A name, logo and look people remember.",
+  impact: "A clear, consistent brand makes you look established, so people pick you and are happy to pay a fair price.",
   reel: { title: "Why branding matters for small businesses", href: defaultReel },
   intro: "[[A name, logo and look that people remember and trust. We design your logo, colours, fonts and a simple brand guide, then apply it to cards, signs and social.]]",
   includes: ["Logo and brand mark", "Colours and fonts", "Brand guidelines", "Business cards and stationery"],

@@ -7,6 +7,7 @@ const service: Service = {
   name: "Social media management",
   group: "social",
   line: "Regular posts that look like you, not a template.",
+  impact: "An empty or stale profile looks like a closed business. Regular posts show you're active, real and worth trusting.",
   reel: { title: "What good social media looks like for a growing business", href: defaultReel },
   intro: "[[Regular posts, stories and reels that look like your business, not a template. We plan the month, create the content, write the captions and reply to comments and messages.]]",
   includes: ["Monthly content calendar", "Posts, stories and reels", "Captions and hashtags", "Comment and DM replies"],

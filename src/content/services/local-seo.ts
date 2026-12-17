@@ -7,6 +7,7 @@ const service: Service = {
   name: "Local SEO",
   group: "get-found",
   line: "Show up in Google Maps when people nearby search for what you do.",
+  impact: "When someone nearby searches for what you do, the top 3 on Google Maps get most of the calls. Not being there means not being chosen.",
   reel: { title: "What is Local SEO and why it matters", href: defaultReel },
   intro: "[[Local SEO gets your business into the top three results on Google Maps when people nearby search for what you do. We set up and manage your Google Business Profile, build service-area pages and fix your listings across the web.]]",
   includes: ["Google Business Profile set up and managed", "Service-area pages", "Local citations and listings", "Monthly ranking report"],

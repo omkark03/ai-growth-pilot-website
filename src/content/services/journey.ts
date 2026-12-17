@@ -13,6 +13,9 @@ export const journeyPage = {
   stageLabel: "Stage",
   youGet: "You get",
   details: "View details",
+  why: "Why it matters",
+  watch: "Watch the 60-second reel",
+  flipBack: "Back to the card",
   loop: {
     title: "Then we go round {{again.}}",
     body: "Every month you get a short report in plain words. We find the next stage to push and keep the whole journey moving.",

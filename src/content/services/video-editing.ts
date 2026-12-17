@@ -7,6 +7,7 @@ const service: Service = {
   name: "Video editing",
   group: "social",
   line: "Short videos and reels, edited to be watched to the end.",
+  impact: "Video is what people stop scrolling for. Short, clear clips explain your service faster than any page of text.",
   reel: { title: "Why short video sells", href: defaultReel },
   intro: "[[Short videos and reels edited to be watched to the end: hooks, captions, music and your branding. Send us your raw clips and get scroll-stopping videos back.]]",
   includes: ["Reels and shorts", "Captions and subtitles", "Brand intro and outro", "Edits from your raw clips"],

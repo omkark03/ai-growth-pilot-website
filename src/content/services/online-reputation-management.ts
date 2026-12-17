@@ -7,6 +7,7 @@ const service: Service = {
   name: "Online reputation management",
   group: "get-found",
   line: "More good reviews, and a calm reply to every bad one.",
+  impact: "Reviews are the first thing people compare. A few recent 5-star reviews can win the call over a cheaper competitor.",
   reel: { title: "How reviews decide who gets the call", href: defaultReel },
   intro: "[[More five-star reviews, and a calm, professional reply to every review, good or bad. We set up a simple system that asks every happy customer and watches your reputation across Google, Facebook and Yelp.]]",
   includes: ["Review request system", "Replies to every review", "Review monitoring across sites", "Review widgets on your website"],

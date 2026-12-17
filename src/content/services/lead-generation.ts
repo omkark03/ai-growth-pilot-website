@@ -7,6 +7,7 @@ const service: Service = {
   name: "Lead generation",
   group: "ads-leads",
   line: "A steady flow of enquiries from people ready to buy.",
+  impact: "A steady flow of enquiries means you stop riding the ups and downs of word of mouth.",
   reel: { title: "Where good leads really come from", href: defaultReel },
   intro: "[[A steady flow of enquiries from people ready to buy. We build landing pages, run Google and Meta lead campaigns and track every lead to the source and cost.]]",
   includes: ["Google and Meta lead campaigns", "Landing pages built to convert", "Lead tracking", "Cost per lead reporting"],

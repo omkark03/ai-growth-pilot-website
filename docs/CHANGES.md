@@ -76,3 +76,6 @@ Two kinds: **review changes** (Omkar's feedback during the build, included) and 
 - /hackathon page, all dummy text in src/content/hackathon.ts; linked from the footer.
 - Footer services links and service-page breadcrumbs now point at the 5 journey stages.
 - CtaBand takes optional primaryHref/secondaryHref.
+
+## R50 (17 Dec): Services flip cards
+- Each journey card turns over (hover on desktop, "Why it matters" button on phone/keyboard). Back: why it matters (new `impact` field in each service file), Instagram reel tile, View details.

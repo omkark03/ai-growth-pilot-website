@@ -7,6 +7,7 @@ const service: Service = {
   name: "Influencer marketing",
   group: "social",
   line: "Creators who already have your customers' attention.",
+  impact: "People trust a creator they follow more than any ad. One honest recommendation can reach thousands of ready buyers.",
   reel: { title: "Do micro-influencers work for small businesses?", href: defaultReel },
   intro: "[[We find creators whose followers are your customers, handle the outreach and briefs, and track what each collaboration brings in.]]",
   includes: ["Creator shortlist in your area", "Outreach and briefs", "Content rights", "Results tracking"],

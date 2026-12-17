@@ -7,6 +7,7 @@ const service: Service = {
   name: "Ecommerce marketing",
   group: "ads-leads",
   line: "More sales on Amazon, Flipkart and your own store.",
+  impact: "On Amazon and online stores, listings and ads decide who gets seen. Small fixes can move you from page 3 to the top.",
   reel: { title: "How to sell more on Amazon", href: defaultReel },
   intro: "[[More sales on Amazon, Flipkart and your own online store. We optimise listings, run marketplace ads and improve product photos and content.]]",
   includes: ["Listing optimisation", "Marketplace ads", "Product photos and A+ content", "Store and sales reporting"],

@@ -7,6 +7,7 @@ const service: Service = {
   name: "WhatsApp marketing",
   group: "ads-leads",
   line: "Reach customers where they already reply fastest.",
+  impact: "WhatsApp messages get read within minutes. It's the fastest way to confirm, remind and bring customers back.",
   reel: { title: "How businesses use WhatsApp to get bookings", href: defaultReel },
   intro: "[[Reach customers where they reply fastest. We set up WhatsApp Business, quick replies, catalogues, broadcast campaigns and click-to-WhatsApp ads.]]",
   includes: ["WhatsApp Business setup", "Broadcast campaigns", "Quick replies and catalogues", "Click-to-WhatsApp ads"],

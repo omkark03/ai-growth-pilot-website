@@ -7,6 +7,7 @@ const service: Service = {
   name: "Website design",
   group: "websites",
   line: "A fast, clear website that turns visitors into calls and bookings.",
+  impact: "Most people check your website before they call. A slow or dated site quietly sends them to a competitor.",
   reel: { title: "What makes a website bring in customers?", href: defaultReel },
   intro: "[[A fast, mobile-first website built around one job: turning visitors into calls, bookings and quote requests. We write the pages, set up Google from day one and connect every enquiry to your phone.]]",
   includes: ["Designed for phones first", "Loads in under 2 seconds", "Call, WhatsApp and form built in", "Ready for Google from day one"],

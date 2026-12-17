@@ -8,6 +8,8 @@ export type Service = {
   group: GroupId;
   /** One line shown on cards and lists. */
   line: string;
+  /** "Why it matters": business impact, shown on the back of the service journey cards. */
+  impact: string;
   /** Instagram reel explaining the service. Opens Instagram, never embedded. */
   reel: { title: string; href: string };
   intro: string;
