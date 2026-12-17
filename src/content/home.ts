@@ -183,7 +183,7 @@ export const switching = {
   title: "Switching is {{easy.}}",
   quiet: "Nothing gets lost.",
   intro: "Drag to see the difference. We move everything that works and fix what doesn't.",
-  before: "Before",
+  before: "Before · 2016",
   after: "After",
   checklistTitle: "We carry over",
   // Shown beside the Switching heading (merged from the old "Included" section)

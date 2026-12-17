@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Syne, Inter, Mrs_Saint_Delafield } from "next/font/google";
+import { Syne, Inter, JetBrains_Mono, Mrs_Saint_Delafield } from "next/font/google";
 import { SiteHeader } from "@/components/sections/SiteHeader";
 import { SiteFooter } from "@/components/sections/SiteFooter";
 import { CookieBar } from "@/components/CookieBar";
@@ -9,6 +9,8 @@ import "./globals.css";
 // Fonts (same pair as altostudio.in): Syne = headings + footer wordmark, Inter = body. Swap here, everything follows.
 const syne = Syne({ subsets: ["latin"], variable: "--font-syne", display: "swap" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+// Mono: small uppercase labels (header email), as on altostudio.in.
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
 // Sign: Amit's handwritten signature line (About/Meet section).
 const sign = Mrs_Saint_Delafield({ subsets: ["latin"], weight: "400", variable: "--font-sign", display: "swap" });
 
@@ -19,7 +21,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${syne.variable} ${inter.variable} ${sign.variable}`}>
+    <html lang="en" className={`${syne.variable} ${inter.variable} ${mono.variable} ${sign.variable}`}>
       <body>
         <SiteHeader />
         <main>{children}</main>

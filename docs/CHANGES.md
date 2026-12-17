@@ -42,3 +42,5 @@ Two kinds: **review changes** (Omkar's feedback during the build, included) and 
 | R36 | 2026-12-17 | Preview bar (placeholder highlight) removed from the site; dummy text stays marked `[[...]]` in content files | Omkar | review change | n/a | Done |
 | R37 | 2026-12-17 | Home "Every call, answered" AI assistant band removed | Omkar | review change | n/a | Done |
 | R38 | 2026-12-17 | "Included with every website" merged into the Switching section (beside its heading); lead email card and the separate section removed | Omkar | review change | n/a | Done |
+| R39 | 2026-12-17 | Header like altostudio.in: one white floating bar (logo, plain links, mono email, dark CTA with arrow); JetBrains Mono added for the email label | Omkar | review change | n/a | Done |
+| R40 | 2026-12-17 | Before/after sample sites rebuilt: fuller 2016 site (top strip, welcome text, visitor counter footer); new site has photo left + promise right (visible at the default slider position), Google review card, trust strip; Before/After labels moved to the browser bar | Omkar | review change | n/a | Done |
