@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { meet as c } from "@/content/home";
-import { routes } from "@/content/links";
+import { routes, extProps } from "@/content/links";
 import { Arrow } from "@/components/ui/Arrow";
 import { T } from "@/components/ui/T";
 
@@ -35,13 +35,13 @@ export function Meet() {
             <ul className="mt-2 grid grid-cols-3 gap-2">
               {c.booking.slots.map((s) => (
                 <li key={s}>
-                  <Link href={routes.book} className="block rounded-sm border border-line py-2 text-center text-small font-medium hover:border-brand hover:text-brand">
+                  <Link href={routes.book} {...extProps(routes.book)} className="block rounded-sm border border-line py-2 text-center text-small font-medium hover:border-brand hover:text-brand">
                     <T>{s}</T>
                   </Link>
                 </li>
               ))}
             </ul>
-            <Link href={routes.book} className="mt-3 flex h-11 items-center justify-center gap-2 rounded-full bg-brand text-small font-semibold text-brand-ink hover:bg-brand-deep">
+            <Link href={routes.book} {...extProps(routes.book)} className="mt-3 flex h-11 items-center justify-center gap-2 rounded-full bg-brand text-small font-semibold text-brand-ink hover:bg-brand-deep">
               {c.booking.cta} <Arrow />
             </Link>
           </div>

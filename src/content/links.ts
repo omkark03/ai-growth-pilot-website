@@ -1,11 +1,15 @@
 // EVERY link and contact detail on the site lives here. Change it once, it updates everywhere.
-// [[...]] = placeholder (shows yellow in preview). Replace before launch.
+// [[...]] = dummy value still to be replaced before launch.
+// Real details from Amit (17 Dec): support email, phone/WhatsApp, Calendly, domain aigrowthpilot.ca.
+
+export const domain = "https://www.aigrowthpilot.ca";
 
 export const contact = {
-  email: "[[hello@aigrowthpilot.ca]]",
-  phone: "[[+1 (416) 555-0123]]",
-  phoneHref: "tel:+14165550123", // digits only, used by "call" buttons
-  whatsappHref: "https://wa.me/14165550123", // [[real WhatsApp number]]
+  email: "support@aigrowthpilot.ca",
+  phone: "+1 (647) 939-0530",
+  phoneHref: "tel:+16479390530", // digits only, used by "call" buttons
+  whatsappHref: "https://wa.me/16479390530",
+  calendly: "https://calendly.com/amitai-connect", // free call booking
   location: "[[Toronto, ON]]",
   hours: "[[Mon to Fri, 9 to 6 ET]]",
 };
@@ -22,8 +26,11 @@ export const social = [
   { id: "tiktok", label: "TikTok", href: "https://www.tiktok.com/" }, // [[real link]]
   { id: "youtube", label: "YouTube", href: "https://www.youtube.com/" }, // [[real link]]
   { id: "whatsapp", label: "WhatsApp", href: contact.whatsappHref },
-  { id: "email", label: "Email", href: "mailto:hello@aigrowthpilot.ca" }, // [[real email]]
+  { id: "email", label: "Email", href: "mailto:support@aigrowthpilot.ca" },
 ] as const;
+
+/** Props for links that leave the site: new tab, no referrer leak. */
+export const extProps = (href: string) => (href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {});
 
 export type SocialId = (typeof social)[number]["id"];
 
@@ -33,8 +40,7 @@ export const googleReviews = "https://www.google.com/maps"; // [[real Google pro
 export const routes = {
   home: "/",
   contact: "/contact",
-  book: "/contact#book",
-  meet: "/#about", // home "Talk to Amit" booking card
+  book: contact.calendly, // "Book a free call" everywhere opens Calendly
   services: "/services",
   products: "/products",
   about: "/about",

@@ -7,7 +7,7 @@ export const contactPage = {
   budgets: ["Under $1,000", "$1,000 to $3,000", "$3,000 to $7,500", "$7,500+", "Monthly retainer"],
   success: { title: "Thanks, we've got it.", body: "Amit will reply within one business day. Want to talk sooner? Book a call or message us on WhatsApp." },
   ways: [
-    { id: "book", label: "Book a 15-min call", detail: "[[Pick a time that suits you]]" },
+    { id: "book", label: "Book a 15-min call", detail: "Pick a time on Calendly" },
     { id: "whatsapp", label: "WhatsApp", detail: "[[Usually replies within the hour]]" },
     { id: "email", label: "Email", detail: "" },
     { id: "phone", label: "Phone", detail: "" },

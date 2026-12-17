@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { services, groups, getService, servicesIn, serviceHref } from "@/content/services";
-import { routes } from "@/content/links";
+import { routes, extProps } from "@/content/links";
 import { ButtonLink } from "@/components/ui/Button";
 import { Arrow } from "@/components/ui/Arrow";
 import { T } from "@/components/ui/T";
@@ -38,7 +38,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         <div>
           <h1 className="font-display text-h1 font-semibold">{s.name}</h1>
           <p className="mt-5 max-w-2xl text-lead text-ink-2">{s.line}</p>
-          <ButtonLink href={routes.contact} size="lg" className="mt-9">
+          <ButtonLink href={routes.book} {...extProps(routes.book)} size="lg" className="mt-9">
             Book a free call <Arrow />
           </ButtonLink>
         </div>

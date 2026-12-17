@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/sections/SiteHeader";
 import { SiteFooter } from "@/components/sections/SiteFooter";
 import { CookieBar } from "@/components/CookieBar";
 import { ChatLauncher } from "@/components/ChatLauncher";
+import { domain } from "@/content/links";
 import "./globals.css";
 
 // Fonts (same pair as altostudio.in): Syne = headings + footer wordmark, Inter = body. Swap here, everything follows.
@@ -15,6 +16,7 @@ const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", 
 const sign = Mrs_Saint_Delafield({ subsets: ["latin"], weight: "400", variable: "--font-sign", display: "swap" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(domain),
   title: "AI Growth Pilot | Websites and local marketing",
   description: "[Placeholder] Website design and local marketing for businesses in Canada and the US.",
 };

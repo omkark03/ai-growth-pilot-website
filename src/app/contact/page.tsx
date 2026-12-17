@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Contact | AI Growth Pilot", descript
 
 // Where each contact option goes and its icon; labels live in content/contact.ts, links in content/links.ts.
 const target = {
-  book: { Icon: CalendarBlank, href: routes.meet, external: false, fallback: "" },
+  book: { Icon: CalendarBlank, href: routes.book, external: true, fallback: "" },
   whatsapp: { Icon: WhatsappLogo, href: contact.whatsappHref, external: true, fallback: "" },
   email: { Icon: EnvelopeSimple, href: `mailto:${plain(contact.email)}`, external: false, fallback: contact.email },
   phone: { Icon: Phone, href: contact.phoneHref, external: false, fallback: contact.phone },

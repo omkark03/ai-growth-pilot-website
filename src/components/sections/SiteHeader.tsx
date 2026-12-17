@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { site } from "@/content/site";
 import { products, productHref } from "@/content/products";
 import { T, plain } from "@/components/ui/T";
-import { contact } from "@/content/links";
+import { contact, extProps } from "@/content/links";
 import { Arrow } from "@/components/ui/Arrow";
 import { ButtonLink } from "@/components/ui/Button";
 import { BrandLogo } from "@/components/ui/BrandLogo";
@@ -111,6 +111,7 @@ export function SiteHeader() {
             </a>
             <Link
               href={site.primaryCta.href}
+              {...extProps(site.primaryCta.href)}
               className="group hidden h-12 items-center gap-3 rounded-full bg-ink pl-6 pr-1.5 text-[15px] font-semibold text-bg transition-colors hover:bg-brand-deep lg:inline-flex"
             >
               {site.primaryCta.label}
@@ -182,7 +183,7 @@ export function SiteHeader() {
               ),
             )}
             <div className="mt-4 flex flex-col gap-3">
-              <ButtonLink href={site.primaryCta.href} onClick={() => setOpen(false)}>
+              <ButtonLink href={site.primaryCta.href} {...extProps(site.primaryCta.href)} onClick={() => setOpen(false)}>
                 {site.primaryCta.label}
               </ButtonLink>
               <ButtonLink href={site.secondaryCta.href} variant="secondary" onClick={() => setOpen(false)}>

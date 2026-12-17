@@ -14,7 +14,7 @@ export const site = {
     { label: "Products", href: routes.products, menu: "products" },
     { label: "About", href: routes.about },
   ],
-  primaryCta: { label: "Book a free call", href: routes.contact },
+  primaryCta: { label: "Book a free call", href: routes.book },
   secondaryCta: { label: "Check your growth", href: routes.growthCheck },
 
   footer: {

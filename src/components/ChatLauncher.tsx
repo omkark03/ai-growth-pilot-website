@@ -12,7 +12,7 @@ type Msg = { from: "bot" | "me"; text: string };
 const actions = [
   { icon: ChartLineUp, label: chat.actions.check, href: routes.growthCheck },
   { icon: SquaresFour, label: chat.actions.services, href: routes.services },
-  { icon: CalendarBlank, label: chat.actions.book, href: routes.contact },
+  { icon: CalendarBlank, label: chat.actions.book, href: routes.book, external: true },
   { icon: WhatsappLogo, label: chat.actions.whatsapp, href: contact.whatsappHref, external: true },
 ];
 

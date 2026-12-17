@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { about as c } from "@/content/about";
-import { routes } from "@/content/links";
+import { routes, extProps } from "@/content/links";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ButtonLink } from "@/components/ui/Button";
 import { Arrow } from "@/components/ui/Arrow";
@@ -90,7 +90,7 @@ export default function AboutPage() {
         <div className="rounded-xl bg-bg-alt px-6 py-14 text-center sm:px-12">
           <h2 className="mx-auto max-w-2xl font-display text-h2 font-semibold"><T>{c.cta.title}</T></h2>
           <p className="mx-auto mt-4 max-w-xl text-lead text-ink-2">{c.cta.body}</p>
-          <ButtonLink href={routes.contact} size="lg" className="mt-8">
+          <ButtonLink href={routes.book} {...extProps(routes.book)} size="lg" className="mt-8">
             {c.cta.label} <Arrow />
           </ButtonLink>
         </div>

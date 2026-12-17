@@ -1,5 +1,5 @@
 import { hero } from "@/content/home";
-import { routes } from "@/content/links";
+import { routes, extProps } from "@/content/links";
 import { T } from "@/components/ui/T";
 import { Stars } from "@/components/ui/Stars";
 import { PhoneIncoming } from "@phosphor-icons/react/dist/ssr";
@@ -89,7 +89,7 @@ export function Hero() {
               </div>
               <p className="mt-6 text-small text-white/75">
                 {hero.call.lead}{" "}
-                <a href={routes.contact} className="font-semibold text-white underline decoration-cyan/60 decoration-2 underline-offset-4 hover:decoration-cyan">
+                <a href={routes.book} {...extProps(routes.book)} className="font-semibold text-white underline decoration-cyan/60 decoration-2 underline-offset-4 hover:decoration-cyan">
                   {hero.call.label}
                 </a>
               </p>
