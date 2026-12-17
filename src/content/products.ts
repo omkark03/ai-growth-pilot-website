@@ -1,5 +1,5 @@
 // Products: edit names and text here. Each product gets its own page at /products/<slug>.
-// [[...]] = dummy text to replace before launch (highlight it with the preview bar).
+// [[...]] = dummy text to replace before launch (search the content files for "[[").
 
 export type Product = {
   slug: string;

@@ -44,7 +44,7 @@ Each item links to its UX spec section in `UX-SPEC.md` once built.
 ## Pre-launch content checks
 
 - [ ] Replace sample reviews with real Google reviews, then set `reviews.isSample = false` (`src/content/home.ts`)
-- [ ] Replace every yellow `[[placeholder]]` (turn on "Highlight placeholders" in the preview bar to find them)
+- [ ] Replace every yellow `[[placeholder]]` (search `src/content` for `[[`)
 - [ ] Real links in `src/content/links.ts` (LinkedIn, Facebook, TikTok, YouTube, WhatsApp, email, Google profile)
 - [ ] Real reel link per service (`src/content/services/*.ts`)
 - [ ] Legal pages (`src/content/legal.ts`) reviewed by a lawyer; real company name and address
