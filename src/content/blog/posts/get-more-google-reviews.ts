@@ -15,7 +15,7 @@ const post: Post = {
     "Reply to every review, good or bad, within a couple of days. Future customers read your replies too.",
   ],
   body: [
-    { type: "p", text: "When people compare two local businesses, reviews are often the tie-breaker. More recent, detailed reviews also help you rank higher on Google Maps. Yet most businesses get far fewer reviews than they could, simply because they never ask." },
+    { type: "p", text: "When people compare two businesses, reviews are often the tie-breaker. More recent, detailed reviews also help you rank higher on Google Maps. Yet most businesses get far fewer reviews than they could, simply because they never ask." },
 
     { type: "h2", text: "Why Google reviews matter so much" },
     {

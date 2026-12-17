@@ -4,7 +4,7 @@ import { groups } from "./services";
 
 export const site = {
   name: "AI Growth Pilot",
-  tagline: "Websites and local marketing that bring in real customers.",
+  tagline: "Websites and growth marketing that bring in real customers.",
 
   // Services, Products and About open their own pages; Work scrolls to results on the home page.
   // Products also has a hover menu listing each product (from products.ts).

@@ -7,7 +7,7 @@ const service: Service = {
   name: "Social media management",
   group: "social",
   line: "Regular posts that look like you, not a template.",
-  reel: { title: "What good social media looks like for a local business", href: defaultReel },
+  reel: { title: "What good social media looks like for a growing business", href: defaultReel },
   intro: "[[Regular posts, stories and reels that look like your business, not a template. We plan the month, create the content, write the captions and reply to comments and messages.]]",
   includes: ["Monthly content calendar", "Posts, stories and reels", "Captions and hashtags", "Comment and DM replies"],
   forWho: "[[Who it's for: Owners who know they should post but never have the time.]]",

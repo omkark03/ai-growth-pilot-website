@@ -6,7 +6,7 @@ export const authors: Author[] = [
     name: "Amit Parmar",
     role: "Founder, AI Growth Pilot",
     initials: "AP",
-    bio: "[[Amit helps local businesses in Canada and the US get found on Google and turn more visitors into booked customers.]]",
+    bio: "[[Amit helps small and growing businesses in Canada and the US get found on Google and turn more visitors into booked customers.]]",
   },
 ];
 

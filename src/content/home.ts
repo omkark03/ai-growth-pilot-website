@@ -2,9 +2,9 @@
 // [[...]] = placeholder to be replaced with real info (shows yellow in preview).
 
 export const hero = {
-  lineLight: "We help local businesses",
+  lineLight: "We help growing businesses",
   lineBold: "get {{found, called and booked.}}",
-  sub: "Websites, Google, ads and AI follow-up from one small team that knows local business in Canada and the US.",
+  sub: "Websites, Google, ads and AI follow-up from one team that knows small and mid-sized business in Canada and the US.",
   scene: "A 3D origami eagle, our logo, flying upward along a glowing growth arrow",
   call: { lead: "Rather talk?", label: "Book a free call" },
   // Floating cards next to the 3D eagle. Illustrative, not real client data.
@@ -80,7 +80,7 @@ export const work = {
 export const problems = {
   title: "A day of {{lost customers.}}",
   titleQuiet: "Most owners never see it happen.",
-  intro: "One ordinary day for a local business, and every place a customer quietly slipped away.",
+  intro: "One ordinary day for a small business, and every place a customer quietly slipped away.",
   // kind decides which phone screen is drawn next to the moment
   moments: [
     {
@@ -134,7 +134,7 @@ export const servicesHome = {
 
 export const productsHome = {
   title: "Our {{products.}}",
-  quiet: "Built for local businesses.",
+  quiet: "Built for small and growing businesses.",
   allLink: "See all products",
 };
 
@@ -239,7 +239,7 @@ export const meet = {
   quiet: "not vendors.",
   letter: [
     "[[Hi, I'm Amit.]]",
-    "[[I've spent years building technology for big companies. I started AI Growth Pilot because local owners deserve the same quality of website and marketing, without the agency runaround.]]",
+    "[[I've spent years building technology for big companies. I started AI Growth Pilot because small business owners deserve the same quality of website and marketing, without the agency runaround.]]",
     "[[When you work with us, you talk to me. Not a ticket system, not a new account manager every month.]]",
   ],
   signature: "Amit Parmar",

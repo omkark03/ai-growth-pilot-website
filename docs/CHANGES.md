@@ -61,3 +61,12 @@ Two kinds: **review changes** (Omkar's feedback during the build, included) and 
 - Accent words get a one-time cyan shine; footer wordmark rises and a cyan sheen passes.
 - Home: new Positioning section under the hero (bold line + AI search offer with drawn AI answer). CTA "Get your free 2027 growth plan" (positioning, services + blog CTA bands).
 - New dependency: lenis.
+
+## R47 (17 Dec): Real products
+- Product 1 = AI Growth Pilot Leads CRM (/products/leads-crm): text and screenshots from the white-label partner page (codeeyx.com/lead_crm), rebranded (our logo pasted over theirs in both screenshots; originals in agp-website-assets/products/leads-crm). Sections: hero with desktop + phone shots, feature chips marquee, 12 features, lead sources, form builder, pricing (monthly/yearly, prices are CAD dummies in [[ ]]), FAQ, CTA.
+- Left out on purpose: partner's ISO certificates, customer counts and testimonials (they are the partner's, not ours).
+- Product 2 = AI Growth Pilot WhatsApp CRM (/products/whatsapp-crm), Coming soon.
+- All in src/content/products.ts; page parts in src/components/products/.
+
+## R48 (17 Dec): Audience wording
+- No "local businesses" anywhere (Omkar). Now "small and growing businesses" / SMBs. Local SEO stays as a service name.

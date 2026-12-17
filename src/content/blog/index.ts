@@ -13,7 +13,7 @@ export { getAuthor } from "./authors";
 export const blogPage = {
   label: "AI Growth Pilot blog",
   title: "Guides to {{getting found.}}",
-  intro: "Plain-English guides on Google, reviews and local customers. Written for people who run a business.",
+  intro: "Plain-English guides on Google, reviews and winning more customers. Written for people who run a business.",
   searchPlaceholder: "Search guides",
   latest: "Latest",
   all: "All posts",

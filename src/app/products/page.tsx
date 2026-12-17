@@ -4,7 +4,7 @@ import { products, productsIntro as c, productHref } from "@/content/products";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Arrow } from "@/components/ui/Arrow";
 import { T } from "@/components/ui/T";
-import { ProductShot } from "@/components/ProductShot";
+import { ProductVisual } from "@/components/products/ProductVisual";
 
 export const metadata: Metadata = { title: "Products | AI Growth Pilot" };
 
@@ -15,8 +15,9 @@ export default function ProductsPage() {
       <ul className="mt-14 grid gap-16">
         {products.map((p) => (
           <li key={p.slug} className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
-            <ProductShot shot={p.shot} />
+            <ProductVisual p={p} />
             <div>
+              {p.status === "soon" && <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-accent-text">{c.soonLabel}</p>}
               <h2 className="font-display text-h2 font-semibold">
                 <T>{p.name}</T>
               </h2>

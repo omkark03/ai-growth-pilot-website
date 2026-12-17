@@ -10,7 +10,7 @@ const service: Service = {
   reel: { title: "What makes a website bring in customers?", href: defaultReel },
   intro: "[[A fast, mobile-first website built around one job: turning visitors into calls, bookings and quote requests. We write the pages, set up Google from day one and connect every enquiry to your phone.]]",
   includes: ["Designed for phones first", "Loads in under 2 seconds", "Call, WhatsApp and form built in", "Ready for Google from day one"],
-  forWho: "[[Who it's for: Local businesses whose current site is slow, outdated, hard to use on a phone, or simply doesn't bring in enquiries.]]",
+  forWho: "[[Who it's for: Businesses whose current site is slow, outdated, hard to use on a phone, or simply doesn't bring in enquiries.]]",
   steps: [
     { name: "We look at where you are", body: "[[A free review of where you stand today, what competitors are doing and the quickest wins.]]" },
     { name: "We set it up", body: "[[We set everything up and show you before it goes live. 2 to 3 weeks from content to launch.]]" },

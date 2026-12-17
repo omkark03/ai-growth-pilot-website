@@ -9,7 +9,7 @@ import { T } from "@/components/ui/T";
 
 export const metadata: Metadata = {
   title: "About | AI Growth Pilot",
-  description: "Who we are and how we help local businesses get found, called and booked.",
+  description: "Who we are and how we help small and growing businesses get found, called and booked.",
 };
 
 export default function AboutPage() {

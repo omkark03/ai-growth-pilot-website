@@ -6,9 +6,9 @@ const service: Service = {
   slug: "influencer-marketing",
   name: "Influencer marketing",
   group: "social",
-  line: "Local creators who already have your customers' attention.",
-  reel: { title: "Do micro-influencers work for local businesses?", href: defaultReel },
-  intro: "[[We find local creators whose followers are your customers, handle the outreach and briefs, and track what each collaboration brings in.]]",
+  line: "Creators who already have your customers' attention.",
+  reel: { title: "Do micro-influencers work for small businesses?", href: defaultReel },
+  intro: "[[We find creators whose followers are your customers, handle the outreach and briefs, and track what each collaboration brings in.]]",
   includes: ["Creator shortlist in your area", "Outreach and briefs", "Content rights", "Results tracking"],
   forWho: "[[Who it's for: Restaurants, salons, gyms, shops and brands with a visual product.]]",
   steps: [

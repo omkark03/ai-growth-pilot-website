@@ -54,7 +54,7 @@ function Chat() {
 }
 
 /** Product UI on a deep gradient panel. Swap for a real screenshot when ready. */
-export function ProductShot({ shot }: { shot: Product["shot"] }) {
+export function ProductShot({ shot = "inbox" }: { shot?: Product["shot"] }) {
   return (
     <div aria-hidden className="grid aspect-[16/10] place-items-center overflow-hidden rounded-lg bg-[radial-gradient(120%_120%_at_20%_100%,var(--brand)_0%,var(--brand-deep)_55%,#1d1d1b_130%)] p-6">
       {shot === "inbox" ? <Inbox /> : <Chat />}

@@ -19,8 +19,8 @@ const sign = Mrs_Saint_Delafield({ subsets: ["latin"], weight: "400", variable: 
 
 export const metadata: Metadata = {
   metadataBase: new URL(domain),
-  title: "AI Growth Pilot | Websites and local marketing",
-  description: "[Placeholder] Website design and local marketing for businesses in Canada and the US.",
+  title: "AI Growth Pilot | Websites and growth marketing for SMBs",
+  description: "[Placeholder] Website design, marketing and AI automation for small and growing businesses in Canada and the US.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

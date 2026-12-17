@@ -4,7 +4,7 @@ import type { Post } from "../types";
 const post: Post = {
   slug: "types-of-backlinks",
   title: "Types of backlinks: which help your SEO and which are risky",
-  description: "Not every link to your website counts the same. Here is how to tell a useful backlink from a risky one, with a simple checklist for local businesses.",
+  description: "Not every link to your website counts the same. Here is how to tell a useful backlink from a risky one, with a simple checklist for small businesses.",
   category: "seo-basics",
   author: "amit",
   date: "2026-12-15",
@@ -88,10 +88,10 @@ const post: Post = {
     },
 
     { type: "h2", text: "Do backlinks still matter in 2026?" },
-    { type: "p", text: "Yes, but they are one part of the picture, not a magic switch. For a local business, a complete [Google Business Profile](/services/local-seo), steady reviews and a fast, clear website usually move the needle faster than chasing links." },
+    { type: "p", text: "Yes, but they are one part of the picture, not a magic switch. For most small businesses, a complete [Google Business Profile](/services/local-seo), steady reviews and a fast, clear website usually move the needle faster than chasing links." },
     { type: "p", text: "Good links tend to follow good work: helpful pages, local involvement and real relationships. That is also what AI search tools pick up on when they decide which businesses to mention." },
 
-    { type: "h2", text: "Simple ways for local businesses to earn good links" },
+    { type: "h2", text: "Simple ways for small businesses to earn good links" },
     {
       type: "list",
       items: [
@@ -111,7 +111,7 @@ const post: Post = {
     { q: "What are the main types of backlinks?", a: "The simplest split is earned links (someone links to you because your page is useful), asked-for links (partners, directories, associations) and self-made links (profiles, comments, forums). Earned links are the most valuable. Self-made links should be used sparingly." },
     { q: "What is the difference between a dofollow and a nofollow link?", a: "A dofollow (normal) link can pass trust to your page. A nofollow link tells search engines the site does not vouch for it. Both can send you real visitors, so both have value." },
     { q: "Are paid backlinks bad?", a: "Paying for advertising is fine, but the link should be tagged as sponsored. Buying hidden links to boost rankings breaks Google's rules and can hurt your site." },
-    { q: "How many backlinks does a local business need?", a: "There is no magic number. A few relevant links from local and industry sites, plus a strong Google Business Profile and good reviews, is usually enough to compete locally." },
+    { q: "How many backlinks does a small business need?", a: "There is no magic number. A few relevant links from local and industry sites, plus a strong Google Business Profile and good reviews, is usually enough to compete locally." },
     { q: "How do I know if a backlink is bad?", a: "Ask whether the site is relevant, whether real people read it and whether the link would exist without search engines. If the answer is no to all three, it is not worth having." },
   ],
 };

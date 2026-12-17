@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { products, productHref } from "@/content/products";
+import { products, productHref, productsIntro } from "@/content/products";
 import { productsHome as c } from "@/content/home";
 import { routes } from "@/content/links";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Arrow } from "@/components/ui/Arrow";
 import { T } from "@/components/ui/T";
-import { ProductShot } from "@/components/ProductShot";
+import { ProductVisual } from "@/components/products/ProductVisual";
 
 /** Home: both products as cards. Reached by scrolling only (nav Products opens /products). */
 export function ProductsHome() {
@@ -22,9 +22,12 @@ export function ProductsHome() {
           {products.map((p) => (
             <li key={p.slug}>
               <Link href={productHref(p.slug)} className="glow-card group block h-full rounded-xl bg-bg-alt p-3 transition-shadow duration-300 hover:shadow-lg">
-                <ProductShot shot={p.shot} />
+                <div className="px-2 pt-2">
+                  <ProductVisual p={p} size="sm" />
+                </div>
                 <div className="px-5 pb-6 pt-7">
                   <div>
+                    {p.status === "soon" && <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.14em] text-accent-text">{productsIntro.soonLabel}</p>}
                     <h3 className="font-display text-h3 font-semibold">
                       <T>{p.name}</T>
                     </h3>

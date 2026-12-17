@@ -15,7 +15,7 @@ const post: Post = {
     "Fix the basics first: verify, pick the right categories, match your details everywhere and collect reviews every week.",
   ],
   body: [
-    { type: "p", text: "Someone two streets away searches for exactly what you sell. Google shows three businesses on the map. You are not one of them. For a local business, that top three (the **local pack**) is where most of the calls come from." },
+    { type: "p", text: "Someone two streets away searches for exactly what you sell. Google shows three businesses on the map. You are not one of them. For any business that serves nearby customers, that top three (the **local pack**) is where most of the calls come from." },
     { type: "p", text: "The good news: the reasons are usually simple, and most of them you can fix in an afternoon." },
 
     { type: "h2", text: "How Google decides who shows up on Maps" },

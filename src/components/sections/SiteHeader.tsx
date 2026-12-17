@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { site } from "@/content/site";
-import { products, productHref } from "@/content/products";
+import { products, productHref, productsIntro } from "@/content/products";
 import { T, plain } from "@/components/ui/T";
 import { contact, extProps } from "@/content/links";
 import { Arrow } from "@/components/ui/Arrow";
@@ -87,7 +87,10 @@ export function SiteHeader() {
                     <div className="rounded-lg border border-line bg-surface p-2 text-ink shadow-lg">
                       {products.map((p) => (
                         <Link key={p.slug} href={productHref(p.slug)} className="block rounded-md px-4 py-3 transition-colors hover:bg-bg-alt focus-visible:bg-bg-alt">
-                          <span className="block font-display text-[16px] font-semibold"><T>{p.name}</T></span>
+                          <span className="flex items-baseline gap-2 font-display text-[16px] font-semibold">
+                            {p.short}
+                            {p.status === "soon" && <span className="font-mono text-[10.5px] font-normal uppercase tracking-[0.12em] text-accent-text">{productsIntro.soonLabel}</span>}
+                          </span>
                           <span className="mt-0.5 block text-small text-ink-2"><T>{p.line}</T></span>
                         </Link>
                       ))}
@@ -169,7 +172,8 @@ export function SiteHeader() {
                       {products.map((p) => (
                         <li key={p.slug}>
                           <Link href={productHref(p.slug)} onClick={() => setOpen(false)} className="block rounded-md px-3 py-2 text-lead">
-                            <T>{p.name}</T>
+                            {p.short}
+                            {p.status === "soon" && <span className="ml-2 font-mono text-[11px] uppercase tracking-[0.12em] text-accent-text">{productsIntro.soonLabel}</span>}
                           </Link>
                         </li>
                       ))}
