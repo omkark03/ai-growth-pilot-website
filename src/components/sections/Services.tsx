@@ -7,23 +7,22 @@ import { Arrow } from "@/components/ui/Arrow";
 import { samples } from "./ServiceSamples";
 import { ServicesScroller, type ScrollerGroup } from "./ServicesScroller";
 
-/** Home services: 6 groups. Desktop = sticky list + sample work that changes as you scroll. */
+/** Home services: 6 groups. Desktop = sticky list + one sticky phone whose screen changes as you scroll. */
 export function Services() {
   const items: ScrollerGroup[] = groups.map((g) => {
-    const Sample = samples[g.id];
-    const s = c.samples[g.id];
+    const { Screen, business, place } = samples[g.id];
     return {
       id: g.id,
       name: g.name,
       line: g.line,
-      caption: `${c.sampleNote}: ${s.business}, ${s.place}`,
+      caption: `${c.sampleNote}: ${business}, ${place}`,
       services: servicesIn(g.id).map((sv) => ({ name: sv.name, href: serviceHref(sv.slug) })),
-      sample: <Sample />,
+      sample: <Screen />,
     };
   });
 
   return (
-    <section id="services" aria-labelledby="services-title" className="py-[var(--section)]">
+    <section id="services" aria-labelledby="services-title" className="overflow-x-clip py-[var(--section)]">
       <div className="container-site">
         <SectionHeading id="services-title" strong={c.title} quiet={c.quiet} intro={c.intro} />
         <ServicesScroller groups={items} />

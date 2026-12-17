@@ -128,15 +128,7 @@ export const servicesHome = {
   quiet: "One team, working together.",
   intro: "Real work, by group. Pick a group to see what we'd do for a business like yours.",
   sampleNote: "Sample project",
-  // One sample business per group (shown next to it). Not real clients.
-  samples: {
-    websites: { business: "Northline Plumbing", place: "Mississauga" },
-    "get-found": { business: "Bright Smile Dental", place: "Oakville" },
-    social: { business: "Studio Nine Salon", place: "Toronto" },
-    "ads-leads": { business: "Priya Shah, Realtor", place: "Brampton" },
-    brand: { business: "Harbour & Bean", place: "Toronto" },
-    ai: { business: "Lakeview Physio", place: "Burlington" },
-  },
+  // The phone screens and their sample businesses live in content/home-samples.ts
   allLink: "See all services",
 };
 

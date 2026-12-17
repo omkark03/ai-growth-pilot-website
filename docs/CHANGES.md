@@ -85,3 +85,8 @@ Two kinds: **review changes** (Omkar's feedback during the build, included) and 
 - sitemap.xml (app/sitemap.ts, all public pages incl. services, products, posts), robots.txt (styleguide disallowed), llms.txt (built from the content files), share image (app/opengraph-image.png from the logo kit).
 - Contact thank-you state: navy card, tick draws in, focus moves to it, book/WhatsApp/send another.
 - /styleguide kept for internal use: noindex, disallowed in robots, not in sitemap, not linked.
+
+## R52 · 17 Dec · Home services: realistic phone samples
+- One iPhone frame (components/phone/PhoneFrame) sticks on desktop; its screen switches per group. Mobile shows one phone per group, playing when on screen.
+- Screens (components/phone/screens): realtor site in Safari (auto-scroll), Google search typing + AI Overview + Maps pack, Instagram profile, Instagram sponsored ad + Leads CRM notification, brand post, missed call to booking by text.
+- All text in content/home-samples.ts. Websites sample is now a realtor; Ads sample is now a plumber. Reduced motion shows final states.

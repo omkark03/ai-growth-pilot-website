@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Arrow } from "@/components/ui/Arrow";
+import { PhoneFrame } from "@/components/phone/PhoneFrame";
 
 export type ScrollerGroup = {
   id: string;
@@ -30,22 +31,34 @@ function ServiceLinks({ items }: { items: ScrollerGroup["services"] }) {
 
 export function ServicesScroller({ groups }: { groups: ScrollerGroup[] }) {
   const [active, setActive] = useState(groups[0].id);
+  const [seen, setSeen] = useState<Record<string, boolean>>({});
   const panels = useRef<Record<string, HTMLElement | null>>({});
+  const phones = useRef<Record<string, HTMLElement | null>>({});
 
-  // The panel crossing the middle of the screen is the active group
   useEffect(() => {
-    const io = new IntersectionObserver(
+    // The panel crossing the middle of the screen is the active group (drives the desktop phone)
+    const mid = new IntersectionObserver(
       (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id.replace("sample-", ""))),
       { rootMargin: "-45% 0px -45% 0px" },
     );
-    Object.values(panels.current).forEach((el) => el && io.observe(el));
-    return () => io.disconnect();
+    Object.values(panels.current).forEach((el) => el && mid.observe(el));
+    // Mobile: each phone plays while it is mostly on screen
+    const vis = new IntersectionObserver(
+      (entries) => setSeen((prev) => entries.reduce((acc, e) => ({ ...acc, [(e.target as HTMLElement).dataset.id!]: e.isIntersecting }), prev)),
+      { threshold: 0.5 },
+    );
+    Object.values(phones.current).forEach((el) => el && vis.observe(el));
+    return () => {
+      mid.disconnect();
+      vis.disconnect();
+    };
   }, []);
 
   const go = (id: string) => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     panels.current[id]?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
   };
+  const current = groups.find((g) => g.id === active) ?? groups[0];
 
   return (
     <div className="mt-14 lg:grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
@@ -76,30 +89,65 @@ export function ServicesScroller({ groups }: { groups: ScrollerGroup[] }) {
         </ul>
       </div>
 
-      {/* Sample work: one panel per group */}
-      <div className="grid gap-16 lg:gap-0">
-        {groups.map((g) => (
-          <article
-            key={g.id}
-            id={`sample-${g.id}`}
-            ref={(el) => {
-              panels.current[g.id] = el;
-            }}
-            aria-labelledby={`grp-${g.id}`}
-            className="lg:flex lg:min-h-[78vh] lg:flex-col lg:justify-center lg:py-10"
-          >
-            <div className="mb-6 lg:hidden">
-              <h3 id={`grp-${g.id}`} className="font-display text-h3 font-semibold">
-                {g.name}
-              </h3>
-              <p className="mt-1 text-body text-ink-2">{g.line}</p>
-              <ServiceLinks items={g.services} />
+      <div className="lg:grid">
+        {/* Desktop: one sticky phone, its screen switches with the active group */}
+        <div className="hidden lg:block lg:[grid-area:1/1]" aria-hidden>
+          <div className="sticky top-24 flex h-[calc(100svh-6rem)] min-h-[680px] flex-col items-center justify-center">
+            <div className="phone-glow relative">
+              <PhoneFrame>
+                {groups.map((g) => (
+                  <div
+                    key={g.id}
+                    className={`phone-screen absolute inset-0 transition-[opacity,transform] duration-500 ease-[var(--ease)] ${g.id === active ? "is-on opacity-100" : "pointer-events-none scale-[0.97] opacity-0"}`}
+                  >
+                    {g.sample}
+                  </div>
+                ))}
+              </PhoneFrame>
             </div>
-            <h3 className="sr-only hidden lg:block">{g.name}</h3>
-            <div aria-hidden>{g.sample}</div>
-            <p className="mt-8 text-center text-tiny text-ink-3">{g.caption}</p>
-          </article>
-        ))}
+            <p key={current.id} className="ps-caption mt-6 text-center text-tiny text-ink-3">
+              {current.caption}
+            </p>
+          </div>
+        </div>
+
+        {/* One panel per group: the scroll steps on desktop, the full block on mobile */}
+        <div className="grid gap-16 lg:gap-0 lg:pb-[16vh] lg:[grid-area:1/1]">
+          {groups.map((g) => (
+            <article
+              key={g.id}
+              id={`sample-${g.id}`}
+              ref={(el) => {
+                panels.current[g.id] = el;
+              }}
+              aria-labelledby={`grp-${g.id}`}
+              className="lg:h-[72vh]"
+            >
+              <div className="mb-8 lg:hidden">
+                <h3 id={`grp-${g.id}`} className="font-display text-h3 font-semibold">
+                  {g.name}
+                </h3>
+                <p className="mt-1 text-body text-ink-2">{g.line}</p>
+                <ServiceLinks items={g.services} />
+              </div>
+              <div
+                className="lg:hidden"
+                aria-hidden
+                data-id={g.id}
+                ref={(el) => {
+                  phones.current[g.id] = el;
+                }}
+              >
+                <div className="phone-glow relative mx-auto w-fit">
+                  <PhoneFrame>
+                    <div className={`phone-screen absolute inset-0 ${seen[g.id] ? "is-on" : ""}`}>{g.sample}</div>
+                  </PhoneFrame>
+                </div>
+                <p className="mt-6 text-center text-tiny text-ink-3">{g.caption}</p>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </div>
   );
