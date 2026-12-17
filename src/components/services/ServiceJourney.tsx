@@ -45,10 +45,10 @@ export function ServiceJourney() {
               {stageServices(stage).map((s, j) => {
                 const right = count++ % 2 === 1;
                 return (
-                  <li key={s.slug} className={`relative pl-12 lg:grid lg:grid-cols-2 lg:pl-0 ${j > 0 ? "lg:-mt-14" : ""}`}>
+                  <li key={s.slug} className={`relative pl-12 lg:pointer-events-none lg:grid lg:grid-cols-2 lg:pl-0 ${j > 0 ? "lg:-mt-14" : ""}`}>
                     <span aria-hidden className="absolute left-[10px] top-[34px] size-3 rounded-full border-2 border-accent bg-surface lg:left-1/2 lg:-translate-x-1/2" />
                     <span aria-hidden className={`absolute top-[39px] hidden h-px w-12 bg-line lg:block ${right ? "left-1/2" : "right-1/2"}`} />
-                    <Reveal className={right ? "lg:col-start-2 lg:pl-12" : "lg:col-start-1 lg:pr-12"}>
+                    <Reveal className={`lg:pointer-events-auto ${right ? "lg:col-start-2 lg:pl-12" : "lg:col-start-1 lg:pr-12"}`}>
                       <ServiceCard s={s} label={`${num(si + 1)}.${j + 1}`} />
                     </Reveal>
                   </li>
