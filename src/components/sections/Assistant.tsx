@@ -8,17 +8,17 @@ export function Assistant() {
   return (
     <section id="assistant" aria-labelledby="assistant-title" className="py-[var(--section)]">
       <div className="container-site">
-        <div className="grid items-center gap-12 overflow-hidden rounded-xl bg-brand-deep p-6 text-brand-ink sm:p-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
+        <div className="on-dark grid items-center gap-12 overflow-hidden rounded-xl bg-brand-deep p-6 text-brand-ink sm:p-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
           <div>
             <h2 id="assistant-title" className="font-display text-h2 font-semibold">
-              <span className="block">{assistant.title}</span>
+              <span className="block"><T>{assistant.title}</T></span>
               <span className="block opacity-55">{assistant.quiet}</span>
             </h2>
             <p className="mt-5 max-w-xl text-lead opacity-80">{assistant.intro}</p>
             <ul className="mt-8 grid gap-3">
               {assistant.points.map((p) => (
                 <li key={p} className="flex gap-3">
-                  <svg viewBox="0 0 16 16" className="mt-1 size-4 shrink-0" fill="none" aria-hidden>
+                  <svg viewBox="0 0 16 16" className="mt-1 size-4 shrink-0 text-cyan" fill="none" aria-hidden>
                     <path d="M3.5 8.5l3 3 6-7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                   {p}

@@ -19,7 +19,11 @@ export const site = {
 
   footer: {
     title: "Let's get you found.",
-    titleAccent: "And booked.",
+    titleAccent: "And {{booked.}}", // {{...}} = accent words (blue to cyan)
+    wordmark: "AI Growth Pilot", // giant name across the bottom of every page
+    copyright: "AI Growth Pilot. All rights reserved.", // the year is added automatically
+    meta: ["[[Registered in Ontario, Canada]]", "Built in Toronto, Canada"],
+    backToTop: "Back to top",
     emailPlaceholder: "Enter your email",
     emailButton: "Book a free call",
     columns: [

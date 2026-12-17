@@ -50,7 +50,7 @@ export function Reviews() {
       <div className="container-site">
         <div className="flex flex-wrap items-end justify-between gap-8">
           <h2 id="reviews-title" className="font-display text-h2 font-semibold">
-            <span className="block">{c.title}</span>
+            <span className="block"><T>{c.title}</T></span>
             <span className="block text-ink-3">{c.quiet}</span>
           </h2>
           <div className="flex items-center gap-4 rounded-lg border border-line bg-surface px-5 py-4">

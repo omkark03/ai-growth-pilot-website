@@ -62,7 +62,7 @@ export function Hero() {
   return (
     <section id="hero" className="pt-3">
       <div className="container-wide">
-        <div className="relative overflow-hidden rounded-xl bg-brand-deep text-white">
+        <div className="on-dark relative overflow-hidden rounded-xl bg-brand-deep text-white">
           {/* Soft blue/cyan light behind the eagle */}
           <div aria-hidden className="absolute inset-0 bg-[radial-gradient(60%_70%_at_75%_40%,rgb(0_153_255/0.28),transparent_70%),radial-gradient(40%_50%_at_85%_20%,rgb(0_240_255/0.14),transparent_70%)]" />
           {/* 3D eagle: whole card on desktop, top block on mobile */}
@@ -81,7 +81,7 @@ export function Hero() {
             <div className="pointer-events-auto flex flex-col justify-center px-6 pb-10 pt-2 sm:px-12 lg:py-20 lg:pl-16">
               <h1 className="font-display text-h1">
                 <span className="block font-light">{hero.lineLight}</span>
-                <span className="block font-semibold">{hero.lineBold}</span>
+                <span className="block font-semibold"><T>{hero.lineBold}</T></span>
               </h1>
               <p className="mt-6 max-w-[34rem] text-lead text-white/80">{hero.sub}</p>
               <div className="mt-9">
@@ -89,7 +89,7 @@ export function Hero() {
               </div>
               <p className="mt-6 text-small text-white/75">
                 {hero.call.lead}{" "}
-                <a href={routes.contact} className="font-semibold text-white underline decoration-white/40 decoration-2 underline-offset-4 hover:decoration-white">
+                <a href={routes.contact} className="font-semibold text-white underline decoration-cyan/60 decoration-2 underline-offset-4 hover:decoration-cyan">
                   {hero.call.label}
                 </a>
               </p>

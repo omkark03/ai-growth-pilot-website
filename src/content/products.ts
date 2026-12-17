@@ -13,7 +13,7 @@ export type Product = {
 };
 
 export const productsIntro = {
-  title: "Our products.",
+  title: "Our {{products.}}",
   quiet: "Tools we built for local businesses.",
   intro: "[[We kept building the same tools for clients, so we turned them into products. Simple, fairly priced, and set up for you.]]",
 };

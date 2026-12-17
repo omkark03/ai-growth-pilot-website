@@ -1,31 +1,20 @@
 /* eslint-disable @next/next/no-img-element */
 
 /**
- * Logo that follows the active palette.
- * Files: public/brand/logo-{growth|premium|coral}[dark].png. growth = Amit's eagle logo (default palette).
- * `tone="dark"` = for dark backgrounds (footer CTA band).
- * Replace PNGs with SVGs when vector files arrive; nothing else changes.
+ * AI Growth Pilot logo (eagle + wordmark), vector files from the logo kit.
+ * Files: public/brand/logo.svg (light backgrounds), logo-dark.svg (dark backgrounds).
  */
+const RATIO = 1585.62 / 280; // width / height of the horizontal lockup
+
 export function BrandLogo({ tone = "light", height = 36, className = "" }: { tone?: "light" | "dark"; height?: number; className?: string }) {
-  const suffix = tone === "dark" ? "dark" : "";
-  const files: [string, string][] = [
-    ["growth", `growth${suffix}`],
-    ["premium", `premium${suffix}`],
-    ["coral", `coral${suffix}`],
-  ];
   return (
-    <span className={`inline-flex items-center ${className}`} style={{ height }}>
-      {files.map(([theme, file]) => (
-        <img
-          key={theme}
-          src={`/brand/logo-${file}.png`}
-          alt={theme === "growth" ? "AI Growth Pilot" : ""}
-          aria-hidden={theme === "growth" ? undefined : true}
-          className={`logo-${theme} h-full w-auto`}
-          width={Math.round(height * 6.57)}
-          height={height}
-        />
-      ))}
-    </span>
+    <img
+      src={tone === "dark" ? "/brand/logo-dark.svg" : "/brand/logo.svg"}
+      alt="AI Growth Pilot"
+      width={Math.round(height * RATIO)}
+      height={height}
+      className={`h-auto w-auto shrink-0 ${className}`}
+      style={{ height }}
+    />
   );
 }

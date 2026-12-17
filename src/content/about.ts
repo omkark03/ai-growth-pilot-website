@@ -28,5 +28,5 @@ export const about = {
     body: "[[Based in Toronto. Clients across Ontario, British Columbia, Alberta and the US.]]",
     list: ["[[Toronto]]", "[[Mississauga]]", "[[Brampton]]", "[[Oakville]]", "[[Vancouver]]", "[[Calgary]]", "[[New York]]", "[[Texas]]"],
   },
-  cta: { title: "Let's look at your business together.", body: "A free 20-minute call. We'll tell you the three things we'd fix first.", label: "Book a free call" },
+  cta: { title: "Let's look at your business {{together.}}", body: "A free 20-minute call. We'll tell you the three things we'd fix first.", label: "Book a free call" },
 };

@@ -16,7 +16,9 @@ Not included: new pages/features/tools, content writing, SEO work, third-party i
 | A service's page text | `src/content/services/<service>.ts` (one file per service) |
 | Service groups (home page) | `src/content/services/index.ts` |
 | Products (names, text, pages) | `src/content/products.ts` |
-| Nav and footer | `src/content/site.ts` |
+| Nav and footer (incl. footer wordmark, copyright, location line) | `src/content/site.ts` |
+| Logo files | `public/brand/` (logo.svg, logo-dark.svg, mark.svg, mark-dark.svg), used via `BrandLogo` |
+| Fonts | `src/app/layout.tsx` (Syne + Inter), mapped in `src/app/globals.css` |
 | Home page text | `src/content/home.ts` |
 | 3D hero eagle (pose, flap, size) | `POSE` in `src/components/hero3d/scene.ts`; model `public/models/eagle.glb` (rebuild with Blender script agp-website-assets/eagle-3d/model_eagle.py); trail in `eagle.ts` |
 | About page | `src/content/about.ts` |

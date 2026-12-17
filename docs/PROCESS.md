@@ -27,7 +27,7 @@ No per-section branches or PRs. Vercel's per-commit URLs exist in the dashboard 
 - [ ] Mobile 360 px, tablet 768 px, desktop 1280/1440 px: no overflow, no cut text, tap targets ≥ 44 px
 - [ ] Keyboard: reachable with Tab in a logical order, visible focus ring, Enter/Space/Esc work
 - [ ] Screen reader: real headings, labels on inputs, alt text, decorative items hidden
-- [ ] Contrast AA in all 3 palettes (neutral, Premium Intelligence, Coral Mint)
+- [ ] Contrast AA in the easyAI Growth palette
 - [ ] Motion: respects "reduce motion"; nothing moves that stops reading
 - [ ] No hard-coded colours or text in components (tokens + content files only)
 - [ ] `npm run check` passes (types + build)

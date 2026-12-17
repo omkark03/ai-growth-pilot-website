@@ -110,8 +110,8 @@ export function Report() {
                         </p>
                         <ul className="mt-2 grid gap-1.5 text-small text-ink-2">
                           {(list as string[]).map((i) => (
-                            <li key={i} className="flex gap-2">
-                              <span aria-hidden className="text-ink-3">–</span>
+                            <li key={i} className="flex items-baseline gap-2">
+                              <span aria-hidden className="size-1.5 shrink-0 translate-y-[-2px] rounded-full bg-signal" />
                               {i}
                             </li>
                           ))}

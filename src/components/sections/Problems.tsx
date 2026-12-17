@@ -2,6 +2,7 @@ import { problems } from "@/content/home";
 import { FocusLink } from "@/components/ui/FocusLink";
 import { Reveal } from "@/components/ui/Reveal";
 import { Stars, GoogleG } from "@/components/ui/Stars";
+import { T } from "@/components/ui/T";
 
 type Kind = (typeof problems.moments)[number]["kind"];
 
@@ -84,7 +85,7 @@ export function Problems() {
       <div className="container-site">
         <div className="max-w-3xl">
           <h2 id="problems-title" className="font-display text-h2 font-semibold">
-            <span className="block">{problems.title}</span>
+            <span className="block"><T>{problems.title}</T></span>
             <span className="block text-ink-3">{problems.titleQuiet}</span>
           </h2>
           <p className="mt-5 max-w-xl text-lead text-ink-2">{problems.intro}</p>

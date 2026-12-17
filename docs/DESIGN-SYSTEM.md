@@ -20,11 +20,12 @@ Not "premium" for its own sake: real photos, real screenshots, real words.
 | signal | live dots in diagrams |
 | success / danger | form states |
 
-Palettes: **easyAI Growth** (default; Amit 16 Dec: Ice White #F5F8FA, Ice Grey #DCE4EC, Electric Blue #0099FF, Electric Cyan #00FFFF, Slate Blue #62758A, Midnight Navy #061423, Deep Navy #0A1A2C; light site with a little navy; Electric Blue is never small text, use accent-text #006FBF), **Premium Intelligence**, **Coral Mint**. Neutral removed. Switch = `data-theme` on `<html>`.
+Palette (final, 17 Dec): **easyAI Growth** only. Ice White #F5F8FA, Ice Grey #DCE4EC, Electric Blue #0099FF, Electric Cyan #00FFFF, Slate Blue #62758A, Midnight Navy #061423, Deep Navy #0A1A2C. Premium and Coral removed. Light site, a little navy.
+Accent words (Omkar 17 Dec, like altostudio.in): one phrase per heading in a blue to cyan gradient. Mark it in the content file with `{{...}}` (rendered by `T`, class `.text-grad`; `.on-dark` on navy blocks switches to the brighter blue to cyan). Electric Cyan (`--cyan`) is used on navy only (hero trail, ticks, link underline, glows); `--signal` is a darker cyan for dots on light. No em dashes anywhere in site text.
 Ratio: ~80% bg + ink, 15% surface + line, 5% brand. One dark band per page at most.
 
 ## Type
-- Headings: **Outfit** 600 (300 allowed for light contrast lines). Body: **Hanken Grotesk** 400/500/600. Both free (Google Fonts, self-hosted by Next).
+- Headings: **Syne** 600 (400 for quiet lines, 700 for the footer wordmark). Body: **Inter** 400/500/600. Same pair as altostudio.in (Omkar, 17 Dec). Both free (Google Fonts, self-hosted by Next). Signature line: Mrs Saint Delafield.
 - Scale: display 48–80 · h1 38–68 · h2 32–56 · h3 22 · lead 18 · body 16 · small 14 · tiny 13 (minimum).
 - House heading = strong line (ink) + quiet line (ink-3). Sentence case everywhere. No tracked capitals, no mono labels.
 

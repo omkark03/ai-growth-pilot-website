@@ -8,7 +8,7 @@ Real photos always beat generated ones: if Amit or a client can send a real one,
 ## From Amit (must be real, not generated)
 | ID | What | Where | Size | Status |
 |---|---|---|---|---|
-| R1 | Logo (SVG + PNG, light and dark) | Header, footer, favicon | SVG | PNGs received 16 Dec (Premium + Coral), cut into light/dark/mark files in public/brand. SVG still needed |
+| R1 | Logo (SVG + PNG, light and dark) | Header, footer, favicon | SVG | Done 17 Dec: SVGs from the logo kit in public/brand (logo, logo-dark, mark, mark-dark) |
 | R2 | Amit workspace photo, the original **without** the name/tagline text on it | About hero, Home "Meet Amit" | 2400×1600 | have a version with text baked in; need clean one |
 | R3 | Amit headshot, plain background, natural light | About, chatbot avatar, Contact | 1600×1600 | needed |
 | R4 | Screenshots of 4–8 real sites/campaigns we can show (with permission) | Work strip, case studies | 2400×1500 desktop + 1170×2532 mobile | needed |

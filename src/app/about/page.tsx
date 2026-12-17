@@ -88,7 +88,7 @@ export default function AboutPage() {
 
       <section className="container-site pb-[var(--section)] pt-8">
         <div className="rounded-xl bg-bg-alt px-6 py-14 text-center sm:px-12">
-          <h2 className="mx-auto max-w-2xl font-display text-h2 font-semibold">{c.cta.title}</h2>
+          <h2 className="mx-auto max-w-2xl font-display text-h2 font-semibold"><T>{c.cta.title}</T></h2>
           <p className="mx-auto mt-4 max-w-xl text-lead text-ink-2">{c.cta.body}</p>
           <ButtonLink href={routes.contact} size="lg" className="mt-8">
             {c.cta.label} <Arrow />

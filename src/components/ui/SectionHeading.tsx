@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { T } from "@/components/ui/T";
 
 /**
  * The house heading: a strong line + a quiet line (ink-3), optional badge above and intro below.
@@ -28,8 +29,12 @@ export function SectionHeading({
     <div className={align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}>
       {badge && <div className={`mb-6 ${align === "center" ? "flex justify-center" : ""}`}>{badge}</div>}
       <Tag id={id} className={`font-display font-semibold ${sizeCls}`}>
-        <span className="block">{strong}</span>
-        {quiet && <span className="block text-ink-3">{quiet}</span>}
+        <span className="block">
+          <T>{strong}</T>
+        </span>
+        {quiet && <span className="block text-ink-3">
+            <T>{quiet}</T>
+          </span>}
       </Tag>
       {intro && (
         <p className={`mt-5 text-lead text-ink-2 ${align === "center" ? "mx-auto max-w-xl" : "max-w-xl"}`}>{intro}</p>

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <div className="container-site py-16 sm:py-24">
-      <SectionHeading as="h1" size="h1" strong="Our services." quiet="Everything a local business needs to grow." />
+      <SectionHeading as="h1" size="h1" strong="Our {{services.}}" quiet="Everything a local business needs to grow." />
       <div className="mt-16 grid gap-20">
         {groups.map((g) => (
           <section key={g.id} id={g.id} aria-labelledby={`g-${g.id}`} className="grid gap-8 border-t border-line pt-10 lg:grid-cols-[18rem_1fr]">

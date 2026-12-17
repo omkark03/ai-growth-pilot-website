@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { site } from "@/content/site";
 import { social, routes } from "@/content/links";
-import { BrandLogo } from "@/components/ui/BrandLogo";
+import { T } from "@/components/ui/T";
+import { ArrowUp } from "@phosphor-icons/react/dist/ssr";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 import { CookieSettingsButton } from "@/components/CookieBar";
 
-/** Footer: big call to action + email box, link columns, social, soft palette glow. */
+/** Footer: big call to action + email box, link columns, social, giant wordmark, bottom bar. */
 export function SiteFooter() {
   const f = site.footer;
   return (
@@ -13,7 +14,7 @@ export function SiteFooter() {
       {/* Soft glow in the palette colours (changes with the theme) */}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[70%]">
         <div className="absolute bottom-[-30%] left-1/2 h-[90%] w-[80%] -translate-x-1/2 rounded-[50%] bg-tint opacity-90 blur-[90px]" />
-        <div className="absolute bottom-[-20%] left-[35%] h-[60%] w-[40%] rounded-[50%] bg-signal opacity-25 blur-[100px]" />
+        <div className="absolute bottom-[-20%] left-[35%] h-[60%] w-[40%] rounded-[50%] bg-cyan opacity-20 blur-[100px]" />
         <div className="absolute bottom-[-25%] right-[15%] h-[50%] w-[30%] rounded-[50%] bg-accent opacity-25 blur-[100px]" />
         <div className="absolute inset-0 opacity-[0.18] mix-blend-multiply [background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22160%22><filter id=%22n%22><feTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%222%22/></filter><rect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22 opacity=%220.6%22/></svg>')]" />
       </div>
@@ -22,8 +23,7 @@ export function SiteFooter() {
         <h2 className="font-display text-display font-medium leading-[0.98] tracking-[-0.035em]">
           <span className="block">{f.title}</span>
           <span className="block">
-            {f.titleAccent.split(" ").slice(0, -1).join(" ")}{" "}
-            <span className="font-[family-name:var(--font-accent)] font-normal italic tracking-[-0.01em]">{f.titleAccent.split(" ").slice(-1)}</span>
+            <T>{f.titleAccent}</T>
           </span>
         </h2>
 
@@ -71,13 +71,44 @@ export function SiteFooter() {
             </ul>
           </nav>
         </div>
+      </div>
 
-        <div className="mt-28 flex flex-wrap items-center justify-between gap-4 text-small">
-          <p className="flex items-center gap-3">
-            <BrandLogo height={26} />
-            <span>© {new Date().getFullYear()} AI Growth Pilot. All rights reserved.</span>
+      {/* Giant wordmark: SVG text stretched to the full width, navy fading to Electric Blue at the end */}
+      <div className="container-site mt-20 sm:mt-28">
+        <svg aria-hidden viewBox="0 0 1000 100" className="block h-auto w-full select-none overflow-visible">
+          <defs>
+            <linearGradient id="footer-wordmark" x1="0" x2="1000" y1="0" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0.55" stopColor="var(--ink)" />
+              <stop offset="1" stopColor="var(--accent)" />
+            </linearGradient>
+          </defs>
+          <text x="0" y="96" textLength="1000" lengthAdjust="spacingAndGlyphs" fill="url(#footer-wordmark)" className="font-display" style={{ fontSize: 133, fontWeight: 700, letterSpacing: "-0.045em" }}>
+            {f.wordmark}
+          </text>
+        </svg>
+      </div>
+
+      {/* Bottom bar */}
+      <div className="container-site">
+        <div className="mt-5 flex flex-col gap-3 border-t border-line py-6 text-small text-ink-2 sm:mt-7 md:flex-row md:items-center md:justify-between">
+          <p>
+            © {new Date().getFullYear()} {f.copyright}
           </p>
-          <CookieSettingsButton className="text-ink-2 underline decoration-line underline-offset-4 hover:text-ink" />
+          <ul className="flex flex-col gap-1.5 md:flex-row md:flex-wrap md:items-center md:gap-x-2">
+            {f.meta.map((m) => (
+              <li key={m} className="md:after:ml-2 md:after:text-ink-3 md:after:content-['·']">
+                <T>{m}</T>
+              </li>
+            ))}
+            <li className="md:after:ml-2 md:after:text-ink-3 md:after:content-['·']">
+              <CookieSettingsButton className="hover:text-ink" />
+            </li>
+            <li>
+              <a href="#" className="inline-flex items-center gap-1 transition-colors hover:text-ink">
+                {f.backToTop} <ArrowUp aria-hidden className="size-3.5" />
+              </a>
+            </li>
+          </ul>
         </div>
       </div>
     </footer>

@@ -62,23 +62,19 @@ const colours: [string, string, string][] = [
   ["accent-text", "--accent-text", "Accent safe for small text"],
   ["tint", "--tint", "Soft highlight, focus halo"],
   ["signal", "--signal", "Live dots in diagrams"],
+  ["cyan", "--cyan", "Glows, lines, ticks on navy only"],
 ];
 
-const palettes = [
-  ["growth", "easyAI Growth (Amit, new)"],
-  ["premium", "Premium Intelligence"],
-  ["coral", "Coral Mint"],
-];
 
 const typeScale = [
-  ["text-display", "Display", "48–80 px · Outfit 600 · −4%", "Home hero headline only"],
-  ["text-h1", "H1", "38–68 px · Outfit 600 · −3.5%", "Page titles"],
-  ["text-h2", "H2", "32–56 px · Outfit 600 · −3.5%", "Section headings (strong + quiet line)"],
-  ["text-h3", "H3", "22 px · Outfit 600 · −2%", "Card titles"],
-  ["text-lead", "Lead", "18 px · Hanken 400 · 1.65", "Intro under headings"],
-  ["text-body", "Body", "16 px · Hanken 400 · 1.65", "Paragraphs, max 70 characters a line"],
-  ["text-small", "Small", "14 px · Hanken 500", "Labels, buttons (sm), meta"],
-  ["text-tiny", "Tiny", "13 px · Hanken 500", "Badges, hints, captions. Never smaller"],
+  ["text-display", "Display", "48–80 px · Syne 600 · −4%", "Home hero headline only"],
+  ["text-h1", "H1", "38–68 px · Syne 600 · −3.5%", "Page titles"],
+  ["text-h2", "H2", "32–56 px · Syne 600 · −3.5%", "Section headings (strong + quiet line)"],
+  ["text-h3", "H3", "22 px · Syne 600 · −2%", "Card titles"],
+  ["text-lead", "Lead", "18 px · Inter 400 · 1.65", "Intro under headings"],
+  ["text-body", "Body", "16 px · Inter 400 · 1.65", "Paragraphs, max 70 characters a line"],
+  ["text-small", "Small", "14 px · Inter 500", "Labels, buttons (sm), meta"],
+  ["text-tiny", "Tiny", "13 px · Inter 500", "Badges, hints, captions. Never smaller"],
 ];
 
 const radii = [
@@ -156,43 +152,35 @@ export default function Styleguide() {
       </header>
 
       {/* ---------------- Logo ---------------- */}
-      <Block id="logo" title="Logo" quiet="One bird, one per palette.">
-        <div className="grid gap-4 md:grid-cols-3">
-          {palettes.map(([p, name]) => (
-            <div key={p} data-theme={p} className="overflow-hidden rounded-lg border border-line">
-              <div className="grid h-40 place-items-center bg-bg px-6">
-                <BrandLogo height={44} />
-              </div>
-              <div className="grid h-28 place-items-center bg-brand-deep px-6">
-                <BrandLogo tone="dark" height={36} />
-              </div>
-              <p className="border-t border-line bg-surface px-4 py-3 text-tiny text-ink-2">
-                {name}
-                {p === "growth" ? " · eagle logo, default" : ""}
-              </p>
-            </div>
-          ))}
+      <Block id="logo" title="Logo" quiet="The eagle, on light and on dark.">
+        <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid h-40 place-items-center rounded-lg border border-line bg-bg px-6">
+            <BrandLogo height={44} />
+          </div>
+          <div className="grid h-40 place-items-center rounded-lg bg-brand-deep px-6">
+            <BrandLogo tone="dark" height={44} />
+          </div>
         </div>
         <div className="mt-8 grid gap-6 md:grid-cols-2">
           <ul className="grid gap-2">
             <Rule ok>Horizontal lockup in the header (34 px tall), stacked version for big moments.</Rule>
             <Rule ok>Clear space around it = the height of the “A” in AI.</Rule>
-            <Rule ok>Minimum width 140 px. Below that, use the bird mark alone (favicon, chat avatar).</Rule>
+            <Rule ok>Minimum width 140 px. Below that, use the eagle mark alone (favicon, chat avatar).</Rule>
           </ul>
           <ul className="grid gap-2">
             <Rule>Recolouring, stretching, adding shadows or putting it on busy photos.</Rule>
-            <Rule>The dark-background Premium original on light pages: use the light version made from it.</Rule>
+            <Rule>The light-background logo on navy: use the on-dark version (white wordmark).</Rule>
           </ul>
         </div>
         <p className="mt-6 max-w-2xl text-small text-ink-2">
-          Files are cut from the logos shared (PNG): eagle for easyAI Growth, birds for Premium and Coral. Ask for SVG versions before launch so they stay sharp at any size.
+          Vector files (SVG) from the AI Growth Pilot logo kit: public/brand/logo.svg, logo-dark.svg, mark.svg, mark-dark.svg. The full kit (PNG, favicon, social icons) is in the shared zip.
         </p>
       </Block>
 
       {/* ---------------- Colour ---------------- */}
-      <Block id="colour" title="Colour" quiet="One file, three palettes.">
+      <Block id="colour" title="Colour" quiet="One palette: easyAI Growth.">
         <p className="max-w-2xl text-ink-2">
-          All colours are roles, not hex values. Default is <b className="text-ink">easyAI Growth</b> (Amit&apos;s blue/navy); Premium and Coral stay as options. Switching is one attribute. Rule of
+          All colours are roles, not hex values. The palette is <b className="text-ink">easyAI Growth</b>: Ice White, Deep Navy and Electric Blue. Light site, a little navy. Rule of
           thumb: 80% background and ink, 15% surface and line, 5% brand. Accent is for decoration only.
         </p>
         <div className="mt-8 overflow-x-auto">
@@ -201,11 +189,7 @@ export default function Styleguide() {
               <tr>
                 <th className="pb-3 font-medium text-ink-3">Token</th>
                 <th className="pb-3 font-medium text-ink-3">Use</th>
-                {palettes.map(([, name]) => (
-                  <th key={name} className="pb-3 font-medium text-ink-3">
-                    {name}
-                  </th>
-                ))}
+                <th className="pb-3 font-medium text-ink-3">Colour</th>
               </tr>
             </thead>
             <tbody>
@@ -213,31 +197,34 @@ export default function Styleguide() {
                 <tr key={name}>
                   <td className="border-t border-line py-2.5 pr-4 font-medium">{name}</td>
                   <td className="border-t border-line py-2.5 pr-4 text-ink-2">{use}</td>
-                  {palettes.map(([p]) => (
-                    <td key={p} data-theme={p} className="border-t border-line py-2.5 pr-4" style={{ background: "transparent" }}>
-                      <span className="block h-9 w-full max-w-40 rounded-sm border border-black/10" style={{ background: `var(${v})` }} />
-                    </td>
-                  ))}
+                  <td className="border-t border-line py-2.5 pr-4">
+                    <span className="block h-9 w-full max-w-40 rounded-sm border border-black/10" style={{ background: `var(${v})` }} />
+                  </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
 
-        <div className="mt-10 grid gap-4 md:grid-cols-3">
-          {palettes.map(([p, name]) => (
-            <div key={p} data-theme={p} className="rounded-lg border border-line bg-bg p-6 text-ink">
-              <p className="text-tiny text-ink-3">{name}</p>
-              <p className="mt-2 font-display text-h3 font-semibold">
-                Websites that win <span className="text-brand">local customers.</span>
-              </p>
-              <p className="mt-2 text-small text-ink-2">Body text on background passes WCAG AA.</p>
-              <div className="mt-4 flex flex-wrap gap-2">
-                <span className={buttonClass("primary", "sm")}>Book a call</span>
-                <span className={buttonClass("secondary", "sm")}>See work</span>
-              </div>
+        <div className="mt-10 grid gap-4 md:grid-cols-2">
+          <div className="rounded-lg border border-line bg-bg p-6 text-ink">
+            <p className="text-tiny text-ink-3">On light</p>
+            <p className="mt-2 font-display text-h3 font-semibold">
+              Websites that win <span className="text-accent-text">local customers.</span>
+            </p>
+            <p className="mt-2 text-small text-ink-2">Body text on background passes WCAG AA.</p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <span className={buttonClass("primary", "sm")}>Book a call</span>
+              <span className={buttonClass("secondary", "sm")}>See work</span>
             </div>
-          ))}
+          </div>
+          <div className="rounded-lg bg-brand-deep p-6 text-brand-ink">
+            <p className="text-tiny opacity-70">On navy</p>
+            <p className="mt-2 font-display text-h3 font-semibold">
+              Websites that win <span className="text-accent">local customers.</span>
+            </p>
+            <p className="mt-2 text-small opacity-80">Use navy for the hero card and a few dark bands only.</p>
+          </div>
         </div>
       </Block>
 
@@ -245,14 +232,14 @@ export default function Styleguide() {
       <Block id="type" title="Type" quiet="Two families, eight sizes.">
         <div className="grid gap-4 md:grid-cols-2">
           <div className="rounded-lg border border-line bg-surface p-6">
-            <p className="text-tiny text-ink-3">Headings · Outfit (Google Fonts, free)</p>
+            <p className="text-tiny text-ink-3">Headings · Syne (Google Fonts, free)</p>
             <p className="mt-3 font-display text-[56px] font-semibold leading-none tracking-[-0.04em]">Aa Gg 123</p>
-            <p className="mt-3 text-small text-ink-2">Geometric, friendly, very readable. Weights 300 (light contrast lines), 600 (headings).</p>
+            <p className="mt-3 text-small text-ink-2">Wide, confident display face. Weights 400 (quiet lines), 600 (headings), 700 (footer wordmark).</p>
           </div>
           <div className="rounded-lg border border-line bg-surface p-6">
-            <p className="text-tiny text-ink-3">Body · Hanken Grotesk (Google Fonts, free)</p>
+            <p className="text-tiny text-ink-3">Body · Inter (Google Fonts, free)</p>
             <p className="mt-3 text-[56px] font-normal leading-none tracking-[-0.02em]">Aa Gg 123</p>
-            <p className="mt-3 text-small text-ink-2">Warm, plain, great at 14–18 px. Weights 400 (text), 500 (labels), 600 (buttons).</p>
+            <p className="mt-3 text-small text-ink-2">Plain and very readable at 14–18 px. Weights 400 (text), 500 (labels), 600 (buttons).</p>
           </div>
         </div>
 

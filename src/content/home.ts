@@ -3,7 +3,7 @@
 
 export const hero = {
   lineLight: "We help local businesses",
-  lineBold: "get found, called and booked.",
+  lineBold: "get {{found, called and booked.}}",
   sub: "Websites, Google, ads and AI follow-up from one small team that knows local business in Canada and the US.",
   scene: "A 3D origami eagle, our logo, flying upward along a glowing growth arrow",
   call: { lead: "Rather talk?", label: "Book a free call" },
@@ -39,7 +39,7 @@ export const growthCheck = {
 };
 
 export const work = {
-  title: "Results for our clients.",
+  title: "Results for our {{clients.}}",
   quiet: "Real businesses, real numbers.",
   note: "Hover to pause.",
   // Dummy results for layout. Replace with real client results and screenshots (asset R4, /public/work).
@@ -60,7 +60,7 @@ export const work = {
 };
 
 export const problems = {
-  title: "A day of lost customers.",
+  title: "A day of {{lost customers.}}",
   titleQuiet: "Most owners never see it happen.",
   intro: "One ordinary day for a local business, and every place a customer quietly slipped away.",
   // kind decides which phone screen is drawn next to the moment
@@ -98,7 +98,7 @@ export const problems = {
 };
 
 export const servicesHome = {
-  title: "Everything you need.",
+  title: "Everything you {{need.}}",
   quiet: "One team, working together.",
   intro: "Real work, by group. Pick a group to see what we'd do for a business like yours.",
   sampleNote: "Sample project",
@@ -115,13 +115,13 @@ export const servicesHome = {
 };
 
 export const productsHome = {
-  title: "Our products.",
+  title: "Our {{products.}}",
   quiet: "Built for local businesses.",
   allLink: "See all products",
 };
 
 export const journey = {
-  title: "Follow one customer",
+  title: "Follow {{one customer}}",
   quiet: "from search to booked.",
   intro: "This is what we build for you. Every step works from the same website.",
   steps: [
@@ -161,7 +161,7 @@ export const included = {
 };
 
 export const assistant = {
-  title: "Every call,",
+  title: "{{Every call,}}",
   quiet: "answered.",
   intro: "Most enquiries come after hours. Your AI assistant replies in your words, collects the details and hands the lead to you, ready to book.",
   points: ["Answers from your own info, nothing made up", "Hands off to you for anything it can't answer", "Works on your website and WhatsApp"],
@@ -175,7 +175,7 @@ export const assistant = {
 };
 
 export const report = {
-  title: "Know what's working.",
+  title: "Know {{what's working.}}",
   quiet: "Every month, in plain words.",
   intro: "On the first of every month you get a short report: what came in, where it came from, and what we'll do next. No jargon, no vanity numbers.",
   sampleNote: "Sample report",
@@ -202,7 +202,7 @@ export const report = {
 };
 
 export const reviews = {
-  title: "What clients say.",
+  title: "What clients {{say.}}",
   quiet: "On Google, where it counts.",
   // Set to false once these are replaced with real Google reviews. While true, a "Sample reviews" note shows.
   isSample: true,
@@ -221,7 +221,7 @@ export const reviews = {
 };
 
 export const switching = {
-  title: "Switching is easy.",
+  title: "Switching is {{easy.}}",
   quiet: "Nothing gets lost.",
   intro: "Drag to see the difference. We move everything that works and fix what doesn't.",
   before: "Before",
@@ -231,7 +231,7 @@ export const switching = {
 };
 
 export const plans = {
-  title: "Ways to start.",
+  title: "Ways to {{start.}}",
   quiet: "Pick one, add more later.",
   items: [
     { name: "Website", for: "You need a site that brings in work.", points: ["Up to [[6]] pages", "Contact form + auto-reply", "Google-ready setup"], price: "From [[$2,500]]", cta: "Start with a website" },
@@ -242,7 +242,7 @@ export const plans = {
 
 export const meet = {
   kicker: "A note from Amit",
-  title: "Partners,",
+  title: "{{Partners,}}",
   quiet: "not vendors.",
   letter: [
     "[[Hi, I'm Amit.]]",
@@ -263,7 +263,7 @@ export const meet = {
 };
 
 export const faq = {
-  title: "Questions,",
+  title: "{{Questions,}}",
   quiet: "answered.",
   items: [
     { q: "How long does a new website take?", a: "[[About 2 to 3 weeks from the day we have your content. You see a preview before anything goes live.]]" },

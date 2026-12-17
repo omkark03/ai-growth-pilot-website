@@ -69,12 +69,12 @@ export function HeroScene({ label }: { label: string }) {
   return (
     <div className="absolute inset-0" role="img" aria-label={label}>
       <img
-        src="/brand/mark-growth-on-dark.svg"
+        src="/brand/mark-dark.svg"
         alt=""
         className={`absolute right-[8%] top-1/2 hidden w-[34%] max-w-[520px] -translate-y-1/2 transition-opacity duration-700 lg:block ${ready ? "opacity-0" : "opacity-100"}`}
       />
       <img
-        src="/brand/mark-growth-on-dark.svg"
+        src="/brand/mark-dark.svg"
         alt=""
         className={`absolute left-1/2 top-[8%] w-[62%] max-w-[340px] -translate-x-1/2 transition-opacity duration-700 lg:hidden ${ready ? "opacity-0" : "opacity-100"}`}
       />

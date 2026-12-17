@@ -7,8 +7,8 @@
    Full documentation: docs/DESIGN-SYSTEM.md and the /styleguide page.
    ========================================================================== */
 
-:root, [data-theme="growth"] {
-  /* ---- Colour: easyAI Growth (Amit's blue/navy palette, default). Light site, a little navy ---- */
+:root {
+  /* ---- Colour: easyAI Growth (final palette). Light site, a little navy ---- */
   --bg: #f5f8fa;          /* Ice White: page background */
   --bg-alt: #eaf0f5;      /* alternate band, inset wells */
   --surface: #ffffff;     /* cards, panels, inputs */
@@ -22,13 +22,14 @@
   --accent: #0099ff;      /* Electric Blue: highlight buttons, shapes (never small text) */
   --accent-text: #006fbf; /* blue safe for small text on light */
   --tint: #e0f1ff;        /* soft blue highlight background */
-  --signal: #0099ff;      /* live dots in flow diagrams */
+  --signal: #00b8e6;      /* live dots in flow diagrams (cyan, readable on light) */
+  --cyan: #00ffff;        /* Electric Cyan: glows, lines and accents on navy (never text on light) */
+  /* Accent words in headings: blue to deep blue to cyan (like altostudio.in). Mark words with {{...}} in content files */
+  --grad-accent: linear-gradient(100deg, #0099ff 0%, #0062c4 55%, #00a9d4 100%);
+  --grad-accent-dark: linear-gradient(100deg, #33adff 0%, #00e5ff 100%);
   --success: #1f7a4d;
   --danger: #b42318;
   --focus: #006fbf;
-
-  /* ---- Logo shown for this palette (see BrandLogo) ---- */
-  --logo-growth: block; --logo-premium: none; --logo-coral: none;
 
   /* ---- Radius scale (curved items) ---- */
   --r-xs: 6px;    /* tiny tags, bars */
@@ -55,46 +56,6 @@
   --t-slow: 500ms;   /* reveals */
 }
 
-/* Premium Intelligence (shortlisted) */
-[data-theme="premium"] {
-  --bg: #faf9f5;
-  --bg-alt: #f1ece2;
-  --surface: #fdfcf9;
-  --ink: #13201b;
-  --ink-2: #55615b;
-  --ink-3: #8a948f;
-  --line: #e3ddd0;
-  --brand: #0f3d32;
-  --brand-ink: #faf9f5;
-  --brand-deep: #0b2e26;
-  --accent: #c9a96e;
-  --accent-text: #7a5b22;
-  --tint: #e3ebe5;
-  --signal: #3f6b5a;
-  --focus: #0f3d32;
-  --logo-growth: none; --logo-premium: block; --logo-coral: none;
-}
-
-/* Coral Mint (shortlisted) */
-[data-theme="coral"] {
-  --bg: #ffffff;
-  --bg-alt: #fff1e6;
-  --surface: #ffffff;
-  --ink: #14211f;
-  --ink-2: #53605d;
-  --ink-3: #8b9593;
-  --line: #ece3da;
-  --brand: #0f766e;
-  --brand-ink: #ffffff;
-  --brand-deep: #0b4f4a;
-  --accent: #ff6b6b;
-  --accent-text: #c2383a;
-  --tint: #ddf7ec;
-  --signal: #0f766e;
-  --focus: #0f766e;
-  --logo-growth: none; --logo-premium: none; --logo-coral: block;
-}
-
 /* Map tokens to Tailwind utilities */
 @theme inline {
   --color-bg: var(--bg);
@@ -111,11 +72,12 @@
   --color-accent-text: var(--accent-text);
   --color-tint: var(--tint);
   --color-signal: var(--signal);
+  --color-cyan: var(--cyan);
   --color-success: var(--success);
   --color-danger: var(--danger);
 
-  --font-display: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-syne), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
   --radius-xs: var(--r-xs);
   --radius-sm: var(--r-sm);
@@ -195,10 +157,16 @@ section[id], [id].anchor { scroll-margin-top: 96px; }
   box-shadow: var(--sh-lg);
 }
 
-/* Logo switching: each palette shows its own logo file */
-.logo-growth { display: var(--logo-growth); }
-.logo-premium { display: var(--logo-premium); }
-.logo-coral { display: var(--logo-coral); }
+/* Accent words: {{...}} in content, rendered by <T>. Navy containers add .on-dark for the brighter blue to cyan */
+.text-grad {
+  background: var(--grad-accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.on-dark .text-grad { background-image: var(--grad-accent-dark); }
 
 /* Dotted canvas used behind flow diagrams */
 .dot-grid {

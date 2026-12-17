@@ -51,7 +51,7 @@ export function Meet() {
         <div className="paper rounded-xl border border-line p-8 shadow-md sm:p-12">
           <p className="text-small text-ink-3">{c.kicker}</p>
           <h2 id="about-title" className="mt-3 font-display text-h2 font-semibold">
-            <span className="block">{c.title}</span>
+            <span className="block"><T>{c.title}</T></span>
             <span className="block text-ink-3">{c.quiet}</span>
           </h2>
           <div className="mt-8 grid gap-4 text-lead text-ink-2">

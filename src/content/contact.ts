@@ -1,6 +1,6 @@
 // Contact page text. [[...]] = dummy text to replace before launch.
 export const contactPage = {
-  title: "Let's talk.",
+  title: "Let's {{talk.}}",
   quiet: "We reply within one business day.",
   intro: "Tell us a little about your business. We'll look at your website and Google profile before we call, so the first conversation is useful.",
   needs: ["A new website", "Get found on Google", "Social media and content", "Ads and leads", "Branding and design", "AI and automation", "Not sure yet"],

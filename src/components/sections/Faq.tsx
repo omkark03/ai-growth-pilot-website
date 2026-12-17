@@ -7,7 +7,7 @@ export function Faq() {
     <section id="faq" aria-labelledby="faq-title" className="py-[var(--section)]">
       <div className="container-site grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
         <h2 id="faq-title" className="font-display text-h2 font-semibold">
-          <span className="block">{faq.title}</span>
+          <span className="block"><T>{faq.title}</T></span>
           <span className="block text-ink-3">{faq.quiet}</span>
         </h2>
         <div className="divide-y divide-line border-y border-line">
