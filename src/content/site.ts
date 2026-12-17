@@ -15,7 +15,7 @@ export const site = {
     { label: "About", href: routes.about },
     { label: "Blog", href: routes.blog },
   ],
-  primaryCta: { label: "Book a free call", href: routes.book },
+  primaryCta: { label: "Book a free call", href: routes.contact }, // navbar button: contact page (Omkar 17 Dec)
   secondaryCta: { label: "Check your growth", href: routes.growthCheck },
 
   footer: {

@@ -1,10 +1,29 @@
 // Contact page text. [[...]] = dummy text to replace before launch.
+import { services } from "./services";
+
 export const contactPage = {
-  title: "Let's {{talk.}}",
-  quiet: "We reply within one business day.",
-  intro: "Tell us a little about your business. We'll look at your website and Google profile before we call, so the first conversation is useful.",
-  needs: ["A new website", "Get found on Google", "Social media and content", "Ads and leads", "Branding and design", "AI and automation", "Not sure yet"],
-  budgets: ["Under $1,000", "$1,000 to $3,000", "$3,000 to $7,500", "$7,500+", "Monthly retainer"],
+  title: "Contact {{us.}}",
+  intro: "We reply within one business day. Tell us a little about your business. We'll look at your website and Google profile before we call, so the first conversation is useful.",
+  // Form (fields agreed with Omkar 17 Dec): full name, email, mobile, service, message
+  form: {
+    name: "Full name",
+    email: "Email",
+    mobile: "Mobile number",
+    service: "Select service",
+    servicePlaceholder: "Choose a service",
+    services: [...services.map((s) => s.name), "Not sure yet"],
+    message: "Your message",
+    messagePlaceholder: "A few lines about your business and what you need",
+    submit: "Submit",
+    consent: "By sending this you agree to our",
+    errors: {
+      name: "Please add your full name",
+      email: "Enter an email like you@business.com",
+      mobile: "Enter a mobile number we can call",
+      service: "Pick the service you need",
+      message: "Tell us a little about what you need",
+    },
+  },
   success: { title: "Thanks, we've got it.", body: "Amit will reply within one business day. Want to talk sooner? Book a call or message us on WhatsApp." },
   ways: [
     { id: "book", label: "Book a 15-min call", detail: "Pick a time on Calendly" },

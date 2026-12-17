@@ -50,7 +50,7 @@ export function Textarea({ label, hint, error, id, className = "", ...props }: C
         id={id}
         aria-invalid={error ? true : undefined}
         aria-describedby={described(id, error, hint)}
-        className={`${control} min-h-32 py-3 ${border(error)} ${className}`}
+        className={`${control} min-h-28 py-3 ${border(error)} ${className}`}
         {...props}
       />
     </Wrap>
@@ -63,9 +63,10 @@ export function Select({
   error,
   id,
   options,
+  placeholder,
   className = "",
   ...props
-}: Common & ComponentProps<"select"> & { options: string[] }) {
+}: Common & ComponentProps<"select"> & { options: string[]; placeholder?: string }) {
   return (
     <Wrap {...{ label, hint, error, id }}>
       <div className="relative">
@@ -76,6 +77,11 @@ export function Select({
           className={`${control} h-12 appearance-none pr-10 ${border(error)} ${className}`}
           {...props}
         >
+          {placeholder && (
+            <option value="" disabled>
+              {placeholder}
+            </option>
+          )}
           {options.map((o) => (
             <option key={o}>{o}</option>
           ))}

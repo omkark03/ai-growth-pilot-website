@@ -19,14 +19,14 @@ const ways = c.ways.map((w) => ({ ...w, ...target[w.id], detail: w.detail || tar
 
 export default function ContactPage() {
   return (
-    <div className="container-site py-16 sm:py-24">
-      <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+    <div className="container-site py-10 sm:py-14">
+      <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-14">
         <div>
-          <SectionHeading as="h1" size="h1" strong={c.title} quiet={c.quiet} intro={c.intro} />
-          <ul id="book" className="anchor mt-10 grid gap-3">
+          <SectionHeading as="h1" size="h1" strong={c.title} intro={c.intro} />
+          <ul id="book" className="anchor mt-8 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1">
             {ways.map(({ Icon, label, detail, href, external }) => (
               <li key={label}>
-                <a href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="flex items-center gap-4 rounded-lg border border-line bg-surface px-5 py-4 transition-colors hover:border-ink-3">
+                <a href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="flex items-center gap-4 rounded-lg border border-line bg-surface px-5 py-3.5 transition-colors hover:border-ink-3">
                   <Icon className="size-5 text-brand" aria-hidden />
                   <span>
                     <span className="block font-semibold">{label}</span>
@@ -42,11 +42,11 @@ export default function ContactPage() {
         <ContactForm />
       </div>
 
-      <section aria-labelledby="next" className="mt-24 border-t border-line pt-12">
+      <section aria-labelledby="next" className="mt-16 border-t border-line pt-10">
         <h2 id="next" className="font-display text-h2 font-semibold">
           What happens next
         </h2>
-        <ol className="mt-8 grid gap-8 md:grid-cols-3">
+        <ol className="mt-6 grid gap-6 md:grid-cols-3">
           {c.next.map((n, i) => (
             <li key={n.name}>
               <p className="font-display text-small font-semibold text-ink-3">Step {i + 1}</p>
