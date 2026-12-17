@@ -27,14 +27,13 @@ export const contactPage = {
   success: { title: "Thanks, we've got it.", body: "Amit will reply within one business day. Want to talk sooner? Book a call or message us on WhatsApp." },
   ways: [
     { id: "book", label: "Book a 15-min call", detail: "Pick a time on Calendly" },
-    { id: "whatsapp", label: "WhatsApp", detail: "[[Usually replies within the hour]]" },
+    { id: "whatsapp", label: "WhatsApp", detail: "[[Replies within the hour]]" },
     { id: "email", label: "Email", detail: "" },
     { id: "phone", label: "Phone", detail: "" },
   ] as const,
-  nextTitle: "What happens next",
   next: [
-    { name: "We review your business", body: "Your site, Google profile and competitors." },
-    { name: "A free 20-minute call", body: "The three things we'd fix first. No hard sell." },
-    { name: "A clear quote", body: "Fixed price and timeline within two days." },
+    { name: "We review your business", body: "Website, Google profile and competitors, before we speak." },
+    { name: "A free 20-minute call", body: "We share the three things we'd fix first. No hard sell." },
+    { name: "A clear quote", body: "Fixed price and timeline, in writing, within two days." },
   ],
 };

@@ -49,7 +49,7 @@ export function ContactForm() {
     );
 
   return (
-    <form noValidate onSubmit={onSubmit} className="grid content-start gap-4 self-start rounded-xl border border-line bg-surface p-5 shadow-md sm:grid-cols-2 sm:p-7">
+    <form noValidate onSubmit={onSubmit} className="grid content-start gap-4 rounded-xl border border-line bg-surface p-5 shadow-md sm:grid-cols-2 sm:p-7">
       <Input id="c-name" name="name" label={f.name} autoComplete="name" maxLength={80} error={errors.name} />
       <Input id="c-email" name="email" type="email" label={f.email} autoComplete="email" maxLength={120} value={email} onChange={(e) => setEmail(e.target.value)} error={errors.email} />
       <Input id="c-mobile" name="mobile" type="tel" label={f.mobile} autoComplete="tel" inputMode="tel" maxLength={30} error={errors.mobile} />
