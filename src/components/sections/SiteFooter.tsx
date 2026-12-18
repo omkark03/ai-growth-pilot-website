@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { site } from "@/content/site";
-import { social, routes } from "@/content/links";
+import { social, routes, extProps } from "@/content/links";
 import { T } from "@/components/ui/T";
 import { ArrowUp } from "@phosphor-icons/react/dist/ssr";
 import { SocialIcon } from "@/components/ui/SocialIcon";
@@ -38,14 +38,15 @@ export function SiteFooter() {
           </button>
         </form>
 
-        <div className="mt-24 grid gap-12 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto]">
+        {/* Mobile: two link columns side by side, social as an icon row. Desktop: four columns. */}
+        <div className="mt-14 grid grid-cols-2 gap-x-6 gap-y-10 sm:mt-24 sm:gap-12 lg:grid-cols-[1fr_1fr_1fr_auto]">
           {f.columns.map((col) => (
             <nav key={col.title} aria-label={col.title}>
-              <p className="text-body font-semibold">{col.title}</p>
-              <ul className="mt-5 grid gap-3.5">
+              <p className="text-small font-semibold sm:text-body">{col.title}</p>
+              <ul className="mt-4 grid gap-2.5 sm:mt-5 sm:gap-3.5">
                 {col.links.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className="text-body text-ink-2 transition-colors hover:text-ink">
+                    <Link href={l.href} className="text-small text-ink-2 transition-colors hover:text-ink sm:text-body">
                       {l.label}
                     </Link>
                   </li>
@@ -53,18 +54,19 @@ export function SiteFooter() {
               </ul>
             </nav>
           ))}
-          <nav aria-label="Social" className="lg:min-w-[12rem]">
-            <p className="text-body font-semibold">Social</p>
-            <ul className="mt-5 grid gap-3.5">
+          <nav aria-label="Social" className="col-span-2 sm:col-span-1 lg:min-w-[12rem]">
+            <p className="text-small font-semibold sm:text-body">Social</p>
+            <ul className="mt-4 flex flex-wrap gap-1.5 sm:mt-5 sm:grid sm:gap-3.5">
               {social.map((s) => (
                 <li key={s.id}>
                   <a
                     href={s.href}
-                    {...(s.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="inline-flex items-center gap-3 text-body text-ink-2 transition-colors hover:text-ink"
+                    aria-label={s.label}
+                    {...extProps(s.href)}
+                    className="grid size-10 place-items-center rounded-md border border-line bg-surface/70 text-ink-2 transition-colors hover:text-ink sm:inline-flex sm:size-auto sm:items-center sm:gap-3 sm:rounded-none sm:border-0 sm:bg-transparent sm:text-body"
                   >
                     <SocialIcon id={s.id} className="size-[18px] text-ink" />
-                    {s.label}
+                    <span className="sr-only sm:not-sr-only">{s.label}</span>
                   </a>
                 </li>
               ))}
@@ -102,27 +104,33 @@ export function SiteFooter() {
         </svg>
       </div>
 
-      {/* Bottom bar */}
+      {/* Bottom bar: one wrapped line of small print with middots */}
       <div className="px-[clamp(14px,2.2vw,36px)]">
-        <div className="mt-5 flex flex-col gap-3 border-t border-ink/10 py-7 pb-24 text-body text-ink-2 sm:mt-8 md:flex-row md:pb-7 md:pr-24 md:items-center md:justify-between">
+        <div className="mt-5 flex flex-col gap-2 border-t border-ink/10 py-6 pb-24 text-small text-ink-2 sm:mt-8 md:flex-row md:items-center md:justify-between md:pb-7 md:pr-24 md:text-body">
           <p>
             © {new Date().getFullYear()} {f.copyright}
           </p>
-          <ul className="flex flex-col gap-1.5 md:flex-row md:flex-wrap md:items-center md:gap-x-2">
-            {f.meta.map((m) => (
-              <li key={m} className="md:after:ml-2 md:after:text-ink-3 md:after:content-['·']">
-                <T>{m}</T>
-              </li>
-            ))}
-            <li className="md:after:ml-2 md:after:text-ink-3 md:after:content-['·']">
+          <div className="flex flex-col gap-2 md:flex-row md:items-center md:gap-2">
+            <p className="flex flex-col gap-1 md:flex-row md:gap-x-2">
+              {f.meta.map((m, i) => (
+                <span key={m} className={i > 0 ? "md:before:mr-2 md:before:text-ink-3 md:before:content-['·']" : ""}>
+                  <T>{m}</T>
+                </span>
+              ))}
+            </p>
+            <span aria-hidden className="hidden text-ink-3 md:inline">
+              ·
+            </span>
+            <p className="flex items-center gap-5 md:gap-2">
               <CookieSettingsButton className="hover:text-ink" />
-            </li>
-            <li>
+              <span aria-hidden className="hidden text-ink-3 md:inline">
+                ·
+              </span>
               <a href="#" className="inline-flex items-center gap-1 transition-colors hover:text-ink">
                 {f.backToTop} <ArrowUp aria-hidden className="size-3.5" />
               </a>
-            </li>
-          </ul>
+            </p>
+          </div>
         </div>
       </div>
     </footer>

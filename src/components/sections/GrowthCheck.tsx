@@ -76,7 +76,7 @@ export function GrowthCheck() {
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? "website-error" : "check-sub"}
           onChange={() => error && setError("")}
-          className={`h-14 min-w-0 flex-1 rounded-md border bg-surface px-5 text-[16px] text-ink placeholder:text-ink-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${error ? "border-accent-text" : "border-transparent"}`}
+          className={`h-14 w-full min-w-0 shrink-0 rounded-md border bg-surface sm:w-auto sm:flex-1 px-5 text-[16px] text-ink placeholder:text-ink-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${error ? "border-accent-text" : "border-transparent"}`}
         />
         <button
           type="submit"

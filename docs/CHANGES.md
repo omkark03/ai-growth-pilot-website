@@ -90,3 +90,7 @@ Two kinds: **review changes** (Omkar's feedback during the build, included) and 
 - One iPhone frame (components/phone/PhoneFrame) sticks on desktop; its screen switches per group. Mobile shows one phone per group, playing when on screen.
 - Screens (components/phone/screens): realtor site in Safari (auto-scroll), Google search typing + AI Overview + Maps pack, Instagram profile, Instagram sponsored ad + Leads CRM notification, brand post, missed call to booking by text.
 - All text in content/home-samples.ts. Websites sample is now a realtor; Ads sample is now a plumber. Reduced motion shows final states.
+
+## R53 · 18 Dec · Mobile fixes
+- Hero growth check: the website field collapsed on phones (flex-basis 0 in a column). Now full width, 56px tall.
+- Footer on phones: Services + Company side by side, social as an icon row, tighter spacing, small print in short lines.
