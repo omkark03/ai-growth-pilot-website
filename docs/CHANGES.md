@@ -93,4 +93,4 @@ Two kinds: **review changes** (Omkar's feedback during the build, included) and 
 
 ## R53 · 18 Dec · Mobile fixes
 - Hero growth check: the website field collapsed on phones (flex-basis 0 in a column). Now full width, 56px tall.
-- Footer on phones: Services + Company side by side, social as an icon row, tighter spacing, small print in short lines.
+- Footer on phones: Services + Company side by side, Legal + social icons side by side, tighter spacing, small print in short lines.

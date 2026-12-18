@@ -38,7 +38,7 @@ export function SiteFooter() {
           </button>
         </form>
 
-        {/* Mobile: two link columns side by side, social as an icon row. Desktop: four columns. */}
+        {/* Mobile: two columns (Services + Company, Legal + Social icons). Desktop: four columns. */}
         <div className="mt-14 grid grid-cols-2 gap-x-6 gap-y-10 sm:mt-24 sm:gap-12 lg:grid-cols-[1fr_1fr_1fr_auto]">
           {f.columns.map((col) => (
             <nav key={col.title} aria-label={col.title}>
@@ -54,16 +54,16 @@ export function SiteFooter() {
               </ul>
             </nav>
           ))}
-          <nav aria-label="Social" className="col-span-2 sm:col-span-1 lg:min-w-[12rem]">
+          <nav aria-label="Social" className="lg:min-w-[12rem]">
             <p className="text-small font-semibold sm:text-body">Social</p>
-            <ul className="mt-4 flex flex-wrap gap-1.5 sm:mt-5 sm:grid sm:gap-3.5">
+            <ul className="mt-4 grid w-fit grid-cols-4 gap-1.5 sm:mt-5 sm:w-auto sm:grid-cols-1 sm:gap-3.5">
               {social.map((s) => (
                 <li key={s.id}>
                   <a
                     href={s.href}
                     aria-label={s.label}
                     {...extProps(s.href)}
-                    className="grid size-10 place-items-center rounded-md border border-line bg-surface/70 text-ink-2 transition-colors hover:text-ink sm:inline-flex sm:size-auto sm:items-center sm:gap-3 sm:rounded-none sm:border-0 sm:bg-transparent sm:text-body"
+                    className="grid size-9 place-items-center rounded-md border border-line bg-surface/70 text-ink-2 transition-colors hover:text-ink sm:inline-flex sm:size-auto sm:items-center sm:gap-3 sm:rounded-none sm:border-0 sm:bg-transparent sm:text-body"
                   >
                     <SocialIcon id={s.id} className="size-[18px] text-ink" />
                     <span className="sr-only sm:not-sr-only">{s.label}</span>
