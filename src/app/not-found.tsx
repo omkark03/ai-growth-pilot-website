@@ -3,8 +3,9 @@ import { site } from "@/content/site";
 import { routes } from "@/content/links";
 import { T } from "@/components/ui/T";
 import { Arrow } from "@/components/ui/Arrow";
+import { seo } from "@/content/seo";
 
-export const metadata = { title: "Page not found | AI Growth Pilot", robots: { index: false } };
+export const metadata = seo.notFound;
 
 /** 404: shown for any unknown URL (static build writes it as 404.html). */
 export default function NotFound() {

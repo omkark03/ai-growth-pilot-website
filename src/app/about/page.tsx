@@ -6,11 +6,9 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ButtonLink } from "@/components/ui/Button";
 import { Arrow } from "@/components/ui/Arrow";
 import { T } from "@/components/ui/T";
+import { seo } from "@/content/seo";
 
-export const metadata: Metadata = {
-  title: "About | AI Growth Pilot",
-  description: "Who we are and how we help small and growing businesses get found, called and booked.",
-};
+export const metadata: Metadata = seo.about;
 
 export default function AboutPage() {
   return (

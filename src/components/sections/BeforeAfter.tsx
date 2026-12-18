@@ -11,7 +11,7 @@ function OldSite() {
   return (
     <div className="absolute inset-0 flex flex-col overflow-hidden bg-white text-[#333]" style={{ fontSize: "1.3cqw", fontFamily: "Arial, Helvetica, sans-serif" }}>
       {/* top strip + navbar */}
-      <div className="flex justify-between bg-[#337ab7] px-[2.5cqw] py-[0.5cqw] text-white" style={{ fontSize: "1.1cqw" }}>
+      <div className="flex justify-between bg-[#2e6da4] px-[2.5cqw] py-[0.5cqw] text-white" style={{ fontSize: "1.1cqw" }}>
         <span>Serving the GTA since 1998!!</span>
         <span>Call Us: 905-555-0199</span>
       </div>
@@ -53,7 +53,7 @@ function OldSite() {
         <p className="text-[#337ab7]" style={{ fontSize: "2.3cqw", fontFamily: "Georgia, serif" }}>
           Welcome to Northline Plumbing &amp; Heating
         </p>
-        <p className="mx-auto mt-[0.8cqw] max-w-[80%] text-[#777]">
+        <p className="mx-auto mt-[0.8cqw] max-w-[80%] text-[#666]">
           We are a family owned and operated company. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Click here to learn more about our company and our services!!
         </p>
       </div>
@@ -66,12 +66,12 @@ function OldSite() {
             <p className="mt-[0.8cqw] font-bold" style={{ fontSize: "1.6cqw" }}>
               {t}
             </p>
-            <p className="mt-[0.5cqw] text-[#777]">Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do.</p>
+            <p className="mt-[0.5cqw] text-[#666]">Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do.</p>
             <p className="mt-[0.5cqw] text-[#337ab7] underline">Learn More &raquo;</p>
           </div>
         ))}
       </div>
-      <div className="mt-auto bg-[#222] px-[3cqw] py-[1.2cqw] text-center text-[#777]">
+      <div className="mt-auto bg-[#222] px-[3cqw] py-[1.2cqw] text-center text-[#999]">
         &copy; 2016 Northline Plumbing &amp; Heating | 905-555-0199 | Website by WebPro | Visitors: 004213
       </div>
     </div>

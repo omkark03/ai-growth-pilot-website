@@ -3,11 +3,9 @@ import { journeyPage } from "@/content/services/journey";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { ServiceJourney } from "@/components/services/ServiceJourney";
+import { seo } from "@/content/seo";
 
-export const metadata: Metadata = {
-  title: "Services | AI Growth Pilot",
-  description: "Digital marketing step by step: branding and website, local SEO, content and social, ads and leads, then follow-ups and AI automation.",
-};
+export const metadata: Metadata = seo.services;
 
 export default function ServicesPage() {
   return (

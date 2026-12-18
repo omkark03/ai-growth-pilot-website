@@ -5,8 +5,9 @@ import { contact, routes } from "@/content/links";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { T, plain } from "@/components/ui/T";
 import { ContactForm } from "@/components/ContactForm";
+import { seo } from "@/content/seo";
 
-export const metadata: Metadata = { title: "Contact | AI Growth Pilot", description: "Book a free call or send us a message." };
+export const metadata: Metadata = seo.contact;
 
 // Where each contact option goes and its icon; labels live in content/contact.ts, links in content/links.ts.
 const target = {

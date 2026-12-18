@@ -5,8 +5,9 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Arrow } from "@/components/ui/Arrow";
 import { T } from "@/components/ui/T";
 import { ProductVisual } from "@/components/products/ProductVisual";
+import { seo } from "@/content/seo";
 
-export const metadata: Metadata = { title: "Products | AI Growth Pilot" };
+export const metadata: Metadata = seo.products;
 
 export default function ProductsPage() {
   return (

@@ -3,11 +3,12 @@ import { Syne, Inter, JetBrains_Mono, Mrs_Saint_Delafield } from "next/font/goog
 import { SiteHeader } from "@/components/sections/SiteHeader";
 import { SiteFooter } from "@/components/sections/SiteFooter";
 import { CookieBar } from "@/components/CookieBar";
-import { ChatLauncher } from "@/components/ChatLauncher";
+import { LazyChat } from "@/components/LazyChat";
 import { domain } from "@/content/links";
 import { Motion } from "@/components/motion/Motion";
 import { PageTransition, introScript } from "@/components/motion/PageTransition";
 import "./globals.css";
+import { seo } from "@/content/seo";
 
 // Fonts (same pair as altostudio.in): Syne = headings + footer wordmark, Inter = body. Swap here, everything follows.
 const syne = Syne({ subsets: ["latin"], variable: "--font-syne", display: "swap" });
@@ -19,8 +20,7 @@ const sign = Mrs_Saint_Delafield({ subsets: ["latin"], weight: "400", variable: 
 
 export const metadata: Metadata = {
   metadataBase: new URL(domain),
-  title: "AI Growth Pilot | Websites and growth marketing for SMBs",
-  description: "[Placeholder] Website design, marketing and AI automation for small and growing businesses in Canada and the US.",
+  ...seo.home,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -33,7 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteHeader />
         <main>{children}</main>
         <SiteFooter />
-        <ChatLauncher />
+        <LazyChat />
         <CookieBar />
         <PageTransition />
         <Motion />

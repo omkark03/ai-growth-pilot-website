@@ -90,6 +90,9 @@ export function initPointer(): Cleanup {
 /** Marquees run faster while the page scrolls, then ease back. */
 export function initMarquee(): Cleanup {
   if (reducedMotion()) return () => {};
+  const marquees = Array.from(document.querySelectorAll<HTMLElement>(".marquee"));
+  if (!marquees.length) return () => {};
+  // Speed up with scroll, then ease back. The loop runs only while there is speed to burn off.
   let last = window.scrollY;
   let boost = 0;
   let frame = 0;
@@ -98,9 +101,14 @@ export function initMarquee(): Cleanup {
     boost = Math.max(boost * 0.92, Math.min(motion.marqueeBoost - 1, Math.abs(y - last) / 12));
     last = y;
     marquees.forEach((el) => el.getAnimations().forEach((a) => (a.playbackRate = 1 + boost)));
-    frame = requestAnimationFrame(loop);
+    frame = boost > 0.01 ? requestAnimationFrame(loop) : 0;
   };
-  const marquees = Array.from(document.querySelectorAll<HTMLElement>(".marquee"));
-  if (marquees.length) frame = requestAnimationFrame(loop);
-  return () => cancelAnimationFrame(frame);
+  const onScroll = () => {
+    if (!frame) frame = requestAnimationFrame(loop);
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  return () => {
+    window.removeEventListener("scroll", onScroll);
+    cancelAnimationFrame(frame);
+  };
 }

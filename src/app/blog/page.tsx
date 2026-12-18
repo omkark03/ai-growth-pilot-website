@@ -4,8 +4,9 @@ import { blogPage as c, posts, topics, postHref } from "@/content/blog";
 import { T } from "@/components/ui/T";
 import { BlogIndex } from "@/components/blog/BlogIndex";
 import { CtaBand } from "@/components/ui/CtaBand";
+import { seo } from "@/content/seo";
 
-export const metadata: Metadata = { title: "Blog | AI Growth Pilot", description: c.intro };
+export const metadata: Metadata = { ...seo.blog, description: c.intro };
 
 export default function BlogPage() {
   return (

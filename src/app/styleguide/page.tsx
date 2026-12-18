@@ -27,8 +27,9 @@ import { PhotoFrame } from "@/components/ui/PhotoFrame";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { FormDemo, LoadingButtonDemo } from "./Demos";
+import { seo } from "@/content/seo";
 
-export const metadata: Metadata = { title: "Design system | AI Growth Pilot", robots: { index: false } };
+export const metadata: Metadata = seo.styleguide;
 
 const nav = [
   ["logo", "Logo"],

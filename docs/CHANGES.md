@@ -94,3 +94,12 @@ Two kinds: **review changes** (Omkar's feedback during the build, included) and 
 ## R53 · 18 Dec · Mobile fixes
 - Hero growth check: the website field collapsed on phones (flex-basis 0 in a column). Now full width, 56px tall.
 - Footer on phones: Services + Company side by side, Legal + social icons side by side, tighter spacing, small print in short lines.
+
+## R54 · 18 Dec · SEO descriptions + speed
+- All page titles/descriptions in content/seo.ts. "[Placeholder]" default description removed (home, products, legal pages had it).
+- Phone samples render once (desktop or mobile layout) and only near the section: DOM 3,584 -> 2,324 elements.
+- 3D hero starts on first interaction or motion.heroBootMs (6s) after load; still logo until then. Hero logo fetchPriority high.
+- Marquee speed loop runs only while scrolling (was every frame forever).
+- Chat widget code loads when the page is idle (components/LazyChat.tsx).
+- Modern browserslist. Old-site sample greys darkened (contrast). Wipe logo has width/height.
+- Local Lighthouse mobile (same machine, before -> after): performance 40-43 -> 65-66, TBT 690-840 ms -> 100-130 ms, Speed Index 7.5 s -> 4.1 s, accessibility 97 -> 100.

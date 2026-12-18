@@ -80,7 +80,7 @@ export function PageTransition() {
   return (
     <>
       <div aria-hidden className="wipe" data-phase={phase}>
-        <img src="/brand/mark-dark.svg" alt="" className="wipe-mark" />
+        <img src="/brand/mark-dark.svg" alt="" width={56} height={56} className="wipe-mark" />
       </div>
       <div aria-hidden className="intro-screen">
         <div className="intro-mark">

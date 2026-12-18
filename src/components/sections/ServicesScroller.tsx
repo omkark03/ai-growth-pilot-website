@@ -32,8 +32,26 @@ function ServiceLinks({ items }: { items: ScrollerGroup["services"] }) {
 export function ServicesScroller({ groups }: { groups: ScrollerGroup[] }) {
   const [active, setActive] = useState(groups[0].id);
   const [seen, setSeen] = useState<Record<string, boolean>>({});
+  // Build the phone screens only once the section is close, and only for the layout in use
+  // (one sticky phone on desktop, one phone per group on mobile). Frames keep their size meanwhile.
+  const [layout, setLayout] = useState<"desk" | "mob" | null>(null);
+  const [near, setNear] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
   const panels = useRef<Record<string, HTMLElement | null>>({});
   const phones = useRef<Record<string, HTMLElement | null>>({});
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const pick = () => setLayout(mq.matches ? "desk" : "mob");
+    pick();
+    mq.addEventListener("change", pick);
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && (setNear(true), io.disconnect()), { rootMargin: "800px 0px" });
+    if (root.current) io.observe(root.current);
+    return () => {
+      mq.removeEventListener("change", pick);
+      io.disconnect();
+    };
+  }, []);
 
   useEffect(() => {
     // The panel crossing the middle of the screen is the active group (drives the desktop phone)
@@ -61,7 +79,7 @@ export function ServicesScroller({ groups }: { groups: ScrollerGroup[] }) {
   const current = groups.find((g) => g.id === active) ?? groups[0];
 
   return (
-    <div className="mt-14 lg:grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
+    <div ref={root} className="mt-14 lg:grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
       {/* Desktop: sticky group list */}
       <div className="hidden lg:block">
         <ul className="sticky top-28 grid gap-1">
@@ -95,14 +113,16 @@ export function ServicesScroller({ groups }: { groups: ScrollerGroup[] }) {
           <div className="sticky top-24 flex h-[calc(100svh-6rem)] min-h-[680px] flex-col items-center justify-center">
             <div className="phone-glow relative">
               <PhoneFrame>
-                {groups.map((g) => (
+                {near &&
+                  layout === "desk" &&
+                  groups.map((g) => (
                   <div
                     key={g.id}
                     className={`phone-screen absolute inset-0 transition-[opacity,transform] duration-500 ease-[var(--ease)] ${g.id === active ? "is-on opacity-100" : "pointer-events-none scale-[0.97] opacity-0"}`}
                   >
                     {g.sample}
                   </div>
-                ))}
+                  ))}
               </PhoneFrame>
             </div>
             <p key={current.id} className="ps-caption mt-6 text-center text-tiny text-ink-3">
@@ -140,7 +160,7 @@ export function ServicesScroller({ groups }: { groups: ScrollerGroup[] }) {
               >
                 <div className="phone-glow relative mx-auto w-fit">
                   <PhoneFrame>
-                    <div className={`phone-screen absolute inset-0 ${seen[g.id] ? "is-on" : ""}`}>{g.sample}</div>
+                    {near && layout === "mob" && <div className={`phone-screen absolute inset-0 ${seen[g.id] ? "is-on" : ""}`}>{g.sample}</div>}
                   </PhoneFrame>
                 </div>
                 <p className="mt-6 text-center text-tiny text-ink-3">{g.caption}</p>
