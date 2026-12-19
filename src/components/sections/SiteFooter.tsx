@@ -4,6 +4,7 @@ import { social, contact, routes, extProps } from "@/content/links";
 import { T } from "@/components/ui/T";
 import { ArrowUp, MapPin, Phone, EnvelopeSimple } from "@phosphor-icons/react/dist/ssr";
 import { SocialIcon } from "@/components/ui/SocialIcon";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { CookieSettingsButton } from "@/components/CookieBar";
 
 // Social platforms only (WhatsApp and email are in the contact details)
@@ -88,16 +89,22 @@ export function SiteFooter() {
           </div>
         </div>
 
-        {/* Social icons */}
-        <ul aria-label="Social media" className="mt-12 flex flex-wrap gap-2 border-t border-ink/10 pt-8">
-          {platforms.map((s) => (
-            <li key={s.id}>
-              <a href={s.href} aria-label={s.label} title={s.label} {...extProps(s.href)} className="grid size-11 place-items-center rounded-full border border-line bg-surface/70 text-ink transition-colors hover:border-accent hover:text-accent-text">
-                <SocialIcon id={s.id} className="size-5" />
-              </a>
-            </li>
-          ))}
-        </ul>
+        {/* Logo + tagline on the left, social icons on the right */}
+        <div className="mt-12 flex flex-col gap-6 border-t border-ink/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-5">
+            <BrandLogo height={32} />
+            <p className="max-w-xs text-small text-ink-2">{site.tagline}</p>
+          </div>
+          <ul aria-label="Social media" className="flex flex-wrap gap-2">
+            {platforms.map((s) => (
+              <li key={s.id}>
+                <a href={s.href} aria-label={s.label} title={s.label} {...extProps(s.href)} className="grid size-11 place-items-center rounded-full border border-line bg-surface/70 text-ink transition-colors hover:border-accent hover:text-accent-text">
+                  <SocialIcon id={s.id} className="size-5" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
 
       {/* Giant wordmark: SVG text stretched edge to edge, navy fading to Electric Blue at the end */}

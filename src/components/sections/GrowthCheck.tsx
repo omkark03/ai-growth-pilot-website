@@ -81,13 +81,13 @@ export function GrowthCheck() {
           id="website-input"
           name="website"
           inputMode="url"
-          autoComplete="url"
+          autoComplete="off"
           maxLength={200}
           placeholder={c.fields.website.placeholder}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? "website-error" : undefined}
           onChange={() => error && setError("")}
-          className="h-16 w-full bg-transparent px-4 text-[18px] text-white placeholder:text-white/55 focus:outline-none sm:h-[72px] sm:px-5 sm:text-[20px]"
+          className="field-dark h-16 w-full bg-transparent px-4 text-[18px] text-white placeholder:text-white/55 focus:outline-none sm:h-[72px] sm:px-5 sm:text-[20px]"
         />
         {gbp && (
           <>
@@ -98,9 +98,10 @@ export function GrowthCheck() {
               id="gbp-input"
               name="gbp"
               autoFocus
+              autoComplete="off"
               maxLength={200}
               placeholder={c.fields.gbp.placeholder}
-              className="h-12 w-full border-t border-white/10 bg-transparent px-4 text-[16px] text-white placeholder:text-white/50 focus:outline-none sm:px-5"
+              className="field-dark h-12 w-full border-t border-white/10 bg-transparent px-4 text-[16px] text-white placeholder:text-white/50 focus:outline-none sm:px-5"
             />
           </>
         )}

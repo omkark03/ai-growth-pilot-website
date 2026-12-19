@@ -139,6 +139,12 @@ input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:foc
   caret-color: var(--ink);
   transition: background-color 9999s;
 }
+/* Fields on dark glass (hero growth check): stay see-through with white text when autofilled */
+input.field-dark:-webkit-autofill, input.field-dark:-webkit-autofill:hover, input.field-dark:-webkit-autofill:focus {
+  -webkit-text-fill-color: #fff;
+  -webkit-box-shadow: none;
+  caret-color: #fff;
+}
 ::selection { background: var(--tint); color: var(--ink); }
 
 .container-site {

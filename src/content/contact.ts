@@ -40,7 +40,7 @@ export const contactPage = {
   ] as const,
   next: [
     { name: "We review your business", body: "Website, Google profile and competitors, before we speak." },
-    { name: "A free 20-minute call", body: "We share the three things we'd fix first. No hard sell." },
+    { name: "A free 15-minute call", body: "We share the three things we'd fix first. No hard sell." },
     { name: "A clear quote", body: "Fixed price and timeline, in writing, within two days." },
   ],
 };
