@@ -8,6 +8,8 @@ export type Service = {
   group: GroupId;
   /** One line shown on cards and lists. */
   line: string;
+  /** "The AI edge": 3 short points on how AI makes this service better (service page). */
+  aiEdge: string[];
   /** "Why it matters": business impact, shown on the back of the service journey cards. */
   impact: string;
   /** Instagram reel explaining the service. Opens Instagram, never embedded. */

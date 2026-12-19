@@ -35,3 +35,6 @@ Not included: new pages/features/tools, content writing, SEO work, third-party i
 | Animations and effects | src/components/motion/config.ts (timings), classes listed in docs/CHANGES.md R46 |
 | Home positioning + AI search block | src/content/home.ts `positioning` |
 | Services journey stages | src/content/services/journey.ts |
+| Our numbers (KPIs + About stats) | src/content/stats.ts |
+| Phone sample images | public/images/samples/ (paths in src/content/home-samples.ts) |
+| Service "AI edge" points | `aiEdge` in each src/content/services/<slug>.ts |

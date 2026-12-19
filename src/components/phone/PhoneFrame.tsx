@@ -3,10 +3,11 @@ import { phoneSamples } from "@/content/home-samples";
 
 // A realistic iPhone: bezel, side buttons, Dynamic Island, status bar, home bar.
 // Screens fill it edge to edge and leave the top 44px for the status bar.
+// A screen with a dark top adds the class "sb-light" to its root: the status bar turns white (globals.css).
 
 function StatusBar() {
   return (
-    <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex h-[44px] items-center justify-between pl-[26px] pr-[22px] pt-[2px] text-[14px] font-semibold tracking-[-0.01em] text-black">
+    <div className="status-bar pointer-events-none absolute inset-x-0 top-0 z-20 flex h-[44px] items-center justify-between pl-[26px] pr-[22px] pt-[2px] text-[14px] font-semibold tracking-[-0.01em] text-black">
       <span>{phoneSamples.time}</span>
       <span className="flex items-center gap-[5px]">
         <svg viewBox="0 0 18 12" className="h-[11px] w-[17px]" fill="currentColor">

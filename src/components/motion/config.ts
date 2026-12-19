@@ -14,7 +14,6 @@ export const motion = {
   marqueeBoost: 4,
   /** Count-up length for numbers. ms */
   countMs: 1400,
-  heroBootMs: 6000, // 3D hero starts on first interaction, or after this long once the page has loaded
 };
 
 export const reducedMotion = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;

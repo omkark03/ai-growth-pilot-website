@@ -2,7 +2,7 @@
 import { routes } from "./links";
 import { features } from "./features";
 import { serviceHref } from "./services";
-import { productHref } from "./products";
+import { products, productHref } from "./products";
 
 export const site = {
   // 404 page (app/not-found.tsx)
@@ -38,12 +38,11 @@ export const site = {
     title: "Let's get you found.",
     titleAccent: "And {{booked.}}", // {{...}} = accent words (blue to cyan)
     wordmark: "AI Growth Pilot", // giant name across the bottom of every page
-    copyright: "AI Growth Pilot. All rights reserved.", // the year is added automatically
-    meta: ["[[Registered in Ontario, Canada]]", "Built in Toronto, Canada"],
+    copyright: "AI Growth Pilot, Toronto, Canada", // the year is added automatically
     backToTop: "Back to top",
     emailPlaceholder: "Enter your email",
     emailButton: "Book a free call",
-    // Link columns. Products "Social media" has no page yet, it opens /products.
+    // Link columns
     columns: [
       {
         title: "Company",
@@ -75,9 +74,7 @@ export const site = {
       {
         title: "Products",
         links: [
-          { label: "Leads CRM", href: productHref("leads-crm") },
-          { label: "WhatsApp CRM", href: productHref("whatsapp-crm") },
-          { label: "Social media", href: routes.products },
+          ...products.map((p) => ({ label: p.short, href: productHref(p.slug) })),
         ],
       },
     ],
@@ -85,11 +82,10 @@ export const site = {
     checkTitle: "Check your growth",
     checkPlaceholder: "Your website",
     checkButton: "Check",
-    socialTitle: "Social media presence",
     legal: [
-      { label: "Privacy Policy", href: "/privacy" },
-      { label: "Terms of Service", href: "/terms" },
-      { label: "Cookie Policy", href: "/cookies" },
+      { label: "Privacy", href: "/privacy" },
+      { label: "Terms", href: "/terms" },
+      { label: "Cookies", href: "/cookies" },
       { label: "Accessibility", href: "/accessibility" },
     ],
   },

@@ -3,11 +3,11 @@ import type { Product } from "@/content/products";
 import { ProductShot } from "@/components/ProductShot";
 
 /**
- * Real screenshots: desktop in a browser frame + phone. On the home cards (size "sm") a product's
- * own `card` screenshot is used when set. Products with no screenshots show a drawn mock.
+ * Real screenshots: desktop in a browser frame + phone. A product's `card` screenshot is used
+ * everywhere when set (home cards, /products, product page). No screenshots = drawn mock.
  */
 export function ProductVisual({ p, size = "lg", priority = false }: { p: Product; size?: "lg" | "sm"; priority?: boolean }) {
-  const card = size === "sm" ? p.card : undefined;
+  const card = p.card;
   const desktop = card?.desktop ?? p.images?.desktop;
   if (!desktop) return <ProductShot shot={p.shot} />;
   const mobile = p.images?.mobile;

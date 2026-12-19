@@ -1,5 +1,5 @@
 // Products: edit names and text here. Each product gets its own page at /products/<slug>.
-// Leads CRM text and screenshots come from our white-label partner's product page (CodeeyX Lead CRM), rebranded.
+// Lead CRM text and screenshots come from our white-label partner's product page (CodeeyX Lead CRM), rebranded.
 // [[...]] = dummy text to replace before launch (search the content files for "[[").
 
 type Img = { src: string; alt: string; w: number; h: number };
@@ -18,7 +18,7 @@ export type Product = {
   /** Live products show real screenshots; "soon" products show a drawn mock (components/ProductShot.tsx) */
   images?: { desktop: Img; mobile: Img };
   shot?: "inbox" | "chat";
-  /** Home page card: its own screenshot (dark = dark browser bar). The phone from `images` is added when there is one. */
+  /** Main screenshot on every card and page (dark = dark browser bar). The phone from `images` is added when there is one. */
   card?: { desktop: Img; dark?: boolean };
   hero?: { title: string; primary: string; secondary: string };
   chips?: string[];
@@ -97,18 +97,18 @@ const leadsCrmFeatures = [
 export const products: Product[] = [
   {
     slug: "leads-crm",
-    name: "AI Growth Pilot Leads CRM",
-    short: "Leads CRM",
+    name: "Lead CRM",
+    short: "Lead CRM",
     status: "live",
     kicker: "Sales & pipeline intelligence",
     line: "Track every lead, manage your pipeline visually, and close deals 3x faster.",
     intro:
       "Say goodbye to scattered spreadsheets and missed follow-ups. Manage unlimited leads, track progress, chat in real time and automate follow-ups, all from one powerful dashboard.",
     images: {
-      desktop: img("dashboard-desktop.webp", "Leads CRM dashboard on desktop: lead totals, today's follow-ups and today's leads", 1600, 900),
-      mobile: img("dashboard-mobile.webp", "Leads CRM app on a phone: lead counts and today's follow-ups", 720, 1494),
+      desktop: img("dashboard-desktop.webp", "Lead CRM dashboard on desktop: lead totals, today's follow-ups and today's leads", 1600, 900),
+      mobile: img("dashboard-mobile.webp", "Lead CRM app on a phone: lead counts and today's follow-ups", 720, 1494),
     },
-    card: { desktop: img("dashboard-dark.webp", "Leads CRM dashboard in dark mode: lead totals, today's follow-ups and today's leads", 1600, 839), dark: true },
+    card: { desktop: img("dashboard-dark.webp", "Lead CRM dashboard in dark mode: lead totals, today's follow-ups and today's leads", 1600, 839), dark: true },
     hero: { title: "Transform your {{lead management.}}", primary: "See our plans", secondary: "Book a demo" },
     chips: [
       "Unlimited leads",
@@ -155,8 +155,8 @@ export const products: Product[] = [
       {
         label: "Listings",
         title: "Manage all your lead sources {{in one place.}}",
-        body: "Leads CRM brings leads from Facebook, Instagram, Google Forms, WordPress, WooCommerce, Shopify, Excel, IndiaMART, TradeIndia, JustDial and your own app or website into a single dashboard. Our marketplace integration APIs have proven their worth time and again.",
-        image: img("integrations.webp", "Lead sources that connect to Leads CRM: TradeIndia, IndiaMART, JustDial, Instagram, Facebook, Google Forms, WordPress, WooCommerce, Shopify, custom forms, API and Excel", 1400, 933),
+        body: "Lead CRM brings leads from Facebook, Instagram, Google Forms, WordPress, WooCommerce, Shopify, Excel, IndiaMART, TradeIndia, JustDial and your own app or website into a single dashboard. Our marketplace integration APIs have proven their worth time and again.",
+        image: img("integrations.webp", "Lead sources that connect to Lead CRM: TradeIndia, IndiaMART, JustDial, Instagram, Facebook, Google Forms, WordPress, WooCommerce, Shopify, custom forms, API and Excel", 1400, 933),
         points: ["Leads land in one inbox within seconds", "No more copy-pasting from five dashboards", "Assign leads to your team the moment they arrive"],
       },
       {
@@ -185,7 +185,7 @@ export const products: Product[] = [
       all: leadsCrmFeatures,
     },
     faq: [
-      { q: "What is AI Growth Pilot Leads CRM?", a: "A cloud-based CRM that helps businesses manage, track and convert leads efficiently." },
+      { q: "What is Lead CRM?", a: "A cloud-based CRM that helps businesses manage, track and convert leads efficiently." },
       { q: "How does it help in lead management?", a: "It gives you one place to capture, track, assign and follow up on leads. Manage unlimited leads, monitor progress and lift conversions with automation." },
       { q: "Can I integrate with Facebook and Google Sheets?", a: "Yes. It integrates with Google Sheets to auto-sync leads from Facebook and other ad campaigns, so your lead list is always up to date." },
       { q: "Does it provide automated reminders and follow-ups?", a: "Yes. Automated reminders, notifications and follow-up scheduling make sure no lead is forgotten." },
@@ -198,7 +198,7 @@ export const products: Product[] = [
   },
   {
     slug: "whatsapp-crm",
-    name: "AI Growth Pilot WhatsApp CRM",
+    name: "WhatsApp CRM",
     short: "WhatsApp CRM",
     status: "soon",
     kicker: "WhatsApp marketing & automation",

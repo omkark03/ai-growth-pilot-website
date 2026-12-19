@@ -18,7 +18,7 @@ const actions = [
 
 function Mark({ className = "size-7", white = false }: { className?: string; white?: boolean }) {
   return (
-    <img src={white ? "/brand/mark-white.svg" : "/brand/mark.svg"} alt="" className={`object-contain ${className}`} />
+    <img src={white ? "/brand/mark-on-blue.svg" : "/brand/mark.svg"} alt="" className={`object-contain ${className}`} />
   );
 }
 
@@ -187,7 +187,7 @@ export function ChatLauncher() {
           <X className="size-6" aria-hidden />
         ) : (
           <>
-            <Mark white className="size-10" />
+            <Mark white className="size-11" />
             <span aria-hidden className="absolute right-0.5 top-0.5 size-3.5 rounded-full border-2 border-bg bg-[#4ade80]" />
           </>
         )}

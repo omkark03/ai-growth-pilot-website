@@ -20,7 +20,7 @@ export const seo = {
   },
   products: {
     title: `Products | ${brand}`,
-    description: "AI Growth Pilot Leads CRM and WhatsApp CRM. Capture every lead, follow up fast and close more, in one place.",
+    description: "Lead CRM and WhatsApp CRM. Capture every lead, follow up fast and close more, in one place.",
   },
   contact: {
     title: `Contact | ${brand}`,

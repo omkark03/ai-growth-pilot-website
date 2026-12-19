@@ -79,9 +79,14 @@ export function ServicesScroller({ groups, all }: { groups: ScrollerGroup[]; all
     };
   }, []);
 
+  // Glide to a group's panel through Lenis (same easing as the rest of the page)
   const go = (id: string) => {
+    const el = panels.current[id];
+    if (!el) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    panels.current[id]?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+    const offset = -(window.innerHeight - el.offsetHeight) / 2;
+    if (window.__lenis && !reduce) window.__lenis.scrollTo(el, { offset, duration: 1.1 });
+    else el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
   };
 
   return (
@@ -102,12 +107,15 @@ export function ServicesScroller({ groups, all }: { groups: ScrollerGroup[]; all
                 >
                   {g.name}
                 </button>
-                {on && (
-                  <div className="pb-4">
-                    <p className="max-w-sm text-body text-ink-2">{g.line}</p>
-                    <ServiceLinks items={g.services} />
+                {/* Open/close by animating the row height, so the list never jumps */}
+                <div className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[var(--ease)] ${on ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`} inert={!on}>
+                  <div className="overflow-hidden">
+                    <div className="pb-4">
+                      <p className="max-w-sm text-body text-ink-2">{g.line}</p>
+                      <ServiceLinks items={g.services} />
+                    </div>
                   </div>
-                )}
+                </div>
               </li>
             );
           })}
@@ -127,7 +135,7 @@ export function ServicesScroller({ groups, all }: { groups: ScrollerGroup[]; all
                   groups.map((g) => (
                   <div
                     key={g.id}
-                    className={`phone-screen absolute inset-0 transition-[opacity,transform] duration-500 ease-[var(--ease)] ${g.id === active ? "is-on opacity-100" : "pointer-events-none scale-[0.97] opacity-0"}`}
+                    className={`phone-screen absolute inset-0 transition-opacity duration-700 ease-[var(--ease)] ${g.id === active ? "is-on opacity-100" : "pointer-events-none opacity-0"}`}
                   >
                     {g.sample}
                   </div>

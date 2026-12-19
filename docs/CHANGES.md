@@ -115,3 +115,16 @@ Two kinds: **review changes** (Omkar's feedback during the build, included) and 
 - Buttons no longer move on hover (magnetic pull removed), only the glow shows. Chat button solid blue with white eagle. One focus ring on chat + footer inputs, autofill colours fixed.
 - Footer: Company / Services / Products / Contact details (+ growth check box), social media presence row, legal links in the bottom bar. New /pages (all pages list).
 - Page-change eagle larger (110-200px) with glow. Blog post: header, cover and body share one left edge.
+
+## R56 (19 Dec 2026) Fix round, 23 items (Omkar GO)
+- Hero: 3D eagle removed (three.js + models gone), static logo; new mark-on-blue logo on chat button and headline tile; check button turns blue on hover.
+- Text boxes: no blue outline on focus anywhere (global rule in globals.css).
+- KPIs back to 4 cards; numbers shared with About via content/stats.ts.
+- Report card: Amit's photo, date inline, AP stamps removed. Meet Amit: new photo, readable caption.
+- Products renamed Lead CRM / WhatsApp CRM (order kept); real screenshots on /products and product pages.
+- Footer: Products column, social icons without heading, clean bottom bar with back-to-top.
+- Navy bands static. Switching card centred on the slider.
+- Services list: smooth Lenis glide on click, height-animated open/close, softer phone crossfade.
+- Home journey: sideways mini journey (5 stages + booked) with scroll-filled line.
+- Phone screens: real photos (public/images/samples/), Bricklane-style realtor site, real North York map with our pins, furnace photo ad, salon profile photos, logos as avatars, AI automation workflow canvas (replaces text chat).
+- Service pages: new AI lines + "The AI edge" block (aiEdge in each service file).

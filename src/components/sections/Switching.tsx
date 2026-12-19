@@ -11,10 +11,7 @@ export function Switching() {
         <SectionHeading id="switching-title" strong={c.title} quiet={c.quiet} />
 
         <div className="mt-12 grid items-center gap-10 lg:grid-cols-[1.6fr_1fr] lg:gap-14">
-          <div>
-            <BeforeAfter before={c.before} after={c.after} />
-            <p className="mt-4 text-center text-small text-ink-3">{c.dragHint}</p>
-          </div>
+          <BeforeAfter before={c.before} after={c.after} />
           <Reveal>
             <div className="paper rounded-lg border border-line p-7 shadow-md">
               <h3 className="font-display text-h3 font-semibold">{c.included.title}</h3>
@@ -32,6 +29,8 @@ export function Switching() {
               </ul>
             </div>
           </Reveal>
+          {/* Hint sits in its own row so the card centres on the slider, not slider + hint. */}
+          <p className="-mt-6 text-center text-small text-ink-3 lg:-mt-10">{c.dragHint}</p>
         </div>
       </div>
     </section>

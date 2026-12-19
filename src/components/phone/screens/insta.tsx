@@ -5,13 +5,15 @@ import { Home, Plus, Reels, Search, Send } from "../icons";
 
 export const IG_RING = "bg-[conic-gradient(from_200deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75)]";
 
-export function Avatar({ text, size = 32, ring = false, bg = "#2c2a28" }: { text: string; size?: number; ring?: boolean; bg?: string }) {
+/** Round profile picture: a logo/photo when `img` is set, else initials on a colour. */
+export function Avatar({ text, img, size = 32, ring = false, bg = "#2c2a28" }: { text: string; img?: string; size?: number; ring?: boolean; bg?: string }) {
   const inner = (
     <span
-      className="grid place-items-center rounded-full border-2 border-white font-semibold text-white"
-      style={{ width: size, height: size, background: bg, fontSize: Math.max(9, size * 0.3) }}
+      className="grid place-items-center overflow-hidden rounded-full border-2 border-white bg-white font-semibold text-white"
+      style={{ width: size, height: size, background: img ? undefined : bg, fontSize: Math.max(9, size * 0.3) }}
     >
-      {text}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {img ? <img src={img} alt="" loading="lazy" className="size-full object-contain p-[8%]" /> : text}
     </span>
   );
   return ring ? <span className={`inline-block shrink-0 rounded-full p-[2px] ${IG_RING}`}>{inner}</span> : <span className="shrink-0">{inner}</span>;

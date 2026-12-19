@@ -36,7 +36,7 @@ export function InstaAd() {
         {/* sponsored post */}
         <div className="border-t border-[#efefef]">
           <div className="flex items-center gap-2 px-3 py-2">
-            <Avatar text={c.initials} size={30} bg="#0e2a47" />
+            <Avatar text={c.initials} img={c.logo} size={30} />
             <span className="flex-1 leading-tight">
               <b className="block text-[12.5px] font-semibold">{c.handle}</b>
               <span className="text-[11px] text-[#262626]">Sponsored</span>
@@ -44,12 +44,9 @@ export function InstaAd() {
             <Dots className="size-[18px]" />
           </div>
           <div className="relative aspect-square overflow-hidden bg-[#0e2a47] text-white">
-            <div className="absolute -right-10 -top-10 size-[170px] rounded-full bg-[#f97316]/90" />
-            <div className="absolute -right-3 top-6 size-[110px] rounded-full border-[10px] border-white/15" />
-            <svg viewBox="0 0 24 24" className="absolute right-7 top-9 size-[56px] text-white" fill="currentColor">
-              <path d="M12 2.5c.9 3.2 4.8 5.6 4.8 10a4.8 4.8 0 0 1-9.6 0c0-2.2 1.1-3.6 2.2-4.7.2 1.5.9 2.6 2 3.1-.5-3.1.2-5.8.6-8.4Z" />
-            </svg>
-            <div className="absolute inset-x-4 bottom-4">
+            <Image src={c.creative.image} alt="" fill sizes="270px" className="object-cover object-[62%_50%]" />
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_35%,rgb(8_18_30/0.85))]" />
+            <div className="absolute inset-x-4 bottom-4 [text-shadow:0_1px_10px_rgb(0_0_0/0.35)]">
               <p className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#fdba74]">{c.creative.kicker}</p>
               <p className="mt-1 text-[25px] font-bold leading-none tracking-[-0.02em]">{c.creative.title}</p>
               <p className="mt-1 flex items-baseline gap-2">

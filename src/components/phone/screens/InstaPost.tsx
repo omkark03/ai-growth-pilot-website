@@ -22,7 +22,7 @@ export function InstaPost() {
       </div>
       <div className="min-h-0 flex-1 overflow-hidden">
         <div className="flex items-center gap-2 px-3 py-2">
-          <Avatar text={c.initials} size={32} ring bg="#1f3b36" />
+          <Avatar text={c.initials} img={c.logo} size={32} ring />
           <span className="flex-1 leading-tight">
             <b className="flex items-center gap-1 text-[12.5px] font-semibold">
               {c.handle} <Verified className="size-[12px]" />

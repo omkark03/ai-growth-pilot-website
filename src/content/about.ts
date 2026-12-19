@@ -1,4 +1,5 @@
 // About page text. [[...]] = dummy text to replace before launch.
+import { stats } from "./stats";
 
 export const about = {
   title: "A small team that",
@@ -18,10 +19,10 @@ export const about = {
     { name: "[[Plain words]]", body: "[[No jargon. If we can't explain it simply, we don't sell it.]]" },
   ],
   numbers: [
-    { value: "[[60+]]", label: "[[businesses helped]]" },
-    { value: "[[4.9★]]", label: "[[average Google rating]]" },
-    { value: "[[2 weeks]]", label: "[[typical website launch]]" },
-    { value: "[[< 1 hr]]", label: "[[reply time on weekdays]]" },
+    stats.clients,
+    { ...stats.rating, value: `${stats.rating.value}★` },
+    stats.launch,
+    stats.reply,
   ],
   areas: {
     title: "Where we work",

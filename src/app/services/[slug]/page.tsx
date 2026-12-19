@@ -75,6 +75,20 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
+      <section aria-labelledby="ai-edge" className="mt-20 rounded-xl bg-brand px-6 py-10 text-brand-ink sm:px-10 sm:py-12">
+        <h2 id="ai-edge" className="font-display text-h3 font-semibold">
+          The AI edge
+        </h2>
+        <ol className="mt-8 grid gap-8 sm:grid-cols-3">
+          {s.aiEdge.map((point, i) => (
+            <li key={point} className="border-t border-white/15 pt-5">
+              <span className="font-mono text-[12px] text-cyan">{String(i + 1).padStart(2, "0")}</span>
+              <p className="mt-2 text-body">{point}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
       <section aria-labelledby="how" className="mt-20">
         <h2 id="how" className="font-display text-h2 font-semibold">
           How it works

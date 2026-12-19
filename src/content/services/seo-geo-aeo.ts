@@ -7,6 +7,7 @@ const service: Service = {
   name: "SEO, GEO, AEO, AIO and SXO",
   group: "get-found",
   line: "Be the business AI recommends. Get found on Google and in ChatGPT and Gemini answers.",
+  aiEdge: ["Pages written as clear answers AI tools can quote", "Structured data so AI understands your services, prices and area", "Monthly check of what ChatGPT, Gemini and Perplexity say about you"],
   impact: "Search now happens on Google and inside ChatGPT and Gemini. If AI doesn't know you, it recommends someone else.",
   reel: { title: "What are GEO and AEO? SEO for AI search", href: defaultReel },
   intro: "[[Search is changing: people now ask Google, ChatGPT and Gemini for recommendations. We make your site easy for both search engines and AI answers to understand and trust, so you get named in the results and the answers.]]",

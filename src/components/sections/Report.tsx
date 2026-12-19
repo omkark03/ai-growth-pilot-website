@@ -1,5 +1,6 @@
+import Image from "next/image";
 import { Paperclip, Play } from "@phosphor-icons/react/dist/ssr";
-import { report as c } from "@/content/home";
+import { report as c, meet } from "@/content/home";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { T } from "@/components/ui/T";
@@ -54,11 +55,13 @@ export function Report() {
           <div className="overflow-hidden rounded-xl border border-line bg-surface shadow-lg">
             {/* Inbox row */}
             <div className="flex items-center gap-4 border-b border-line px-5 py-4">
-              <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full bg-brand text-small font-semibold text-brand-ink">AP</span>
+              <span aria-hidden className="relative size-10 shrink-0 overflow-hidden rounded-full">
+                <Image src={meet.photo.src} alt="" fill sizes="40px" className="object-cover object-[50%_30%]" />
+              </span>
               <div className="min-w-0 flex-1">
-                <p className="flex justify-between gap-3 text-small">
+                <p className="text-small">
                   <span className="font-semibold">{c.email.from}</span>
-                  <span className="text-ink-3">{c.email.date}</span>
+                  <span className="text-ink-3"> · {c.email.date}</span>
                 </p>
                 <p className="truncate text-small font-semibold">{c.email.subject}</p>
                 <p className="mt-1 inline-flex items-center gap-1.5 rounded-sm border border-line px-2 py-0.5 text-tiny text-ink-2">
@@ -104,10 +107,7 @@ export function Report() {
                       ["Next month", c.next],
                     ].map(([title, list]) => (
                       <div key={title as string}>
-                        <p className="flex items-center gap-2 text-small font-semibold">
-                          {title as string}
-                          <span className="rounded-full bg-bg-alt px-1.5 py-0.5 font-[family-name:var(--font-sign)] text-[15px] font-normal text-ink-2">AP</span>
-                        </p>
+                        <p className="text-small font-semibold">{title as string}</p>
                         <ul className="mt-2 grid gap-1.5 text-small text-ink-2">
                           {(list as string[]).map((i) => (
                             <li key={i} className="flex items-baseline gap-2">

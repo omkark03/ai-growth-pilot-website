@@ -1,11 +1,12 @@
 // Home page content. Edit text here, not inside components.
 // [[...]] = placeholder to be replaced with real info (shows yellow in preview).
+import { stats } from "./stats";
+import { routes } from "./links";
 
 export const hero = {
   title: "Get found, called",
   titleEnd: "and {{booked.}}", // {{...}} = accent words
   sub: "Websites, Google, ads and AI follow-up for small and growing businesses in Canada and the US. One team, one plan.",
-  scene: "A 3D origami eagle, our logo, flying upward along a glowing growth arrow",
   // Tiny card beside the headline eagle. Illustrative, not real client data.
   badge: { from: "Missed call", to: "Booked, Thu 3 PM" },
   poweredBy: "Powered by",
@@ -15,10 +16,7 @@ export const hero = {
 };
 
 // KPI strip under the hero. Dummy numbers (Omkar edits later); they count up on scroll.
-export const kpis = [
-  { value: "15+", label: "Projects delivered" },
-  { value: "8+", label: "Clients served" },
-];
+export const kpis = [stats.years, stats.projects, stats.clients, stats.rating];
 
 // Under the hero: who we are in one bold line (NoGood-style) + AI search as the lead offer.
 export const positioning = {
@@ -134,17 +132,15 @@ export const productsHome = {
   allLink: "See all products",
 };
 
+// Home "journey" section: a small, sideways version of the services page journey.
+// The 5 stages and their services come from content/services/journey.ts.
 export const journey = {
-  title: "Follow {{one customer}}",
-  quiet: "from search to booked.",
-  intro: "This is what we build for you. Every step works from the same website.",
-  steps: [
-    { name: "They search", body: "Someone nearby looks for your service on Google or Maps. Local SEO and ads put you in front of them." },
-    { name: "They land on your site", body: "It loads fast on their phone and answers the questions they have, so they don't hit back." },
-    { name: "They call or message", body: "One tap to call, WhatsApp or fill a short form, any time of day." },
-    { name: "You reply in a minute", body: "The AI assistant answers right away, collects the details and sends them to you." },
-    { name: "They book", body: "A new customer, and a review request goes out after the job." },
-  ],
+  title: "Your growth, {{step by step.}}",
+  quiet: "Five stages, one after another.",
+  intro: "We build your marketing in order, so every step pushes the next one. Start at any stage.",
+  stageLabel: "Stage",
+  end: { label: "Result", title: "New customer, booked", body: "Then we go round again." },
+  cta: { label: "See the full journey", href: routes.services },
 };
 
 export const report = {
@@ -235,7 +231,7 @@ export const meet = {
   ],
   signature: "Amit Parmar",
   role: "Founder, AI Growth Pilot · Toronto",
-  photo: { src: "/images/amit-workspace.jpg", alt: "Amit Parmar at his desk in Toronto" },
+  photo: { src: "/images/amit-toronto.webp", alt: "Amit Parmar in downtown Toronto" },
   booking: {
     title: "Talk to Amit",
     meta: "15 min · Free · Video or phone",

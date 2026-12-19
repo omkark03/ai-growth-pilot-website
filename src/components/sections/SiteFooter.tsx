@@ -88,19 +88,16 @@ export function SiteFooter() {
           </div>
         </div>
 
-        {/* Social media presence: every platform as an icon tile */}
-        <div className="mt-12 flex flex-col gap-4 border-t border-ink/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-small font-semibold sm:text-body">{f.socialTitle}</p>
-          <ul className="flex flex-wrap gap-2">
-            {platforms.map((s) => (
-              <li key={s.id}>
-                <a href={s.href} aria-label={s.label} title={s.label} {...extProps(s.href)} className="grid size-11 place-items-center rounded-full border border-line bg-surface/70 text-ink transition-colors hover:border-accent hover:text-accent-text">
-                  <SocialIcon id={s.id} className="size-5" />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
+        {/* Social icons */}
+        <ul aria-label="Social media" className="mt-12 flex flex-wrap gap-2 border-t border-ink/10 pt-8">
+          {platforms.map((s) => (
+            <li key={s.id}>
+              <a href={s.href} aria-label={s.label} title={s.label} {...extProps(s.href)} className="grid size-11 place-items-center rounded-full border border-line bg-surface/70 text-ink transition-colors hover:border-accent hover:text-accent-text">
+                <SocialIcon id={s.id} className="size-5" />
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
 
       {/* Giant wordmark: SVG text stretched edge to edge, navy fading to Electric Blue at the end */}
@@ -132,33 +129,26 @@ export function SiteFooter() {
         </svg>
       </div>
 
-      {/* Bottom bar: copyright + legal on the left, small print + cookie settings + back to top on the right */}
+      {/* Bottom bar: one quiet line of small print */}
       <div className="px-[clamp(14px,2.2vw,36px)]">
-        <div className="mt-5 flex flex-col gap-3 border-t border-ink/10 py-6 pb-24 text-small text-ink-2 sm:mt-8 xl:flex-row xl:items-center xl:justify-between xl:pb-7 xl:pr-24">
-          <div className="flex flex-col gap-2 lg:flex-row lg:items-center lg:gap-6">
-            <p className="whitespace-nowrap">
-              © {new Date().getFullYear()} {f.copyright}
-            </p>
-            <nav aria-label="Legal" className="flex flex-wrap gap-x-4 gap-y-1 lg:flex-nowrap">
+        <div className="mt-5 flex flex-col gap-3 border-t border-ink/10 py-5 pb-24 text-tiny text-ink-3 sm:mt-8 md:flex-row md:items-center md:justify-between md:pb-5 md:pr-24">
+          <p>
+            © {new Date().getFullYear()} {f.copyright}
+          </p>
+          <div className="flex flex-wrap items-center gap-x-1 gap-y-1">
+            <nav aria-label="Legal" className="contents">
               {f.legal.map((l) => (
-                <Link key={l.href} href={l.href} className="whitespace-nowrap transition-colors hover:text-ink">
-                  {l.label}
-                </Link>
+                <span key={l.href} className="after:mx-2 after:text-line after:content-['·']">
+                  <Link href={l.href} className="transition-colors hover:text-ink">
+                    {l.label}
+                  </Link>
+                </span>
               ))}
             </nav>
-          </div>
-          <div className="flex flex-col gap-2 lg:flex-row lg:items-center lg:gap-x-4">
-            {f.meta.map((m) => (
-              <span key={m} className="whitespace-nowrap">
-                <T>{m}</T>
-              </span>
-            ))}
-            <p className="flex items-center gap-4">
-              <CookieSettingsButton className="whitespace-nowrap hover:text-ink" />
-              <a href="#" className="inline-flex items-center gap-1 whitespace-nowrap transition-colors hover:text-ink">
-                {f.backToTop} <ArrowUp aria-hidden className="size-3.5" />
-              </a>
-            </p>
+            <CookieSettingsButton className="transition-colors hover:text-ink" />
+            <a href="#" aria-label={f.backToTop} title={f.backToTop} className="ml-4 grid size-8 place-items-center rounded-full border border-line text-ink-2 transition-colors hover:border-accent hover:text-accent-text">
+              <ArrowUp aria-hidden className="size-3.5" />
+            </a>
           </div>
         </div>
       </div>

@@ -130,6 +130,8 @@ body {
 h1, h2, h3 { text-wrap-style: balance; } /* style only, so nowrap utilities still work */
 p { text-wrap-style: pretty; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+/* Text fields show focus on their rounded wrapper instead (focus-within glow), never a square outline */
+:where(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea, select):focus { outline: none; }
 /* Browser autofill: keep our own field colours (no yellow/blue box inside rounded fields) */
 input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:focus {
   -webkit-text-fill-color: var(--ink);
@@ -324,15 +326,13 @@ html.lenis, html.lenis body { height: auto; }
 .cta-glow { transition: box-shadow 0.3s var(--ease), background-color 0.15s, opacity 0.15s, border-color 0.15s; }
 .cta-glow:hover { box-shadow: 0 0 0 1px rgb(0 229 255 / 0.45), 0 12px 32px -10px rgb(0 200 255 / 0.65); }
 
-/* Scroll-linked: media opens with a clip, light parallax, navy bands grow to full width */
+/* Scroll-linked: media opens with a clip, light parallax */
 @supports (animation-timeline: view()) {
   .media-reveal { animation: media-reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
   .parallax > img, img.parallax { animation: parallax linear both; animation-timeline: view(); }
-  .grow-band { animation: grow-band linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
 }
 @keyframes media-reveal { from { clip-path: inset(14% 10% 14% 10% round 24px); } to { clip-path: inset(0 0 0 0 round 0); } }
 @keyframes parallax { from { transform: translateY(-5%) scale(1.1); } to { transform: translateY(5%) scale(1.1); } }
-@keyframes grow-band { from { clip-path: inset(0 7% round 56px); transform: translateY(40px); } to { clip-path: inset(0 0 round 0); transform: none; } }
 
 /* Page change wipe */
 .wipe { position: fixed; inset: 0; z-index: 200; pointer-events: none; background: var(--brand-deep); display: grid; place-items: center; transform: translateY(100%); visibility: hidden; }
@@ -385,3 +385,22 @@ html.intro-out .intro-screen { transform: translateY(-100%); }
 .thanks-tick path { animation-delay: 0.45s; }
 @keyframes tick-draw { to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .thanks-tick circle, .thanks-tick path { animation: none; stroke-dashoffset: 0; } }
+
+/* Home journey (components/sections/Journey.tsx): line fills with --p, steps light up */
+.jf-line { inset: 0 0 auto 0; height: calc(var(--p, 0) * 100%); transition: height 0.15s linear; }
+@media (min-width: 1024px) { .jf-line { inset: 0 auto 0 0; height: 100%; width: calc(var(--p, 0) * 100%); transition: width 0.15s linear; } }
+.jf-dot { border-color: var(--color-line); color: var(--color-ink-3); transition: border-color 0.4s var(--ease), color 0.4s var(--ease), background-color 0.4s var(--ease), box-shadow 0.4s var(--ease); }
+.jf-step.is-lit .jf-dot { border-color: var(--color-accent); color: var(--color-accent-text); box-shadow: 0 0 0 5px rgb(0 153 255 / 0.12); }
+.jf-step.is-lit .jf-end { background: var(--color-accent); color: #fff; }
+.jf-step h3, .jf-step ul, .jf-step p { transition: opacity 0.4s var(--ease); }
+.jf-step:not(.is-lit) :is(h3, ul, p) { opacity: 0.55; }
+
+/* Phone mock: white status bar over screens with a dark top (components/phone/PhoneFrame.tsx) */
+div:has(> .phone-screen.is-on > .sb-light) > .status-bar { color: #fff; }
+
+/* Phone workflow screen (components/phone/screens/Workflow.tsx) */
+.wf-flow { animation: wf-flow 0.8s linear infinite; }
+@keyframes wf-flow { to { stroke-dashoffset: -12; } }
+.wf-run { animation: wf-run 1s ease-in-out infinite; }
+@keyframes wf-run { 50% { box-shadow: 0 0 0 6px rgb(255 109 90 / 0.18); } }
+@media (prefers-reduced-motion: reduce) { .wf-flow, .wf-run { animation: none; } }

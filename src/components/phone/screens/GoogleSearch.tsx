@@ -9,28 +9,27 @@ import { Directions, Globe, Lock, Mic, Phone, Search, Sparkle } from "../icons";
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
+// Real map (North York), shop names removed; our 3 numbered pins on top.
 function MapPack() {
   return (
-    <svg viewBox="0 0 270 120" className="block w-full bg-[#e8ecef]">
-      <rect width="270" height="120" fill="#eef0ea" />
-      <path d="M0 78 C70 66 110 98 170 84 S250 54 270 60" stroke="#fff" strokeWidth="10" fill="none" />
-      <path d="M86 0 L112 120 M210 0 L188 120" stroke="#fff" strokeWidth="6" />
-      <path d="M0 26 H270" stroke="#fde9a8" strokeWidth="5" />
-      <rect x="222" y="84" width="40" height="28" rx="4" fill="#cfe5c6" />
-      <path d="M0 104 C40 98 60 112 100 108" stroke="#aad3f0" strokeWidth="8" fill="none" />
-      {[
-        [138, 58, 1],
-        [60, 44, 2],
-        [236, 40, 3],
-      ].map(([x, y, n]) => (
-        <g key={n} transform={`translate(${x} ${y})`}>
-          <path d="M0 0 C-10 -12 -10 -24 0 -24 C10 -24 10 -12 0 0Z" fill={n === 1 ? "#ea4335" : "#ea4335"} opacity={n === 1 ? 1 : 0.75} />
-          <text y="-13" textAnchor="middle" fontSize="9" fontWeight="700" fill="#fff">
-            {n}
-          </text>
-        </g>
-      ))}
-    </svg>
+    <div className="relative">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/images/samples/map-north-york.webp" alt="" width={600} height={267} loading="lazy" className="block h-auto w-full" />
+      <svg viewBox="0 0 270 120" className="absolute inset-0 size-full" aria-hidden>
+        {[
+          [64, 84, 1],
+          [182, 91, 2],
+          [241, 55, 3],
+        ].map(([x, y, n]) => (
+          <g key={n} transform={`translate(${x} ${y}) scale(${n === 1 ? 1.15 : 0.95})`}>
+            <path d="M0 0 C-10 -12 -10 -24 0 -24 C10 -24 10 -12 0 0Z" fill="#ea4335" stroke="#b31412" strokeWidth="0.8" />
+            <text y="-13" textAnchor="middle" fontSize="9" fontWeight="700" fill="#fff">
+              {n}
+            </text>
+          </g>
+        ))}
+      </svg>
+    </div>
   );
 }
 

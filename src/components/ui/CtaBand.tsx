@@ -10,7 +10,7 @@ type Hrefs = { primaryHref?: string; secondaryHref?: string };
 /** Navy band that closes a page. Text comes from the page's content file. */
 export function CtaBand({ text: c, primaryHref = routes.book, secondaryHref = routes.growthCheck }: { text: CtaBandText } & Hrefs) {
   return (
-    <section aria-label={c.label} className="on-dark glow-spot grow-band relative overflow-hidden rounded-xl bg-brand-deep px-6 py-12 text-brand-ink sm:px-12 sm:py-14">
+    <section aria-label={c.label} className="on-dark glow-spot relative overflow-hidden rounded-xl bg-brand-deep px-6 py-12 text-brand-ink sm:px-12 sm:py-14">
       <div aria-hidden className="pointer-events-none absolute -right-20 -top-24 size-[26rem] rounded-full bg-accent/25 blur-[90px]" />
       <div aria-hidden className="pointer-events-none absolute -bottom-32 right-1/3 size-[18rem] rounded-full bg-cyan/15 blur-[90px]" />
       <div className="relative grid items-center gap-8 md:grid-cols-[1.4fr_auto]">

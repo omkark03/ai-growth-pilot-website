@@ -131,7 +131,7 @@ export function GrowthCheck() {
           <button
             type="submit"
             disabled={state === "loading"}
-            className="cta-glow ml-auto inline-flex h-12 w-full shrink-0 items-center justify-center gap-2 rounded-full bg-white px-6 text-[16px] font-semibold text-brand-deep hover:bg-[#eaf6ff] disabled:opacity-70 sm:w-auto"
+            className="cta-glow ml-auto inline-flex h-12 w-full shrink-0 items-center justify-center gap-2 rounded-full bg-white px-6 text-[16px] font-semibold text-brand-deep transition-colors hover:bg-accent hover:text-white disabled:opacity-70 sm:w-auto"
           >
             {state === "loading" ? "Checking…" : c.button}
             {state !== "loading" && <Arrow />}

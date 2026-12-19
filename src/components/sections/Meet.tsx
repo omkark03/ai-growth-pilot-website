@@ -15,16 +15,16 @@ export function Meet() {
           <figure className="relative rotate-[-2.5deg] bg-white p-3 pb-12 shadow-lg">
             <span aria-hidden className="absolute -top-3 left-1/2 h-6 w-24 -translate-x-1/2 rotate-[3deg] bg-[#e9e2d4]/80 shadow-sm" />
             <div className="media-reveal parallax relative aspect-[4/3] overflow-hidden">
-              <Image src={c.photo.src} alt={c.photo.alt} fill sizes="(min-width: 1024px) 540px, 90vw" className="object-cover object-[30%_50%]" />
+              <Image src={c.photo.src} alt={c.photo.alt} fill sizes="(min-width: 1024px) 540px, 90vw" className="object-cover object-[50%_30%]" />
             </div>
-            <figcaption className="absolute bottom-3 left-4 font-[family-name:var(--font-sign)] text-[26px] text-ink-2">Toronto, ON</figcaption>
+            <figcaption className="absolute bottom-3.5 left-4 font-display text-small font-semibold tracking-[-0.01em] text-ink-2">Toronto, ON</figcaption>
           </figure>
 
           {/* Booking card */}
           <div className="relative -mt-10 ml-auto w-[min(20rem,90%)] rounded-lg border border-line bg-surface p-5 shadow-lg lg:-mr-10">
             <div className="flex items-center gap-3">
               <span className="relative size-11 overflow-hidden rounded-full">
-                <Image src={c.photo.src} alt="" fill sizes="44px" className="origin-[37%_30%] scale-[2.6] object-cover object-left" />
+                <Image src={c.photo.src} alt="" fill sizes="44px" className="object-cover object-[50%_25%]" />
               </span>
               <span>
                 <span className="block font-display text-[17px] font-semibold">{c.booking.title}</span>
