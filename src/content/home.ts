@@ -231,7 +231,8 @@ export const meet = {
   ],
   signature: "Amit Parmar",
   role: "Founder, AI Growth Pilot · Toronto",
-  photo: { src: "/images/amit-toronto.webp", alt: "Amit Parmar in downtown Toronto" },
+  photo: { src: "/images/amit-workspace.jpg", alt: "Amit Parmar at his desk in Toronto" },
+  avatar: "/images/amit-toronto.webp", // small round photo (booking card, report email)
   booking: {
     title: "Talk to Amit",
     meta: "15 min · Free · Video or phone",

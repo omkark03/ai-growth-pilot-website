@@ -56,7 +56,7 @@ export function Report() {
             {/* Inbox row */}
             <div className="flex items-center gap-4 border-b border-line px-5 py-4">
               <span aria-hidden className="relative size-10 shrink-0 overflow-hidden rounded-full">
-                <Image src={meet.photo.src} alt="" fill sizes="40px" className="object-cover object-[50%_30%]" />
+                <Image src={meet.avatar} alt="" fill sizes="40px" className="object-cover object-[50%_30%]" />
               </span>
               <div className="min-w-0 flex-1">
                 <p className="text-small">
