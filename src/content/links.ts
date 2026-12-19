@@ -14,17 +14,18 @@ export const contact = {
   hours: "[[Mon to Fri, 9 to 6 ET]]",
 };
 
-export const instagram = "https://www.instagram.com/aigrowthpilot/";
+export const instagram = "https://www.instagram.com/amit.aipreneur/";
 
 /** Default Instagram reel for every service until each one gets its own reel. */
 export const defaultReel = instagram;
 
 export const social = [
-  { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/" }, // [[real link]]
-  { id: "facebook", label: "Facebook", href: "https://www.facebook.com/" }, // [[real link]]
   { id: "instagram", label: "Instagram", href: instagram },
-  { id: "tiktok", label: "TikTok", href: "https://www.tiktok.com/" }, // [[real link]]
-  { id: "youtube", label: "YouTube", href: "https://www.youtube.com/" }, // [[real link]]
+  { id: "facebook", label: "Facebook", href: "https://www.facebook.com/profile.php?id=61597115627500" },
+  { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/ai-growth-pilot/" },
+  { id: "x", label: "X", href: "https://x.com/amitaipreneur" },
+  { id: "pinterest", label: "Pinterest", href: "https://in.pinterest.com/amitaiconnect/" },
+  { id: "youtube", label: "YouTube", href: "https://www.youtube.com/@AmitAIpreneur" },
   { id: "whatsapp", label: "WhatsApp", href: contact.whatsappHref },
   { id: "email", label: "Email", href: "mailto:support@aigrowthpilot.ca" },
 ] as const;
