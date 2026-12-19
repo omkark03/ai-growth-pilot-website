@@ -16,9 +16,9 @@ const actions = [
   { icon: WhatsappLogo, label: chat.actions.whatsapp, href: contact.whatsappHref, external: true },
 ];
 
-function Mark({ className = "size-7", white = false }: { className?: string; white?: boolean }) {
+function Mark({ className = "size-7", dark = false }: { className?: string; dark?: boolean }) {
   return (
-    <img src={white ? "/brand/mark-on-blue.svg" : "/brand/mark.svg"} alt="" className={`object-contain ${className}`} />
+    <img src={dark ? "/brand/mark-dark.svg" : "/brand/mark.svg"} alt="" className={`object-contain ${className}`} />
   );
 }
 
@@ -181,14 +181,14 @@ export function ChatLauncher() {
         aria-expanded={open}
         aria-controls="chat-panel"
         aria-label={open ? "Close chat" : "Open chat"}
-        className="relative grid size-16 place-items-center rounded-full bg-accent text-white shadow-lg ring-4 ring-bg"
+        className="relative grid size-16 place-items-center rounded-full bg-brand text-white shadow-lg"
       >
         {open ? (
           <X className="size-6" aria-hidden />
         ) : (
           <>
-            <Mark white className="size-11" />
-            <span aria-hidden className="absolute right-0.5 top-0.5 size-3.5 rounded-full border-2 border-bg bg-[#4ade80]" />
+            <Mark dark className="size-11" />
+            <span aria-hidden className="absolute right-0.5 top-0.5 size-3.5 rounded-full border-2 border-brand bg-[#4ade80]" />
           </>
         )}
       </button>
