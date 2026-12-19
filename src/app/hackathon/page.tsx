@@ -1,17 +1,20 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { features } from "@/content/features";
 import { hackathon as c } from "@/content/hackathon";
 import { routes } from "@/content/links";
 import { T, plain } from "@/components/ui/T";
 import { Arrow } from "@/components/ui/Arrow";
 import { CtaBand } from "@/components/ui/CtaBand";
 
-export const metadata: Metadata = { title: plain(c.meta.title), description: plain(c.meta.description) };
+export const metadata: Metadata = features.pages.hackathon ? { title: plain(c.meta.title), description: plain(c.meta.description) } : { robots: { index: false } };
 
 const mono = "font-mono text-[11px] uppercase tracking-[0.14em]";
 const h2 = "font-display text-h2 font-semibold";
 
 /** Hackathon landing page. All text in content/hackathon.ts (dummy until the real details arrive). */
 export default function HackathonPage() {
+  if (!features.pages.hackathon) notFound(); // switched off for launch (content/features.ts)
   return (
     <div className="pb-[var(--section)]">
       {/* Hero */}
@@ -31,7 +34,7 @@ export default function HackathonPage() {
               <T>{c.intro}</T>
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <a href={routes.contact} className="magnetic inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 font-semibold text-white">
+              <a href={routes.contact} className="cta-glow inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 font-semibold text-white">
                 <T>{c.register}</T> <Arrow />
               </a>
               <a href="#faq" className="inline-flex h-12 items-center rounded-full border border-white/25 px-6 font-semibold hover:border-white/60">

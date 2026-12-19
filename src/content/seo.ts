@@ -43,6 +43,10 @@ export const seo = {
     title: `Accessibility | ${brand}`,
     description: "Our commitment to an accessible website, and how to tell us if something doesn't work for you.",
   },
+  allPages: {
+    title: `All pages | ${brand}`,
+    description: "Every page on the AI Growth Pilot website in one list: services, products, guides, company and legal pages.",
+  },
   notFound: { title: `Page not found | ${brand}`, robots: { index: false } },
   styleguide: { title: `Design system | ${brand}`, robots: { index: false } },
 } satisfies Record<string, Metadata>;

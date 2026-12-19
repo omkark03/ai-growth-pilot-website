@@ -19,7 +19,7 @@ const service: Service = {
   ],
   faq: [
     { q: "[[How long before I see results?]]", a: "[[First creators booked in 3 weeks. We share early signs in your first monthly report.]]" },
-    { q: "[[How much does it cost?]]", a: "[[From $1,000 per campaign (CAD). You get a fixed quote after a free call.]]" },
+    { q: "[[How much does it cost?]]", a: "[[It depends on your goals and how much you need. You get a fixed quote after a free call.]]" },
     { q: "[[Do I need a contract?]]", a: "[[No long contracts. Monthly services are month to month after the first 3 months.]]" },
   ],
 };

@@ -87,7 +87,8 @@ export function SiteHeader() {
                     <div className="rounded-lg border border-line bg-surface p-2 text-ink shadow-lg">
                       {products.map((p) => (
                         <Link key={p.slug} href={productHref(p.slug)} className="block rounded-md px-4 py-3 transition-colors hover:bg-bg-alt focus-visible:bg-bg-alt">
-                          <span className="flex items-baseline gap-2 font-display text-[16px] font-semibold">
+                          <span className="block font-mono text-[10.5px] uppercase tracking-[0.12em] text-ink-3">{p.kicker}</span>
+                          <span className="mt-0.5 flex items-baseline gap-2 font-display text-[16px] font-semibold">
                             {p.short}
                             {p.status === "soon" && <span className="font-mono text-[10.5px] font-normal uppercase tracking-[0.12em] text-accent-text">{productsIntro.soonLabel}</span>}
                           </span>
@@ -115,10 +116,10 @@ export function SiteHeader() {
             <Link
               href={site.primaryCta.href}
               {...extProps(site.primaryCta.href)}
-              className="magnetic group hidden h-12 items-center gap-3 rounded-full bg-ink pl-6 pr-1.5 text-[15px] font-semibold text-bg transition-colors hover:bg-brand-deep lg:inline-flex"
+              className="cta-glow group hidden h-12 items-center gap-3 rounded-full bg-ink pl-6 pr-1.5 text-[15px] font-semibold text-bg transition-colors hover:bg-brand-deep lg:inline-flex"
             >
               {site.primaryCta.label}
-              <span aria-hidden className="grid size-9 place-items-center rounded-full bg-bg/15 transition-transform duration-200 group-hover:translate-x-0.5">
+              <span aria-hidden className="grid size-9 place-items-center rounded-full bg-bg/15">
                 <Arrow className="size-4" />
               </span>
             </Link>

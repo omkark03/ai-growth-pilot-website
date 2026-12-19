@@ -27,7 +27,10 @@ export function ProductsHome() {
                 </div>
                 <div className="px-5 pb-6 pt-7">
                   <div>
-                    {p.status === "soon" && <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.14em] text-accent-text">{productsIntro.soonLabel}</p>}
+                    <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.14em] text-accent-text">
+                      {p.kicker}
+                      {p.status === "soon" && <span className="text-ink-3"> · {productsIntro.soonLabel}</span>}
+                    </p>
                     <h3 className="font-display text-h3 font-semibold">
                       <T>{p.name}</T>
                     </h3>

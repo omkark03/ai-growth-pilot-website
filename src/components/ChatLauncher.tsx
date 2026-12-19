@@ -16,9 +16,9 @@ const actions = [
   { icon: WhatsappLogo, label: chat.actions.whatsapp, href: contact.whatsappHref, external: true },
 ];
 
-function Mark({ className = "size-7" }: { className?: string }) {
+function Mark({ className = "size-7", white = false }: { className?: string; white?: boolean }) {
   return (
-    <img src="/brand/mark.svg" alt="" className={`object-contain ${className}`} />
+    <img src={white ? "/brand/mark-white.svg" : "/brand/mark.svg"} alt="" className={`object-contain ${className}`} />
   );
 }
 
@@ -148,11 +148,11 @@ export function ChatLauncher() {
 
           {/* Composer */}
           <form onSubmit={send} className="border-t border-line p-3">
-            <div className="flex items-center gap-2 rounded-full border border-line bg-bg pl-4 pr-1.5 focus-within:border-brand focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[var(--focus)]">
+            <div className="flex items-center gap-2 rounded-full border border-line bg-bg pl-4 pr-1.5 transition-[border-color,box-shadow] focus-within:border-accent focus-within:shadow-[0_0_0_3px_rgb(0_153_255_/_0.18)]">
               <label htmlFor="chat-msg" className="sr-only">
                 Your message
               </label>
-              <input id="chat-msg" name="msg" maxLength={500} autoComplete="off" placeholder={chat.placeholder} className="h-11 min-w-0 flex-1 bg-transparent text-small placeholder:text-ink-3 focus-visible:outline-none" />
+              <input id="chat-msg" name="msg" maxLength={500} autoComplete="off" placeholder={chat.placeholder} className="h-11 min-w-0 flex-1 bg-transparent text-small placeholder:text-ink-3 focus:outline-none focus-visible:outline-none" />
               <button type="submit" aria-label="Send" className="grid size-9 place-items-center rounded-full bg-brand text-brand-ink hover:bg-brand-deep">
                 <PaperPlaneRight className="size-4" weight="fill" aria-hidden />
               </button>
@@ -181,15 +181,13 @@ export function ChatLauncher() {
         aria-expanded={open}
         aria-controls="chat-panel"
         aria-label={open ? "Close chat" : "Open chat"}
-        className="relative grid size-16 place-items-center rounded-full bg-brand text-brand-ink shadow-lg ring-4 ring-bg transition-transform duration-200 hover:scale-105 active:scale-95"
+        className="relative grid size-16 place-items-center rounded-full bg-accent text-white shadow-lg ring-4 ring-bg"
       >
         {open ? (
           <X className="size-6" aria-hidden />
         ) : (
           <>
-            <span className="grid size-11 place-items-center rounded-full bg-white">
-              <Mark className="size-8" />
-            </span>
+            <Mark white className="size-10" />
             <span aria-hidden className="absolute right-0.5 top-0.5 size-3.5 rounded-full border-2 border-bg bg-[#4ade80]" />
           </>
         )}

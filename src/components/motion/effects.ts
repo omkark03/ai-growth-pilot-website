@@ -2,7 +2,6 @@
 //   data-anim="rise|fade"  reveal once in view (adds .in)
 //   data-count             number counts up when in view (text like "212%", "4.9", "$1.2k")
 //   .glow-card / .glow-spot cyan light follows the mouse (cards: border, navy blocks: spotlight)
-//   .magnetic              CTA leans toward the cursor
 //   .marquee               speeds up while scrolling
 import { motion, reducedMotion } from "./config";
 
@@ -53,14 +52,9 @@ function countUp(el: HTMLElement) {
   requestAnimationFrame(tick);
 }
 
-/** Cyan glow under the mouse + magnetic CTAs. One delegated listener for the whole site. */
+/** Cyan glow under the mouse. One delegated listener for the whole site. */
 export function initPointer(): Cleanup {
   if (reducedMotion() || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return () => {};
-  let magnet: HTMLElement | null = null;
-  const release = () => {
-    if (magnet) magnet.style.transform = "";
-    magnet = null;
-  };
   const onMove = (e: PointerEvent) => {
     const t = e.target as Element | null;
     const glow = t?.closest?.<HTMLElement>(".glow-card, .glow-spot");
@@ -69,21 +63,10 @@ export function initPointer(): Cleanup {
       glow.style.setProperty("--mx", `${e.clientX - r.left}px`);
       glow.style.setProperty("--my", `${e.clientY - r.top}px`);
     }
-    const m = t?.closest?.<HTMLElement>(".magnetic") ?? null;
-    if (m !== magnet) release();
-    if (m) {
-      magnet = m;
-      const r = m.getBoundingClientRect();
-      const dx = (e.clientX - (r.left + r.width / 2)) * motion.magnet;
-      const dy = (e.clientY - (r.top + r.height / 2)) * motion.magnet;
-      m.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
-    }
   };
   document.addEventListener("pointermove", onMove, { passive: true });
-  document.addEventListener("pointerleave", release);
   return () => {
     document.removeEventListener("pointermove", onMove);
-    document.removeEventListener("pointerleave", release);
   };
 }
 

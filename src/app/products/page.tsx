@@ -18,11 +18,17 @@ export default function ProductsPage() {
           <li key={p.slug} className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
             <ProductVisual p={p} />
             <div>
-              {p.status === "soon" && <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-accent-text">{c.soonLabel}</p>}
+              <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-accent-text">
+                {p.kicker}
+                {p.status === "soon" && <span className="text-ink-3"> · {c.soonLabel}</span>}
+              </p>
               <h2 className="font-display text-h2 font-semibold">
                 <T>{p.name}</T>
               </h2>
               <p className="mt-4 text-lead text-ink-2">
+                <T>{p.line}</T>
+              </p>
+              <p className="mt-3 text-ink-2">
                 <T>{p.intro}</T>
               </p>
               <Link href={productHref(p.slug)} className="mt-8 inline-flex items-center gap-2 font-semibold underline decoration-line decoration-2 underline-offset-4 hover:decoration-brand">

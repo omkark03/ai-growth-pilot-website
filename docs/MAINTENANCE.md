@@ -16,6 +16,9 @@ Not included: new pages/features/tools, content writing, SEO work, third-party i
 | A service's page text | `src/content/services/<service>.ts` (one file per service) |
 | Service groups (home page) | `src/content/services/index.ts` |
 | Products (names, text, pages) | `src/content/products.ts` |
+| Show / hide home sections and whole pages (launch switches) | `src/content/features.ts` (true = shown). The full version with everything on is branch `template/full` |
+| AI tool logos in the hero ("Powered by") | `src/content/ai-logos.ts` |
+| Page titles and Google descriptions | `src/content/seo.ts` |
 | Nav and footer (incl. footer wordmark, copyright, location line) | `src/content/site.ts` |
 | Logo files | `public/brand/` (logo.svg, logo-dark.svg, mark.svg, mark-dark.svg), used via `BrandLogo` |
 | Fonts | `src/app/layout.tsx` (Syne + Inter), mapped in `src/app/globals.css` |

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { domain, routes } from "@/content/links";
+import { features } from "@/content/features";
 import { services, serviceHref } from "@/content/services";
 import { products, productHref } from "@/content/products";
 import { posts, postHref } from "@/content/blog";
@@ -19,8 +20,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page(routes.about, 0.7),
     page(routes.contact, 0.7),
     page(routes.blog, 0.7),
+    page(routes.allPages, 0.3),
     ...posts.map((p) => page(postHref(p.slug), 0.6, p.date)),
-    page(routes.hackathon, 0.5),
+    ...(features.pages.hackathon ? [page(routes.hackathon, 0.5)] : []),
     ...["/privacy", "/terms", "/cookies", "/accessibility"].map((p) => page(p, 0.2)),
   ];
 }

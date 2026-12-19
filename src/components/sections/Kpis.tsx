@@ -5,9 +5,9 @@ import { T } from "@/components/ui/T";
 export function Kpis() {
   return (
     <section aria-label="AI Growth Pilot in numbers" className="container-site pt-10 sm:pt-14">
-      <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line lg:grid-cols-4">
+      <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line lg:mx-auto lg:max-w-4xl">
         {kpis.map((k) => (
-          <div key={k.label} className="glow-card flex flex-col-reverse gap-1 bg-surface px-6 py-7 sm:px-8">
+          <div key={k.label} className="glow-card flex flex-col-reverse gap-1 bg-surface px-6 py-7 sm:px-10">
             <dt className="text-small text-ink-2">
               <T>{k.label}</T>
             </dt>

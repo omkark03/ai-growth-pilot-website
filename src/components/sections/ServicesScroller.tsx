@@ -9,10 +9,17 @@ export type ScrollerGroup = {
   id: string;
   name: string;
   line: string;
-  caption: string;
   services: { name: string; href: string }[];
   sample: ReactNode;
 };
+
+function AllButton({ all, className = "" }: { all: { label: string; href: string }; className?: string }) {
+  return (
+    <Link href={all.href} className={`cta-glow inline-flex h-12 items-center gap-2 rounded-full bg-brand px-6 font-semibold text-brand-ink hover:bg-brand-deep ${className}`}>
+      {all.label} <Arrow />
+    </Link>
+  );
+}
 
 function ServiceLinks({ items }: { items: ScrollerGroup["services"] }) {
   return (
@@ -29,7 +36,7 @@ function ServiceLinks({ items }: { items: ScrollerGroup["services"] }) {
   );
 }
 
-export function ServicesScroller({ groups }: { groups: ScrollerGroup[] }) {
+export function ServicesScroller({ groups, all }: { groups: ScrollerGroup[]; all: { label: string; href: string } }) {
   const [active, setActive] = useState(groups[0].id);
   const [seen, setSeen] = useState<Record<string, boolean>>({});
   // Build the phone screens only once the section is close, and only for the layout in use
@@ -76,13 +83,13 @@ export function ServicesScroller({ groups }: { groups: ScrollerGroup[] }) {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     panels.current[id]?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
   };
-  const current = groups.find((g) => g.id === active) ?? groups[0];
 
   return (
     <div ref={root} className="mt-14 lg:grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
       {/* Desktop: sticky group list */}
       <div className="hidden lg:block">
-        <ul className="sticky top-28 grid gap-1">
+        <div className="sticky top-28">
+        <ul className="grid gap-1">
           {groups.map((g) => {
             const on = g.id === active;
             return (
@@ -105,6 +112,8 @@ export function ServicesScroller({ groups }: { groups: ScrollerGroup[] }) {
             );
           })}
         </ul>
+        <AllButton all={all} className="mt-8" />
+        </div>
       </div>
 
       <div className="lg:grid">
@@ -125,9 +134,6 @@ export function ServicesScroller({ groups }: { groups: ScrollerGroup[] }) {
                   ))}
               </PhoneFrame>
             </div>
-            <p key={current.id} className="ps-caption mt-6 text-center text-tiny text-ink-3">
-              {current.caption}
-            </p>
           </div>
         </div>
 
@@ -163,10 +169,12 @@ export function ServicesScroller({ groups }: { groups: ScrollerGroup[] }) {
                     {near && layout === "mob" && <div className={`phone-screen absolute inset-0 ${seen[g.id] ? "is-on" : ""}`}>{g.sample}</div>}
                   </PhoneFrame>
                 </div>
-                <p className="mt-6 text-center text-tiny text-ink-3">{g.caption}</p>
               </div>
             </article>
           ))}
+          <div className="text-center lg:hidden">
+            <AllButton all={all} />
+          </div>
         </div>
       </div>
     </div>

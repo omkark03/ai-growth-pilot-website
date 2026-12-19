@@ -23,7 +23,7 @@ export default function NotFound() {
             <T>{c.title}</T>
           </h1>
           <p className="mt-5 text-lead text-white/75">{c.body}</p>
-          <Link href={routes.home} className="magnetic mt-9 inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 font-semibold text-white">
+          <Link href={routes.home} className="cta-glow mt-9 inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 font-semibold text-white">
             {c.home} <Arrow />
           </Link>
           <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3">

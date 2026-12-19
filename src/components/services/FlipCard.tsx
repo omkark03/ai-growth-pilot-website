@@ -61,7 +61,7 @@ export function FlipCard({ s, label }: { s: Service; label: string }) {
                 href={s.reel.href}
                 {...extProps(s.reel.href)}
                 tabIndex={flipped ? 0 : -1}
-                className="magnetic flex min-w-0 items-center gap-3 rounded-lg border border-white/15 bg-white/5 p-2.5 pr-4 transition-colors hover:border-cyan/60"
+                className="cta-glow flex min-w-0 items-center gap-3 rounded-lg border border-white/15 bg-white/5 p-2.5 pr-4 transition-colors hover:border-cyan/60"
               >
                 <span aria-hidden className="grid aspect-[9/16] w-8 shrink-0 place-items-center rounded-[6px] bg-[linear-gradient(160deg,#0099ff,#00e5ff)] text-[11px] text-brand-deep">
                   ▶

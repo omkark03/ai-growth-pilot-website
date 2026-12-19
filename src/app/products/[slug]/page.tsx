@@ -37,7 +37,7 @@ function Live({ p }: { p: Product }) {
           </h1>
           <p className="mt-5 max-w-xl text-lead text-ink-2">{p.intro}</p>
           <div className="mt-9 flex flex-wrap gap-3">
-            <a href="#pricing" className="magnetic inline-flex h-12 items-center gap-2 rounded-full bg-brand px-6 font-semibold text-brand-ink hover:bg-brand-deep">
+            <a href="#pricing" className="cta-glow inline-flex h-12 items-center gap-2 rounded-full bg-brand px-6 font-semibold text-brand-ink hover:bg-brand-deep">
               {p.hero?.primary} <Arrow />
             </a>
             <a href={routes.book} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center rounded-full border border-line bg-surface px-6 font-semibold hover:border-ink-3">
@@ -172,7 +172,7 @@ function Soon({ p }: { p: Product }) {
             <T>{p.name}</T>
           </h1>
           <p className="mt-5 max-w-xl text-lead text-ink-2">{p.intro}</p>
-          <a href={routes.contact} className="magnetic mt-9 inline-flex h-12 items-center gap-2 rounded-full bg-brand px-6 font-semibold text-brand-ink hover:bg-brand-deep">
+          <a href={routes.contact} className="cta-glow mt-9 inline-flex h-12 items-center gap-2 rounded-full bg-brand px-6 font-semibold text-brand-ink hover:bg-brand-deep">
             {p.cta} <Arrow />
           </a>
         </div>

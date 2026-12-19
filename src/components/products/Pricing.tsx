@@ -62,7 +62,7 @@ export function Pricing({ pricing: c }: { pricing: NonNullable<Product["pricing"
             </ul>
             <Link
               href={routes.contact}
-              className={`magnetic mt-auto inline-flex h-12 items-center justify-center rounded-full font-semibold ${pl.featured ? "bg-accent text-white" : "border border-line hover:border-ink-3"}`}
+              className={`cta-glow mt-auto inline-flex h-12 items-center justify-center rounded-full font-semibold ${pl.featured ? "bg-accent text-white" : "border border-line hover:border-ink-3"}`}
               style={{ marginTop: "1.75rem" }}
             >
               Get started

@@ -12,11 +12,14 @@ export type Product = {
   /** Short name for menus */
   short: string;
   status: "live" | "soon";
+  kicker: string; // small label above the name on cards
   line: string;
   intro: string;
   /** Live products show real screenshots; "soon" products show a drawn mock (components/ProductShot.tsx) */
   images?: { desktop: Img; mobile: Img };
   shot?: "inbox" | "chat";
+  /** Home page card: its own screenshot (dark = dark browser bar). The phone from `images` is added when there is one. */
+  card?: { desktop: Img; dark?: boolean };
   hero?: { title: string; primary: string; secondary: string };
   chips?: string[];
   featuresTitle?: { label: string; title: string; intro: string };
@@ -43,7 +46,7 @@ export const productsIntro = {
   },
 };
 
-const img = (file: string, alt: string, w: number, h: number): Img => ({ src: `/images/products/leads-crm/${file}`, alt, w, h });
+const img = (file: string, alt: string, w: number, h: number, dir = "leads-crm"): Img => ({ src: `/images/products/${dir}/${file}`, alt, w, h });
 
 const leadsCrmFeatures = [
   "Follow-up and reminder system",
@@ -97,13 +100,15 @@ export const products: Product[] = [
     name: "AI Growth Pilot Leads CRM",
     short: "Leads CRM",
     status: "live",
-    line: "Manage unlimited leads, track progress, chat in real time and automate follow-ups, all from one dashboard.",
+    kicker: "Sales & pipeline intelligence",
+    line: "Track every lead, manage your pipeline visually, and close deals 3x faster.",
     intro:
       "Say goodbye to scattered spreadsheets and missed follow-ups. Manage unlimited leads, track progress, chat in real time and automate follow-ups, all from one powerful dashboard.",
     images: {
       desktop: img("dashboard-desktop.webp", "Leads CRM dashboard on desktop: lead totals, today's follow-ups and today's leads", 1600, 900),
       mobile: img("dashboard-mobile.webp", "Leads CRM app on a phone: lead counts and today's follow-ups", 720, 1494),
     },
+    card: { desktop: img("dashboard-dark.webp", "Leads CRM dashboard in dark mode: lead totals, today's follow-ups and today's leads", 1600, 839), dark: true },
     hero: { title: "Transform your {{lead management.}}", primary: "See our plans", secondary: "Book a demo" },
     chips: [
       "Unlimited leads",
@@ -196,8 +201,10 @@ export const products: Product[] = [
     name: "AI Growth Pilot WhatsApp CRM",
     short: "WhatsApp CRM",
     status: "soon",
+    kicker: "WhatsApp marketing & automation",
     shot: "chat",
-    line: "Your whole team on one WhatsApp number: shared inbox, campaigns, chatbot and every chat linked to the lead.",
+    card: { desktop: img("dashboard-desktop.webp", "WhatsApp CRM dashboard: flows, chatbots, project planner and today's overview", 1600, 771, "whatsapp-crm") },
+    line: "Broadcast, automate, and manage all customer conversations via official WhatsApp Business API.",
     intro:
       "WhatsApp CRM puts your business WhatsApp in one shared inbox for the whole team. Run bulk campaigns with approved templates, let a chatbot answer the simple questions, and keep every conversation linked to the lead.",
     features: [

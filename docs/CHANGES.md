@@ -103,3 +103,15 @@ Two kinds: **review changes** (Omkar's feedback during the build, included) and 
 - Chat widget code loads when the page is idle (components/LazyChat.tsx).
 - Modern browserslist. Old-site sample greys darkened (contrast). Wipe logo has width/height.
 - Local Lighthouse mobile (same machine, before -> after): performance 40-43 -> 65-66, TBT 690-840 ms -> 100-130 ms, Speed Index 7.5 s -> 4.1 s, accessibility 97 -> 100.
+
+## R55 Launch round (19 Dec 2026, dev)
+- Launch switches in content/features.ts: hidden positioning, "a day of lost customers", results/showcase (+ Work nav link), plans, reviews, hackathon page (404 + out of sitemap).
+- Growth report section moved under the hero. Animated cyan divider line between sections; section spacing reduced (--section 36-56px).
+- Journey stage names: Build your brand, Get found online, Stay top of mind, Generate leads, Convert and retain.
+- Hero rebuilt: centred headline with eagle tile, big glass growth-check card ("Add your website...", + adds Google Business profile, Powered by AI logos +12, white button), "Free growth report. No sign-up." Footer website box opens it pre-filled.
+- KPIs: 15+ projects, 8+ clients. Products: kicker + new lines on home, /products and menu; new home card screenshots (dark Leads CRM, recoloured WhatsApp CRM).
+- Services scroller: sample captions removed, "View all services" button (desktop under the list, mobile after the last phone). FAQ prices replaced with "fixed quote after a free call".
+- Switching: "Drag to see the difference" under the slider, "Included with every website" card (SEO, free hosting, AI chatbot, mobile-first...) replaces "We carry over"; new "after" site design.
+- Buttons no longer move on hover (magnetic pull removed), only the glow shows. Chat button solid blue with white eagle. One focus ring on chat + footer inputs, autofill colours fixed.
+- Footer: Company / Services / Products / Contact details (+ growth check box), social media presence row, legal links in the bottom bar. New /pages (all pages list).
+- Page-change eagle larger (110-200px) with glow. Blog post: header, cover and body share one left edge.

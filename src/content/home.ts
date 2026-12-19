@@ -2,25 +2,22 @@
 // [[...]] = placeholder to be replaced with real info (shows yellow in preview).
 
 export const hero = {
-  lineLight: "We help growing businesses",
-  lineBold: "get {{found, called and booked.}}",
-  sub: "Websites, Google, ads and AI follow-up from one team that knows small and mid-sized business in Canada and the US.",
+  title: "Get found, called",
+  titleEnd: "and {{booked.}}", // {{...}} = accent words
+  sub: "Websites, Google, ads and AI follow-up for small and growing businesses in Canada and the US. One team, one plan.",
   scene: "A 3D origami eagle, our logo, flying upward along a glowing growth arrow",
+  // Tiny card beside the headline eagle. Illustrative, not real client data.
+  badge: { from: "Missed call", to: "Booked, Thu 3 PM" },
+  poweredBy: "Powered by",
+  moreTools: "+12", // after the AI logos (list in content/ai-logos.ts)
+  proof: "Free growth report. No sign-up.",
   call: { lead: "Rather talk?", label: "Book a free call" },
-  // Floating cards next to the 3D eagle. Illustrative, not real client data.
-  cards: {
-    missed: { title: "Missed call · 9:42 PM", steps: ["Auto text sent", "Booked for Thu, 3 PM"] },
-    review: { name: "[[Sarah M.]]", text: "[[Found them on Google, booked the same day.]]", when: "Just now" },
-    score: { label: "Growth score", from: 64, to: 82 },
-  },
 };
 
 // KPI strip under the hero. Dummy numbers (Omkar edits later); they count up on scroll.
 export const kpis = [
-  { value: "[[12+]]", label: "Years of experience" },
-  { value: "[[180+]]", label: "Projects delivered" },
-  { value: "[[60+]]", label: "Clients served" },
-  { value: "[[4.9]]", label: "Average Google rating" },
+  { value: "15+", label: "Projects delivered" },
+  { value: "8+", label: "Clients served" },
 ];
 
 // Under the hero: who we are in one bold line (NoGood-style) + AI search as the lead offer.
@@ -45,8 +42,8 @@ export const growthCheck = {
   title: "Check your growth",
   sub: "Free. Takes about a minute. No sign-up.",
   fields: {
-    website: { label: "Your website", placeholder: "yourbusiness.com" },
-    gbp: { label: "Google Business name or link", placeholder: "Business name, city" },
+    website: { label: "Your website", placeholder: "Add your website..." },
+    gbp: { label: "Google Business profile", placeholder: "Add your Google Business profile...", add: "Add your Google Business profile", remove: "Remove Google Business profile" },
   },
   button: "Check my growth",
   // Shown after submit until the real audit is connected
@@ -127,9 +124,8 @@ export const servicesHome = {
   title: "Everything you {{need.}}",
   quiet: "One team, working together.",
   intro: "Real work, by group. Pick a group to see what we'd do for a business like yours.",
-  sampleNote: "Sample project",
   // The phone screens and their sample businesses live in content/home-samples.ts
-  allLink: "See all services",
+  allLink: "View all services",
 };
 
 export const productsHome = {
@@ -200,27 +196,22 @@ export const reviews = {
 export const switching = {
   title: "Switching is {{easy.}}",
   quiet: "Nothing gets lost.",
-  intro: "Drag to see the difference. We move everything that works and fix what doesn't.",
+  dragHint: "Drag to see the difference",
   before: "Before · 2016",
   after: "After",
-  checklistTitle: "We carry over",
-  // Shown beside the Switching heading (merged from the old "Included" section)
+  // The card beside the before/after slider
   included: {
-    title: "Included with",
-    quiet: "every website.",
-    intro: "No surprise add-ons for the basics. Every site we build comes with these.",
+    title: "Included with every website",
     items: [
+      "SEO built in, on every page",
+      "Free hosting",
+      "AI chatbot that answers visitors 24/7",
       "Mobile-first design",
-      "Fast, secure hosting setup",
-      "Contact form sent to your email",
-      "Automatic reply to every enquiry",
+      "Contact form + automatic reply",
       "Google Analytics + Search Console",
-      "Basic SEO for every page",
-      "Cookie consent (Canada + US ready)",
       "[[30]] days of free fixes after launch",
     ],
   },
-  checklist: ["Your domain", "Your email", "Your Google profile", "Your reviews", "Your Google rankings (with redirects)", "All your content"],
 };
 
 export const plans = {

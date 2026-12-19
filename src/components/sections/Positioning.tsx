@@ -18,7 +18,7 @@ export function Positioning() {
           <p data-anim="fade" className="mt-6 max-w-xl text-lead text-ink-2" style={{ ["--delay" as string]: "150ms" }}>
             {c.body}
           </p>
-          <Link href={routes.contact} className="magnetic mt-9 inline-flex h-12 items-center gap-2 rounded-full bg-brand px-6 font-semibold text-brand-ink hover:bg-brand-deep">
+          <Link href={routes.contact} className="cta-glow mt-9 inline-flex h-12 items-center gap-2 rounded-full bg-brand px-6 font-semibold text-brand-ink hover:bg-brand-deep">
             {c.cta} <Arrow />
           </Link>
         </div>

@@ -10,8 +10,6 @@ export const motion = {
   lerp: 0.09,
   /** Header height + gap used when scrolling to #anchors. */
   anchorOffset: 96,
-  /** Magnetic CTA pull (share of the cursor offset). */
-  magnet: 0.28,
   /** Marquee speeds up with scroll, up to this many times. */
   marqueeBoost: 4,
   /** Count-up length for numbers. ms */

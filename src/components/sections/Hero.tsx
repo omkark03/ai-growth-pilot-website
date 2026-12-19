@@ -1,102 +1,53 @@
 import { hero } from "@/content/home";
 import { routes, extProps } from "@/content/links";
 import { T } from "@/components/ui/T";
-import { Stars } from "@/components/ui/Stars";
-import { PhoneIncoming } from "@phosphor-icons/react/dist/ssr";
 import { GrowthCheck } from "./GrowthCheck";
 import { HeroScene } from "@/components/hero3d/HeroScene";
 
-/** Floating UI cards next to the eagle. Decorative: the same story is told in text below. */
-function HeroCards({ compact = false }: { compact?: boolean }) {
-  const { missed, review, score } = hero.cards;
-  const card = `pop-in ${compact ? "w-[13.5rem] p-3 text-[13px]" : "w-[17.5rem] p-4"} rounded-lg bg-surface/95 text-ink shadow-lg backdrop-blur`;
-  return (
-    <div aria-hidden className="pointer-events-none flex flex-col items-end gap-3">
-      <div className={card} style={{ ["--d" as string]: "500ms" }}>
-        <p className="flex items-center gap-2 text-tiny text-ink-2">
-          <span className="grid size-6 place-items-center rounded-full bg-tint text-brand"><PhoneIncoming className="size-3.5" weight="bold" /></span>
-          {missed.title}
-        </p>
-        <ul className="mt-3 grid gap-2 text-small">
-          {missed.steps.map((s) => (
-            <li key={s} className="flex items-center gap-2.5">
-              <svg viewBox="0 0 16 16" className="size-4 shrink-0 text-success" fill="none">
-                <circle cx="8" cy="8" r="7" fill="currentColor" />
-                <path d="M4.8 8.3l2.1 2.1 4.3-4.6" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-              {s}
-            </li>
-          ))}
-        </ul>
-      </div>
-      {!compact && (
-      <div className={`${card} mr-10`} style={{ ["--d" as string]: "900ms" }}>
-        <div className="flex items-center justify-between">
-          <span className="flex items-center gap-2 text-small font-semibold">
-            <span className="grid size-7 place-items-center rounded-full bg-[#5e6ad2] text-[12px] font-semibold text-white">S</span>
-            <T>{review.name}</T>
-          </span>
-          <span className="text-tiny text-ink-3">{review.when}</span>
-        </div>
-        <Stars className="mt-2 size-3.5" />
-        <p className="mt-1.5 text-small text-ink-2">
-          <T>{review.text}</T>
-        </p>
-      </div>
-      )}
-      {!compact && (
-      <div className={`${card} flex w-auto items-center gap-4 px-5`} style={{ ["--d" as string]: "1300ms" }}>
-        <span className="text-small text-ink-2">{score.label}</span>
-        <span className="font-display text-[28px] font-semibold tabular-nums">
-          <span className="text-ink-3 line-through decoration-1">{score.from}</span>
-          <span className="mx-1.5 text-ink-3">→</span>
-          <span className="text-success">{score.to}</span>
-        </span>
-      </div>
-      )}
-    </div>
-  );
-}
-
+/** Hero: centred headline + big growth-check card over the 3D eagle. Navbar unchanged. */
 export function Hero() {
   return (
     <section id="hero" className="pt-3">
       <div className="container-wide">
-        <div className="on-dark glow-spot relative overflow-hidden rounded-xl bg-brand-deep text-white">
-          {/* Soft blue/cyan light behind the eagle */}
-          <div aria-hidden className="absolute inset-0 bg-[radial-gradient(60%_70%_at_75%_40%,rgb(0_153_255/0.28),transparent_70%),radial-gradient(40%_50%_at_85%_20%,rgb(0_240_255/0.14),transparent_70%)]" />
-          {/* 3D eagle: whole card on desktop, top block on mobile */}
-          <div className="relative h-[52svh] max-h-[460px] lg:absolute lg:inset-0 lg:h-auto lg:max-h-none">
+        <div className="on-dark glow-spot relative isolate overflow-hidden rounded-xl bg-brand-deep text-white">
+          {/* Soft blue/cyan light + the 3D eagle behind everything */}
+          <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(60%_60%_at_50%_100%,rgb(0_153_255/0.35),transparent_70%),radial-gradient(40%_45%_at_80%_15%,rgb(0_240_255/0.14),transparent_70%)]" />
+          <div className="absolute inset-0 -z-10 opacity-25 sm:opacity-60 lg:opacity-80">
             <HeroScene label={hero.scene} />
-            {/* Fade so white text stays readable on the left */}
-            <div aria-hidden className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(90deg,var(--brand-deep)_0%,rgb(6_20_35/0.75)_34%,transparent_60%)] lg:block" />
-            <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-brand-deep to-transparent lg:hidden" />
-            <div className="absolute bottom-4 left-4 lg:hidden">
-              <HeroCards compact />
-            </div>
           </div>
+          {/* Keeps the centre readable over the eagle */}
+          <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(55%_50%_at_50%_45%,rgb(6_20_35/0.85),rgb(6_20_35/0.35)_70%,transparent)]" />
 
-          {/* Fills the screen below the header (and a little past it) so there is no gap under the photo */}
-          <div className="pointer-events-none relative grid lg:min-h-[max(640px,calc(100svh-84px))] lg:grid-cols-[1.55fr_1fr]">
-            <div className="pointer-events-auto flex flex-col justify-center px-6 pb-10 pt-2 sm:px-12 lg:py-20 lg:pl-16">
-              <h1 className="font-display text-h1">
-                <span className="block font-light">{hero.lineLight}</span>
-                <span className="block font-semibold"><T>{hero.lineBold}</T></span>
-              </h1>
-              <p className="mt-6 max-w-[34rem] text-lead text-white/80">{hero.sub}</p>
-              <div className="mt-9">
-                <GrowthCheck />
-              </div>
-              <p className="mt-6 text-small text-white/75">
-                {hero.call.lead}{" "}
-                <a href={routes.book} {...extProps(routes.book)} className="font-semibold text-white underline decoration-cyan/60 decoration-2 underline-offset-4 hover:decoration-cyan">
-                  {hero.call.label}
-                </a>
-              </p>
+          <div className="pointer-events-none flex min-h-[max(600px,calc(100svh-84px))] flex-col items-center justify-center px-5 py-16 text-center sm:px-10 lg:py-24">
+            <h1 className="font-display text-[clamp(2.5rem,6.4vw,5.5rem)] font-semibold leading-[1.02] tracking-[-0.035em]">
+              <span className="block">
+                {hero.title}
+                {/* Eagle tile with a tiny "missed call to booked" card */}
+                <span aria-hidden className="relative ml-[0.25em] inline-grid size-[0.95em] translate-y-[0.08em] place-items-center rounded-[0.24em] bg-accent align-baseline shadow-[0_0_40px_rgb(0_153_255/0.6)]">
+                  <img src="/brand/mark-white.svg" alt="" width={48} height={36} className="w-[70%]" />
+                  <span className="absolute left-[85%] top-[-38%] hidden whitespace-nowrap rounded-md bg-white px-2.5 py-1.5 text-left font-sans text-[12px] font-medium leading-tight tracking-normal text-ink shadow-lg sm:block">
+                    <span className="block text-ink-3">{hero.badge.from}</span>
+                    <span className="flex items-center gap-1.5">
+                      <i className="size-1.5 rounded-full bg-success" />
+                      {hero.badge.to}
+                    </span>
+                  </span>
+                </span>
+              </span>
+              <span className="block">
+                <T>{hero.titleEnd}</T>
+              </span>
+            </h1>
+            <p className="mt-6 max-w-[40rem] text-lead text-white/80">{hero.sub}</p>
+            <div className="pointer-events-auto mt-10 flex w-full justify-center">
+              <GrowthCheck />
             </div>
-            <div className="hidden items-end justify-end p-10 lg:flex">
-              <HeroCards />
-            </div>
+            <p className="pointer-events-auto mt-5 text-small text-white/70">
+              {hero.call.lead}{" "}
+              <a href={routes.book} {...extProps(routes.book)} className="font-semibold text-white underline decoration-cyan/60 decoration-2 underline-offset-4 hover:decoration-cyan">
+                {hero.call.label}
+              </a>
+            </p>
           </div>
         </div>
       </div>

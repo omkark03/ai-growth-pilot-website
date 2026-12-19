@@ -65,7 +65,7 @@ export function ContactForm() {
           </p>
           <p className="mt-3 max-w-md text-body text-white/75">{t.body}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href={routes.book} {...extProps(routes.book)} className="magnetic inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 font-semibold text-white">
+            <a href={routes.book} {...extProps(routes.book)} className="cta-glow inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 font-semibold text-white">
               {t.book} <Arrow />
             </a>
             <a href={contact.whatsappHref} {...extProps(contact.whatsappHref)} className="inline-flex h-12 items-center rounded-full border border-white/25 px-6 font-semibold hover:border-white/60">

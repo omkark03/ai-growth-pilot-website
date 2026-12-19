@@ -32,32 +32,32 @@ export const journeyPage = {
 
 export const stages: Stage[] = [
   {
-    id: "look-the-part",
-    name: "Look the part",
+    id: "build-your-brand",
+    name: "Build your brand",
     why: "Before you spend a dollar on ads, people need a brand they trust and a website that works.",
     services: ["branding", "graphic-design", "website-design"],
   },
   {
     id: "get-found",
-    name: "Get found",
+    name: "Get found online",
     why: "When someone nearby searches for what you do, you should be the name they see on Google, Maps and AI answers.",
     services: ["local-seo", "seo-geo-aeo", "online-reputation-management"],
   },
   {
-    id: "stay-visible",
-    name: "Stay visible",
+    id: "stay-top-of-mind",
+    name: "Stay top of mind",
     why: "Most people don't buy the first time they see you. Regular posts, videos and creators keep you in their mind.",
     services: ["content-marketing", "social-media-management", "video-editing", "influencer-marketing"],
   },
   {
-    id: "bring-in-leads",
-    name: "Bring in leads",
+    id: "generate-leads",
+    name: "Generate leads",
     why: "Now we turn attention into enquiries, with ads and offers that send people straight to you.",
     services: ["social-media-marketing", "lead-generation", "ecommerce-marketing"],
   },
   {
-    id: "convert-and-keep",
-    name: "Convert and keep",
+    id: "convert-and-retain",
+    name: "Convert and retain",
     why: "Leads only matter if you reply fast and stay in touch. This is where enquiries become paying, returning customers.",
     services: ["whatsapp-marketing", "email-marketing", "ai-automation"],
   },

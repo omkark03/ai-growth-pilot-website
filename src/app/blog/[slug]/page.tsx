@@ -54,7 +54,8 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
     <article className="container-site py-12 sm:py-16">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
 
-      <div className="mx-auto max-w-[52rem]">
+      {/* One shared column: header, cover and body all start on the same left edge */}
+      <div className="mx-auto max-w-[64rem]">
         <nav aria-label="Breadcrumb" className="text-small text-ink-3">
           <Link href={routes.blog} className="hover:text-ink">
             Blog
@@ -63,8 +64,8 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           <span>{category.name}</span>
         </nav>
         <p className="mt-8 font-mono text-[11px] uppercase tracking-[0.14em] text-accent-text">{category.name}</p>
-        <h1 className="mt-3 font-display text-[clamp(2.1rem,4.6vw,3.5rem)] font-semibold leading-[1.06] tracking-[-0.035em]">{p.title}</h1>
-        <p className="mt-5 text-lead text-ink-2">{p.description}</p>
+        <h1 className="mt-3 max-w-[56rem] font-display text-[clamp(2.1rem,4.6vw,3.5rem)] font-semibold leading-[1.06] tracking-[-0.035em]">{p.title}</h1>
+        <p className="mt-5 max-w-[46rem] text-lead text-ink-2">{p.description}</p>
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-y border-line py-4">
           <Meta post={p} author={`${author.name}, ${author.role}`} initials={author.initials} />
           <CopyLink />

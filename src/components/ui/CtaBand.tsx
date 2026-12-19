@@ -22,7 +22,7 @@ export function CtaBand({ text: c, primaryHref = routes.book, secondaryHref = ro
           <p className="mt-4 max-w-xl text-lead text-white/75">{c.body}</p>
         </div>
         <div className="flex flex-col gap-3 sm:flex-row md:flex-col">
-          <a href={primaryHref} {...extProps(primaryHref)} className="magnetic inline-flex h-12 items-center justify-center gap-2 rounded-full bg-accent px-6 font-semibold text-white transition-colors hover:bg-[#0088e6]">
+          <a href={primaryHref} {...extProps(primaryHref)} className="cta-glow inline-flex h-12 items-center justify-center gap-2 rounded-full bg-accent px-6 font-semibold text-white transition-colors hover:bg-[#0088e6]">
             {c.primary} <Arrow />
           </a>
           <Link href={secondaryHref} {...extProps(secondaryHref)} className="inline-flex h-12 items-center justify-center rounded-full border border-white/25 px-6 font-semibold transition-colors hover:border-white/60">

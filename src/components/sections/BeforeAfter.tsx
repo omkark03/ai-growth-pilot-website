@@ -79,67 +79,102 @@ function OldSite() {
 }
 
 /**
- * New site: clear promise, real photo, one-tap actions, proof.
- * Photo sits on the left and the promise on the right, so at the default
+ * New site: full-bleed photo, bold promise, one-tap actions, live proof and an AI chat.
+ * The photo subject sits on the left and the promise on the right, so at the default
  * slider position the new headline is what you see next to the old site.
  */
 function NewSite() {
+  const amber = "linear-gradient(135deg,#ffcf5c,#ff9f1c)";
+  const glass = "border border-white/15 bg-white/10 backdrop-blur-md";
   return (
-    <div className="absolute inset-0 flex flex-col overflow-hidden bg-[#f6f4ef] text-[#14212b]" style={{ fontSize: "1.35cqw" }}>
-      <div className="flex items-center justify-between px-[3cqw] py-[1.8cqw]">
-        <span className="flex items-center gap-[0.9cqw] font-display font-bold" style={{ fontSize: "1.9cqw" }}>
-          <span className="grid size-[2.8cqw] place-items-center rounded-[0.8cqw] bg-[#1f6f8b] text-white" style={{ fontSize: "1.5cqw" }}>
+    <div className="absolute inset-0 overflow-hidden bg-[#071a24] text-white" style={{ fontSize: "1.3cqw" }}>
+      <img src={PHOTO} alt="" className="absolute inset-0 size-full object-cover object-[18%_35%]" />
+      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(7,26,36,0.15)_0%,rgba(7,26,36,0.55)_38%,rgba(7,26,36,0.94)_58%,#071a24_100%)]" />
+      <div className="absolute inset-x-0 bottom-0 h-[30%] bg-gradient-to-t from-[#071a24] to-transparent" />
+      <div className="absolute right-[-10%] top-[-20%] size-[45cqw] rounded-full bg-[#ff9f1c]/20 blur-[6cqw]" />
+
+      {/* nav */}
+      <div className="relative flex items-center justify-between px-[3cqw] py-[1.8cqw]">
+        <span className="flex items-center gap-[0.9cqw] font-display font-bold tracking-[-0.02em]" style={{ fontSize: "1.9cqw" }}>
+          <span className="grid size-[2.9cqw] place-items-center rounded-[0.8cqw] text-[#071a24]" style={{ background: amber, fontSize: "1.5cqw" }}>
             N
           </span>
           Northline
         </span>
-        <span className="flex items-center gap-[2.2cqw] text-[#46525c]">
-          <span>Services</span>
-          <span>Reviews</span>
-          <span>Areas</span>
-          <span className="font-semibold text-[#14212b]">(905) 555-0199</span>
-          <span className="rounded-full bg-[#14212b] px-[1.8cqw] py-[0.9cqw] font-semibold text-white">Book online</span>
+        <span className={`flex items-center gap-[2.2cqw] rounded-full py-[0.6cqw] pl-[2.2cqw] pr-[0.6cqw] ${glass}`}>
+          <span className="text-white/75">Services</span>
+          <span className="text-white/75">Reviews</span>
+          <span className="text-white/75">Areas</span>
+          <span className="rounded-full px-[1.8cqw] py-[0.8cqw] font-semibold text-[#071a24]" style={{ background: amber }}>
+            Book online
+          </span>
         </span>
       </div>
 
-      <div className="grid flex-1 grid-cols-[0.95fr_1.05fr] gap-[3.5cqw] px-[3cqw]">
-        <div className="relative overflow-hidden rounded-[2cqw]">
-          <img src={PHOTO} alt="" className="absolute inset-0 size-full object-cover object-[20%_30%]" />
-          <div className="absolute bottom-[1.5cqw] left-[1.5cqw] rounded-[1.2cqw] bg-white/95 px-[1.6cqw] py-[1.1cqw] shadow">
-            <p className="text-[#46525c]">Booked today</p>
-            <p className="font-display font-bold" style={{ fontSize: "2.4cqw" }}>
-              14 jobs
-            </p>
-          </div>
+      {/* hero copy, right side */}
+      <div className="relative ml-auto mr-[3cqw] mt-[2.5cqw] w-[49%]">
+        <p className={`inline-flex items-center gap-[0.8cqw] rounded-full px-[1.3cqw] py-[0.5cqw] text-white/85 ${glass}`}>
+          <i className="relative size-[0.9cqw] rounded-full bg-[#34d399] shadow-[0_0_0_0.4cqw_rgba(52,211,153,0.25)]" /> 3 plumbers on call now in Mississauga
+        </p>
+        <p className="mt-[1.6cqw] font-display font-bold leading-[0.98] tracking-[-0.035em]" style={{ fontSize: "5.2cqw" }}>
+          Leaks fixed <span className="bg-clip-text text-transparent" style={{ backgroundImage: amber }}>today.</span>
+          <span className="block text-white/55">Not next week.</span>
+        </p>
+        <p className="mt-[1.5cqw] max-w-[90%] text-white/75" style={{ fontSize: "1.5cqw" }}>
+          Licensed plumbers, upfront prices and a 2-year guarantee on every job.
+        </p>
+        <div className="mt-[2cqw] flex gap-[1.2cqw]">
+          <span className="flex items-center gap-[0.8cqw] rounded-full px-[2.4cqw] py-[1.2cqw] font-bold text-[#071a24] shadow-[0_1cqw_3cqw_-1cqw_rgba(255,159,28,0.8)]" style={{ background: amber }}>
+            <svg viewBox="0 0 16 16" className="size-[1.4cqw]" fill="currentColor" aria-hidden>
+              <path d="M3.6 1.5l2.3.4 1 3-1.6 1.3a9 9 0 004.5 4.5l1.3-1.6 3 1 .4 2.3c-.1.9-.9 1.6-1.8 1.6A11.9 11.9 0 012 3.3c0-.9.7-1.7 1.6-1.8z" />
+            </svg>
+            Call now
+          </span>
+          <span className={`rounded-full px-[2.4cqw] py-[1.2cqw] font-semibold ${glass}`}>Get a free quote</span>
         </div>
-        <div className="flex flex-col justify-center pb-[1cqw]">
-          <p className="flex items-center gap-[0.8cqw] text-[#46525c]">
-            <i className="size-[0.9cqw] rounded-full bg-[#1e8e3e]" /> On call now in Mississauga
-          </p>
-          <p className="mt-[1.2cqw] font-display font-bold leading-[1] tracking-[-0.03em]" style={{ fontSize: "4.6cqw" }}>
-            Leaks fixed today. <span className="text-[#1f6f8b]">Not next week.</span>
-          </p>
-          <p className="mt-[1.4cqw] text-[#46525c]" style={{ fontSize: "1.5cqw" }}>
-            Licensed plumbers, upfront prices and a 2-year guarantee on every job.
-          </p>
-          <div className="mt-[2cqw] flex gap-[1.2cqw]">
-            <span className="rounded-full bg-[#f2b33d] px-[2.4cqw] py-[1.1cqw] font-bold">Call now</span>
-            <span className="rounded-full border border-[#14212b]/20 bg-white px-[2.4cqw] py-[1.1cqw] font-semibold">Get a quote</span>
-          </div>
-          <div className="mt-[2.2cqw] flex items-center gap-[1cqw] rounded-[1.2cqw] bg-white px-[1.6cqw] py-[1.2cqw] shadow-sm">
-            <span className="grid size-[3cqw] shrink-0 place-items-center rounded-full bg-[#e8f0fe] font-bold text-[#1a73e8]">G</span>
-            <span>
-              <span className="text-[#f4b400]">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <b>4.9</b> from 212 Google reviews
-              <span className="block text-[#46525c]">&ldquo;Came within the hour on a Sunday.&rdquo;</span>
-            </span>
-          </div>
+        <div className="mt-[2cqw] flex items-center gap-[1.4cqw] text-white/70">
+          <span className="flex">
+            {["#f97316", "#38bdf8", "#a78bfa", "#34d399"].map((c, k) => (
+              <i key={c} className="size-[2.6cqw] rounded-full border-[0.25cqw] border-[#071a24]" style={{ background: c, marginLeft: k ? "-0.9cqw" : 0 }} />
+            ))}
+          </span>
+          <span>
+            <span className="text-[#ffcf5c]">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <b className="text-white">4.9</b> from 212 Google reviews
+          </span>
         </div>
       </div>
 
-      <div className="mt-[2cqw] grid grid-cols-3 border-t border-[#14212b]/10 bg-white px-[3cqw] py-[1.6cqw] text-[#46525c]">
-        {["Licensed and insured", "Upfront prices, no surprises", "2-year guarantee"].map((t) => (
-          <span key={t} className="flex items-center gap-[0.8cqw]">
-            <span className="text-[#1f6f8b]">&#10003;</span> {t}
+      {/* floating proof on the photo side */}
+      <div className={`absolute left-[3cqw] top-[36%] w-[21cqw] rounded-[1.4cqw] p-[1.4cqw] ${glass}`}>
+        <p className="text-white/70">Booked this week</p>
+        <p className="font-display font-bold" style={{ fontSize: "2.6cqw" }}>
+          46 jobs <span className="text-[#34d399]" style={{ fontSize: "1.3cqw" }}>+38%</span>
+        </p>
+        <div className="mt-[0.8cqw] flex h-[4cqw] items-end gap-[0.6cqw]">
+          {[35, 50, 42, 64, 58, 80, 100].map((h, k) => (
+            <i key={k} className="flex-1 rounded-t-[0.3cqw]" style={{ height: `${h}%`, background: k === 6 ? amber : "rgba(255,255,255,0.25)" }} />
+          ))}
+        </div>
+      </div>
+
+      {/* AI chat bubble */}
+      <div className="absolute bottom-[3cqw] right-[3cqw] flex items-end gap-[1cqw]">
+        <div className="max-w-[26cqw] rounded-[1.4cqw] rounded-br-[0.3cqw] bg-white px-[1.5cqw] py-[1.1cqw] text-[#071a24] shadow-[0_1.5cqw_3cqw_-1cqw_rgba(0,0,0,0.5)]">
+          <p className="font-semibold" style={{ fontSize: "1.1cqw", color: "#ff9f1c" }}>
+            AI assistant · replies in seconds
+          </p>
+          <p className="mt-[0.3cqw]">Hi! I can get a plumber to you tonight. Want the 7:30 PM slot?</p>
+        </div>
+        <span className="grid size-[4.2cqw] shrink-0 place-items-center rounded-full font-display font-bold text-[#071a24]" style={{ background: amber, fontSize: "1.6cqw" }}>
+          N
+        </span>
+      </div>
+
+      {/* trust strip */}
+      <div className="absolute bottom-[3cqw] left-[3cqw] flex gap-[2.2cqw] text-white/70">
+        {["Licensed and insured", "Upfront prices", "2-year guarantee"].map((t) => (
+          <span key={t} className="flex items-center gap-[0.6cqw]">
+            <span className="text-[#ffcf5c]">&#10003;</span> {t}
           </span>
         ))}
       </div>
@@ -149,7 +184,7 @@ function NewSite() {
 
 /** Drag (or use arrow keys) to compare the old site with the new one. */
 export function BeforeAfter({ before, after }: { before: string; after: string }) {
-  const [pos, setPos] = useState(50);
+  const [pos, setPos] = useState(46);
   const frame = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
 

@@ -1,3 +1,6 @@
+import { Fragment } from "react";
+import { features, type HomeSection } from "@/content/features";
+import { SectionDivider } from "@/components/ui/SectionDivider";
 import { Hero } from "@/components/sections/Hero";
 import { Kpis } from "@/components/sections/Kpis";
 import { Positioning } from "@/components/sections/Positioning";
@@ -17,32 +20,41 @@ import { BlogHome } from "@/components/sections/BlogHome";
 import { Faq } from "@/components/sections/Faq";
 import { AuditCta } from "@/components/sections/AuditCta";
 
-// Home page order (approved by Omkar, 17 Dec):
-// hero + growth check + KPIs → positioning → business challenges → services → products → industries →
-// case studies (work + before/after) → process → why choose us (+ monthly report as proof) → engagement model →
-// testimonials → about (Amit) → blog → FAQ → free growth audit → footer.
-// Awards and certifications: add only when real ones exist.
+// Home page order (Omkar 17 Dec, report moved under the hero 19 Dec).
+// Sections switched off for launch live in content/features.ts. A divider line sits between sections,
+// except right under the hero (KPIs belong to it) and before the navy audit band.
+const order: [HomeSection, () => React.JSX.Element][] = [
+  ["kpis", Kpis],
+  ["report", Report],
+  ["positioning", Positioning],
+  ["problems", Problems],
+  ["services", Services],
+  ["products", ProductsHome],
+  ["industries", Industries],
+  ["showcase", Showcase],
+  ["switching", Switching],
+  ["journey", Journey],
+  ["whyUs", WhyUs],
+  ["plans", Plans],
+  ["reviews", Reviews],
+  ["meet", Meet],
+  ["blog", BlogHome],
+  ["faq", Faq],
+  ["auditCta", AuditCta],
+];
+const noDividerBefore: HomeSection[] = ["kpis", "auditCta"];
+
 export default function HomePage() {
+  const shown = order.filter(([key]) => features.home[key]);
   return (
     <>
       <Hero />
-      <Kpis />
-      <Positioning />
-      <Problems />
-      <Services />
-      <ProductsHome />
-      <Industries />
-      <Showcase />
-      <Switching />
-      <Journey />
-      <WhyUs />
-      <Report />
-      <Plans />
-      <Reviews />
-      <Meet />
-      <BlogHome />
-      <Faq />
-      <AuditCta />
+      {shown.map(([key, Section], i) => (
+        <Fragment key={key}>
+          {i > 0 && !noDividerBefore.includes(key) && <SectionDivider />}
+          <Section />
+        </Fragment>
+      ))}
     </>
   );
 }
