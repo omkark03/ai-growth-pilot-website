@@ -11,7 +11,7 @@ export const contact = {
   whatsappHref: "https://wa.me/16479390530",
   calendly: "https://calendly.com/amitai-connect", // free call booking
   location: "[[Toronto, ON]]",
-  address: "[[100 King St W, Suite 5600, Toronto, ON M5X 1C9]]", // shown in the footer
+  address: "Toronto, Canada", // shown in the footer
   hours: "[[Mon to Fri, 9 to 6 ET]]",
 };
 

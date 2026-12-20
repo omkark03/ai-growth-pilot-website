@@ -22,7 +22,8 @@ const mono = "font-mono text-[11px] uppercase tracking-[0.14em] text-accent-text
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
   const p = getProduct((await params).slug);
   if (!p) notFound();
-  return p.status === "soon" ? <Soon p={p} /> : <Live p={p} />;
+  // Products with image blocks get the full page; the others a short page (hero + features)
+  return p.blocks ? <Live p={p} /> : <Short p={p} />;
 }
 
 function Live({ p }: { p: Product }) {
@@ -159,14 +160,14 @@ function Live({ p }: { p: Product }) {
   );
 }
 
-function Soon({ p }: { p: Product }) {
+function Short({ p }: { p: Product }) {
   return (
     <div className="container-site py-12 sm:py-16">
       <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.15fr]">
         <div>
           <p className={`${mono} flex items-center gap-2`}>
-            <span aria-hidden className="size-1.5 animate-pulse rounded-full bg-signal" />
-            {productsIntro.soonLabel}
+            {p.status === "soon" && <span aria-hidden className="size-1.5 animate-pulse rounded-full bg-signal" />}
+            {p.status === "soon" ? productsIntro.soonLabel : p.kicker}
           </p>
           <h1 data-anim="rise" className="mt-4 font-display text-h1 font-semibold">
             <T>{p.name}</T>

@@ -7,8 +7,6 @@ export const hero = {
   title: "Get found, called",
   titleEnd: "and {{booked.}}", // {{...}} = accent words
   sub: "Websites, Google, ads and AI follow-up for small and growing businesses in Canada and the US. One team, one plan.",
-  // Tiny card beside the headline eagle. Illustrative, not real client data.
-  badge: { from: "Missed call", to: "Booked, Thu 3 PM" },
   poweredBy: "Powered by",
   moreTools: "+12", // after the AI logos (list in content/ai-logos.ts)
   proof: "Free growth report. No sign-up.",

@@ -11,6 +11,7 @@ export type Product = {
   name: string;
   /** Short name for menus */
   short: string;
+  /** "soon" adds a Coming soon label. A product with `blocks` gets the full page, otherwise a short one. */
   status: "live" | "soon";
   kicker: string; // small label above the name on cards
   line: string;
@@ -200,7 +201,7 @@ export const products: Product[] = [
     slug: "whatsapp-crm",
     name: "WhatsApp CRM",
     short: "WhatsApp CRM",
-    status: "soon",
+    status: "live",
     kicker: "WhatsApp marketing & automation",
     shot: "chat",
     card: { desktop: img("dashboard-desktop.webp", "WhatsApp CRM dashboard: flows, chatbots, project planner and today's overview", 1600, 771, "whatsapp-crm") },
@@ -212,7 +213,7 @@ export const products: Product[] = [
       { name: "Campaigns and templates", body: "Bulk WhatsApp campaigns with approved templates, plus delivery and read tracking." },
       { name: "Chatbot and auto-replies", body: "Automated messages and follow-ups, with a chatbot for the common questions." },
     ],
-    cta: "Tell me when it launches",
+    cta: "Book a demo",
   },
 ];
 

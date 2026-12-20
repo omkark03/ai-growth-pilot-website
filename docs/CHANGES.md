@@ -128,3 +128,10 @@ Two kinds: **review changes** (Omkar's feedback during the build, included) and 
 - Home journey: sideways mini journey (5 stages + booked) with scroll-filled line.
 - Phone screens: real photos (public/images/samples/), Bricklane-style realtor site, real North York map with our pins, furnace photo ad, salon profile photos, logos as avatars, AI automation workflow canvas (replaces text chat).
 - Service pages: new AI lines + "The AI edge" block (aiEdge in each service file).
+
+## R57 (20 Dec 2026)
+- Hero headline: logo tile + "missed call" card removed, headline centred.
+- AI assistant hidden site-wide (features.site.chat = false).
+- Footer address: Toronto, Canada.
+- Meet Amit (mobile): booking card no longer covers the photo caption.
+- WhatsApp CRM shown as a live product (no Coming soon); short product page chosen by missing `blocks`.

@@ -21,7 +21,7 @@ export function Meet() {
           </figure>
 
           {/* Booking card */}
-          <div className="relative -mt-10 ml-auto w-[min(20rem,90%)] rounded-lg border border-line bg-surface p-5 shadow-lg lg:-mr-10">
+          <div className="relative mt-4 ml-auto w-[min(20rem,90%)] rounded-lg sm:-mt-10 border border-line bg-surface p-5 shadow-lg lg:-mr-10">
             <div className="flex items-center gap-3">
               <span className="relative size-11 overflow-hidden rounded-full">
                 <Image src={c.avatar} alt="" fill sizes="44px" className="object-cover object-[50%_25%]" />

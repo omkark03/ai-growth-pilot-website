@@ -25,20 +25,7 @@ export function Hero() {
 
           <div className="pointer-events-none flex min-h-[max(600px,calc(100svh-84px))] flex-col items-center justify-center px-5 py-16 text-center sm:px-10 lg:py-24">
             <h1 className="font-display text-[clamp(2.5rem,6.4vw,5.5rem)] font-semibold leading-[1.02] tracking-[-0.035em]">
-              <span className="block">
-                {hero.title}
-                {/* Eagle tile with a tiny "missed call to booked" card */}
-                <span aria-hidden className="relative ml-[0.25em] inline-grid size-[0.95em] translate-y-[0.08em] place-items-center rounded-[0.24em] bg-accent align-baseline shadow-[0_0_40px_rgb(0_153_255/0.6)]">
-                  <img src="/brand/mark-on-blue.svg" alt="" width={48} height={36} className="w-[76%]" />
-                  <span className="absolute left-[85%] top-[-38%] hidden whitespace-nowrap rounded-md bg-white px-2.5 py-1.5 text-left font-sans text-[12px] font-medium leading-tight tracking-normal text-ink shadow-lg sm:block">
-                    <span className="block text-ink-3">{hero.badge.from}</span>
-                    <span className="flex items-center gap-1.5">
-                      <i className="size-1.5 rounded-full bg-success" />
-                      {hero.badge.to}
-                    </span>
-                  </span>
-                </span>
-              </span>
+              <span className="block">{hero.title}</span>
               <span className="block">
                 <T>{hero.titleEnd}</T>
               </span>

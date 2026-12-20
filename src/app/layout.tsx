@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/sections/SiteHeader";
 import { SiteFooter } from "@/components/sections/SiteFooter";
 import { CookieBar } from "@/components/CookieBar";
 import { LazyChat } from "@/components/LazyChat";
+import { features } from "@/content/features";
 import { domain } from "@/content/links";
 import { Motion } from "@/components/motion/Motion";
 import { PageTransition, introScript } from "@/components/motion/PageTransition";
@@ -33,7 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteHeader />
         <main>{children}</main>
         <SiteFooter />
-        <LazyChat />
+        {features.site.chat && <LazyChat />}
         <CookieBar />
         <PageTransition />
         <Motion />

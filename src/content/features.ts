@@ -23,6 +23,10 @@ export const features = {
     faq: true,
     auditCta: true,
   },
+  // Site-wide pieces
+  site: {
+    chat: false, // AI assistant chat button + popup on every page
+  },
   // Whole pages
   pages: {
     hackathon: false,
