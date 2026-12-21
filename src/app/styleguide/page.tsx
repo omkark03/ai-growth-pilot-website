@@ -1,584 +1,575 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import {
-  ArrowRight,
-  ChartLineUp,
-  ChatCircleDots,
-  CheckCircle,
-  Clock,
-  Globe,
-  GoogleLogo,
-  MagnifyingGlass,
-  MapPin,
-  MegaphoneSimple,
-  Phone,
-  Robot,
-  ShieldCheck,
-  Star,
-  Storefront,
-  WhatsappLogo,
-} from "@phosphor-icons/react/dist/ssr";
+import { ArrowUp, Check, EnvelopeSimple, MapPin, Phone, Plus } from "@phosphor-icons/react/dist/ssr";
+import tokens from "@/content/design-tokens.json";
+import { social, extProps } from "@/content/links";
+import { seo } from "@/content/seo";
 import { Label, InlineList } from "@/components/ui/Badge";
 import { BrandLogo } from "@/components/ui/BrandLogo";
-import { Button, ButtonLink, buttonClass } from "@/components/ui/Button";
-import { FlowDiagram } from "@/components/ui/FlowDiagram";
-import { Input, Select } from "@/components/ui/Field";
-import { PhotoFrame } from "@/components/ui/PhotoFrame";
+import { Button, ButtonLink } from "@/components/ui/Button";
+import { Arrow } from "@/components/ui/Arrow";
+import { Input } from "@/components/ui/Field";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Reveal } from "@/components/ui/Reveal";
+import { SectionDivider } from "@/components/ui/SectionDivider";
+import { SocialIcon } from "@/components/ui/SocialIcon";
+import { T } from "@/components/ui/T";
 import { FormDemo, LoadingButtonDemo } from "./Demos";
-import { seo } from "@/content/seo";
 
 export const metadata: Metadata = seo.styleguide;
 
+/**
+ * The design system, documented with the real components and tokens.
+ * Values (colours, type, radius, motion) come from src/content/design-tokens.json,
+ * which scripts/export-tokens.mjs generates from globals.css. Nothing here is hand-copied.
+ */
+
+const files = [
+  { label: "tokens.css", href: "/design-system/tokens.css", note: "Variables + signature effects. Works in any web project." },
+  { label: "tailwind-theme.css", href: "/design-system/tailwind-theme.css", note: "Tailwind v4 theme. Add after tokens.css." },
+  { label: "tokens.json", href: "/design-system/tokens.json", note: "Same values as data (Figma, apps, docs)." },
+  { label: "Design system PDF", href: "/design-system/AI-Growth-Pilot-Design-System.pdf", note: "Printable copy of this page." },
+];
+
 const nav = [
+  ["principles", "Principles"],
   ["logo", "Logo"],
   ["colour", "Colour"],
-  ["type", "Type"],
+  ["type", "Typography"],
   ["radius", "Radius"],
-  ["space", "Spacing"],
-  ["shadow", "Shadows"],
+  ["layout", "Layout"],
+  ["depth", "Shadows & glows"],
   ["buttons", "Buttons"],
-  ["forms", "Forms"],
-  ["badges", "Labels"],
-  ["cards", "Cards"],
+  ["fields", "Fields"],
+  ["surfaces", "Surfaces"],
+  ["labels", "Labels & lists"],
   ["icons", "Icons"],
-  ["illustration", "Illustration"],
-  ["photos", "Photos"],
   ["motion", "Motion"],
-  ["voice", "Voice"],
-];
-
-const colours: [string, string, string][] = [
-  ["bg", "--bg", "Page background"],
-  ["bg-alt", "--bg-alt", "Alternate bands, inset wells"],
-  ["surface", "--surface", "Cards, panels, inputs"],
-  ["ink", "--ink", "Headings, main text"],
-  ["ink-2", "--ink-2", "Body copy"],
-  ["ink-3", "--ink-3", "Quiet line, captions"],
-  ["line", "--line", "Borders, connectors"],
-  ["brand", "--brand", "Primary buttons, key highlights"],
-  ["brand-deep", "--brand-deep", "Hover, dark panels, key node"],
-  ["accent", "--accent", "Decoration only (shapes, underline)"],
-  ["accent-text", "--accent-text", "Accent safe for small text"],
-  ["tint", "--tint", "Soft highlight, focus halo"],
-  ["signal", "--signal", "Live dots in diagrams"],
-  ["cyan", "--cyan", "Glows, lines, ticks on navy only"],
-];
-
-
-const typeScale = [
-  ["text-display", "Display", "48–80 px · Syne 600 · −4%", "Home hero headline only"],
-  ["text-h1", "H1", "38–68 px · Syne 600 · −3.5%", "Page titles"],
-  ["text-h2", "H2", "32–56 px · Syne 600 · −3.5%", "Section headings (strong + quiet line)"],
-  ["text-h3", "H3", "22 px · Syne 600 · −2%", "Card titles"],
-  ["text-lead", "Lead", "18 px · Inter 400 · 1.65", "Intro under headings"],
-  ["text-body", "Body", "16 px · Inter 400 · 1.65", "Paragraphs, max 70 characters a line"],
-  ["text-small", "Small", "14 px · Inter 500", "Labels, buttons (sm), meta"],
-  ["text-tiny", "Tiny", "13 px · Inter 500", "Badges, hints, captions. Never smaller"],
-];
-
-const radii = [
-  ["rounded-xs", "6 px", "Tags inside cards, bars"],
-  ["rounded-sm", "10 px", "Inputs, inset wells"],
-  ["rounded-md", "16 px", "Small cards, diagram nodes, images in cards"],
-  ["rounded-lg", "24 px", "Cards"],
-  ["rounded-xl", "32 px", "Hero panels, big media"],
-  ["rounded-full", "Pill", "Buttons, badges, avatars"],
-];
-
-const icons = [
-  [Globe, "Website"],
-  [MagnifyingGlass, "SEO"],
-  [GoogleLogo, "Google profile"],
-  [MapPin, "Local"],
-  [Star, "Reviews"],
-  [MegaphoneSimple, "Ads"],
-  [ChartLineUp, "Growth"],
-  [Phone, "Calls"],
-  [WhatsappLogo, "WhatsApp"],
-  [ChatCircleDots, "Chat"],
-  [Robot, "AI assistant"],
-  [Storefront, "Local business"],
-  [Clock, "Speed / hours"],
-  [ShieldCheck, "Trust"],
-  [CheckCircle, "Included"],
-  [ArrowRight, "Next"],
+  ["voice", "Words"],
+  ["reuse", "Use it elsewhere"],
 ] as const;
 
-function Block({ id, title, quiet, children }: { id: string; title: string; quiet?: string; children: ReactNode }) {
+const colourGroups: { title: string; names: string[] }[] = [
+  { title: "Base", names: ["bg", "bg-alt", "surface", "line"] },
+  { title: "Text", names: ["ink", "ink-2", "ink-3"] },
+  { title: "Brand (navy)", names: ["brand", "brand-deep", "brand-ink"] },
+  { title: "Accent (blue + cyan)", names: ["accent", "accent-text", "tint", "signal", "cyan"] },
+  { title: "Feedback", names: ["success", "danger", "focus"] },
+];
+
+const principles = [
+  ["Light site, a little navy", "Ice White pages. Navy is for the hero, bands and the footer wordmark, never for whole pages."],
+  ["One accent phrase per heading", "Each heading gets one phrase in the blue to cyan gradient, marked {{like this}} in the content files."],
+  ["Real, not template", "Real photos, real screenshots, drawn UI. No pill badges, no icons in tinted circles, no stock 3D."],
+  ["Buttons stay put", "On hover a button only changes colour and gets a cyan glow. It never moves, grows or jumps."],
+  ["Plain words", "Short sentences a business owner understands. No em dashes, no hype, no fake numbers."],
+];
+
+const effects = [
+  ["Heading rise", "data-anim=\"rise\"", "Headings slide up out of a mask when they scroll in (0.9 s)."],
+  ["Accent shine", ".text-grad", "A cyan light passes once over the accent phrase after it appears."],
+  ["Section line", "SectionDivider", "A thin line draws out from the centre, then one cyan spark runs along it."],
+  ["Fade in", "data-anim=\"fade\"", "Intros and cards fade up 18 px. Use --delay to stagger."],
+  ["Count up", "data-count", "Numbers count from 0 when they scroll in."],
+  ["Card glow", ".glow-card", "A cyan light on the card border follows the mouse."],
+  ["Button glow", ".cta-glow", "Cyan ring + soft glow on hover. No movement."],
+  ["Page wipe", "PageTransition", "A navy panel with the eagle covers the page between routes."],
+  ["First visit intro", "intro script", "Eagle + 0 to 100 counter, once per browser tab."],
+  ["Smooth scroll", "Lenis", "Weighted scroll on the whole site. Anchor links glide."],
+  ["Footer wordmark", ".wordmark-rise", "The giant name rises in, then a cyan sheen passes."],
+];
+
+const words = {
+  yes: ["Get found, called and booked.", "Small and growing businesses", "A free 15-minute call", "We reply within one business day."],
+  no: ["Local businesses (too narrow)", "Revolutionise your digital presence", "Em dashes in any text", "Made-up stats or reviews"],
+};
+
+function Section({ id, title, intro, children }: { id: string; title: string; intro?: string; children: ReactNode }) {
   return (
-    <section id={id} className="scroll-mt-28 border-t border-line py-16 sm:py-20">
-      <div className="container-site">
-        <SectionHeading strong={title} quiet={quiet} />
-        <div className="mt-10">{children}</div>
-      </div>
+    <section id={id} aria-labelledby={`${id}-t`} className="sg-section border-t border-line py-14 first:border-0 first:pt-0">
+      <h2 id={`${id}-t`} className="font-display text-h3 font-semibold">
+        {title}
+      </h2>
+      {intro && <p className="mt-2 max-w-2xl text-body text-ink-2">{intro}</p>}
+      <div className="mt-8">{children}</div>
     </section>
   );
 }
 
-function Rule({ ok, children }: { ok?: boolean; children: ReactNode }) {
-  return (
-    <li className="flex gap-3 text-body text-ink-2">
-      <span aria-hidden className={`mt-1 grid size-5 shrink-0 place-items-center rounded-full text-[11px] font-bold ${ok ? "bg-tint text-brand" : "bg-bg-alt text-danger"}`}>
-        {ok ? "✓" : "✕"}
-      </span>
-      <span>
-        <span className="sr-only">{ok ? "Do: " : "Don't: "}</span>
-        {children}
-      </span>
-    </li>
-  );
-}
+/** Small mono caption under a demo: token / class name */
+const Code = ({ children }: { children: ReactNode }) => <code className="font-mono text-[12px] text-ink-3">{children}</code>;
 
-export default function Styleguide() {
+export default function StyleguidePage() {
+  const colour = (n: string) => tokens.colors.find((c) => c.name === n)!;
   return (
-    <>
-      <header className="container-site pb-12 pt-10 sm:pt-16">
-        <SectionHeading
-          as="h1"
-          size="h1"
-          badge={<Label kind="status">Draft v2 · for Omkar&apos;s review</Label>}
-          strong="Design system."
-          quiet="Real, clear, easy to trust."
-          intro="Every colour, font, curve and interaction on the AI Growth Pilot site comes from here. Change a token once and the whole site follows."
-        />
-        <nav aria-label="Design system sections" className="mt-10 flex gap-2 overflow-x-auto pb-2">
-          {nav.map(([id, label]) => (
-            <a key={id} href={`#${id}`} className="shrink-0 rounded-full border border-line px-4 py-2 text-small transition-colors hover:border-ink-3 hover:bg-surface">
-              {label}
-            </a>
-          ))}
-        </nav>
+    <div className="container-site py-12 sm:py-16">
+      <header className="max-w-3xl">
+        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-3">AI Growth Pilot · Design system v1</p>
+        <h1 className="mt-4 font-display text-h1 font-semibold">
+          <span className="block">Everything that makes</span>
+          <span className="block">
+            <T>{"the site {{look like us.}}"}</T>
+          </span>
+        </h1>
+        <p className="mt-5 text-lead text-ink-2">
+          Fonts, colours, radius, buttons, glows and motion, shown with the real components. Use this page and the files below to build any other
+          AI Growth Pilot product (CRM, apps, new pages) with the same look.
+        </p>
       </header>
 
-      {/* ---------------- Logo ---------------- */}
-      <Block id="logo" title="Logo" quiet="The eagle, on light and on dark.">
-        <div className="grid gap-4 md:grid-cols-2">
-          <div className="grid h-40 place-items-center rounded-lg border border-line bg-bg px-6">
-            <BrandLogo height={44} />
-          </div>
-          <div className="grid h-40 place-items-center rounded-lg bg-brand-deep px-6">
-            <BrandLogo tone="dark" height={44} />
-          </div>
-        </div>
-        <div className="mt-8 grid gap-6 md:grid-cols-2">
-          <ul className="grid gap-2">
-            <Rule ok>Horizontal lockup in the header (34 px tall), stacked version for big moments.</Rule>
-            <Rule ok>Clear space around it = the height of the “A” in AI.</Rule>
-            <Rule ok>Minimum width 140 px. Below that, use the eagle mark alone (favicon, chat avatar).</Rule>
-          </ul>
-          <ul className="grid gap-2">
-            <Rule>Recolouring, stretching, adding shadows or putting it on busy photos.</Rule>
-            <Rule>The light-background logo on navy: use the on-dark version (white wordmark).</Rule>
-          </ul>
-        </div>
-        <p className="mt-6 max-w-2xl text-small text-ink-2">
-          Vector files (SVG) from the AI Growth Pilot logo kit: public/brand/logo.svg, logo-dark.svg, mark.svg, mark-dark.svg. The full kit (PNG, favicon, social icons) is in the shared zip.
-        </p>
-      </Block>
+      <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {files.map((f) => (
+          <li key={f.href}>
+            <a href={f.href} download className="glow-card group flex h-full flex-col rounded-lg border border-line bg-surface p-5 transition-colors hover:border-ink-3">
+              <span className="flex items-center justify-between font-semibold">
+                {f.label}
+                <Arrow className="size-4 rotate-90 text-ink-3 group-hover:text-ink" />
+              </span>
+              <span className="mt-1 text-small text-ink-2">{f.note}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
 
-      {/* ---------------- Colour ---------------- */}
-      <Block id="colour" title="Colour" quiet="One palette: easyAI Growth.">
-        <p className="max-w-2xl text-ink-2">
-          All colours are roles, not hex values. The palette is <b className="text-ink">easyAI Growth</b>: Ice White, Deep Navy and Electric Blue. Light site, a little navy. Rule of
-          thumb: 80% background and ink, 15% surface and line, 5% brand. Accent is for decoration only.
-        </p>
-        <div className="mt-8 overflow-x-auto">
-          <table className="w-full min-w-[720px] border-separate border-spacing-0 text-left text-small">
-            <thead>
-              <tr>
-                <th className="pb-3 font-medium text-ink-3">Token</th>
-                <th className="pb-3 font-medium text-ink-3">Use</th>
-                <th className="pb-3 font-medium text-ink-3">Colour</th>
-              </tr>
-            </thead>
-            <tbody>
-              {colours.map(([name, v, use]) => (
-                <tr key={name}>
-                  <td className="border-t border-line py-2.5 pr-4 font-medium">{name}</td>
-                  <td className="border-t border-line py-2.5 pr-4 text-ink-2">{use}</td>
-                  <td className="border-t border-line py-2.5 pr-4">
-                    <span className="block h-9 w-full max-w-40 rounded-sm border border-black/10" style={{ background: `var(${v})` }} />
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        <div className="mt-10 grid gap-4 md:grid-cols-2">
-          <div className="rounded-lg border border-line bg-bg p-6 text-ink">
-            <p className="text-tiny text-ink-3">On light</p>
-            <p className="mt-2 font-display text-h3 font-semibold">
-              Websites that win <span className="text-accent-text">local customers.</span>
-            </p>
-            <p className="mt-2 text-small text-ink-2">Body text on background passes WCAG AA.</p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              <span className={buttonClass("primary", "sm")}>Book a call</span>
-              <span className={buttonClass("secondary", "sm")}>See work</span>
-            </div>
-          </div>
-          <div className="rounded-lg bg-brand-deep p-6 text-brand-ink">
-            <p className="text-tiny opacity-70">On navy</p>
-            <p className="mt-2 font-display text-h3 font-semibold">
-              Websites that win <span className="text-accent">local customers.</span>
-            </p>
-            <p className="mt-2 text-small opacity-80">Use navy for the hero card and a few dark bands only.</p>
-          </div>
-        </div>
-      </Block>
-
-      {/* ---------------- Type ---------------- */}
-      <Block id="type" title="Type" quiet="Two families, eight sizes.">
-        <div className="grid gap-4 md:grid-cols-2">
-          <div className="rounded-lg border border-line bg-surface p-6">
-            <p className="text-tiny text-ink-3">Headings · Syne (Google Fonts, free)</p>
-            <p className="mt-3 font-display text-[56px] font-semibold leading-none tracking-[-0.04em]">Aa Gg 123</p>
-            <p className="mt-3 text-small text-ink-2">Wide, confident display face. Weights 400 (quiet lines), 600 (headings), 700 (footer wordmark).</p>
-          </div>
-          <div className="rounded-lg border border-line bg-surface p-6">
-            <p className="text-tiny text-ink-3">Body · Inter (Google Fonts, free)</p>
-            <p className="mt-3 text-[56px] font-normal leading-none tracking-[-0.02em]">Aa Gg 123</p>
-            <p className="mt-3 text-small text-ink-2">Plain and very readable at 14–18 px. Weights 400 (text), 500 (labels), 600 (buttons).</p>
-          </div>
-        </div>
-
-        <div className="mt-8 divide-y divide-line rounded-lg border border-line bg-surface">
-          {typeScale.map(([cls, name, spec, use]) => (
-            <div key={cls} className="grid gap-2 p-5 md:grid-cols-[1fr_220px] md:items-center">
-              <p className={`${cls} ${cls.startsWith("text-d") || cls.startsWith("text-h") ? "font-display font-semibold" : ""} truncate`}>
-                {name}: Marketing that makes your phone ring
-              </p>
-              <p className="text-tiny text-ink-3">
-                <span className="text-ink-2">{spec}</span>
-                <br />
-                {use}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-8 rounded-lg border border-line bg-surface p-6 sm:p-8">
-          <p className="text-tiny text-ink-3">The house heading: strong line + quiet line</p>
-          <p className="mt-3 font-display text-h2 font-semibold">
-            <span className="block">Most local websites look fine.</span>
-            <span className="block text-ink-3">They just don&apos;t bring in customers.</span>
-          </p>
-        </div>
-      </Block>
-
-      {/* ---------------- Radius ---------------- */}
-      <Block id="radius" title="Radius" quiet="Curves get bigger as things get bigger.">
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-          {radii.map(([cls, px, use]) => (
-            <div key={cls}>
-              <div className={`h-28 border border-line bg-surface shadow-sm ${cls}`} />
-              <p className="mt-3 text-small font-medium">
-                {cls.replace("rounded-", "")} · {px}
-              </p>
-              <p className="text-tiny text-ink-3">{use}</p>
-            </div>
-          ))}
-        </div>
-        <p className="mt-6 max-w-2xl text-small text-ink-2">
-          Nested curves: inner radius = outer radius − padding (a 32 px panel with 12 px padding holds a 20 px card), so edges stay parallel.
-        </p>
-      </Block>
-
-      {/* ---------------- Spacing ---------------- */}
-      <Block id="space" title="Spacing" quiet="A 4 px grid and lots of air.">
-        <div className="flex flex-wrap items-end gap-4">
-          {[4, 8, 12, 16, 24, 32, 48, 64, 96, 140].map((n) => (
-            <div key={n} className="text-center">
-              <div className="rounded-xs bg-brand" style={{ width: Math.min(n, 140), height: Math.min(n, 140) }} />
-              <p className="mt-2 text-tiny text-ink-3">{n}</p>
-            </div>
-          ))}
-        </div>
-        <ul className="mt-8 grid gap-2 text-small text-ink-2 sm:grid-cols-2">
-          <li>Content width: <b className="text-ink">1240 px</b>, side gutter 18–40 px</li>
-          <li>Section padding: <b className="text-ink">80–140 px</b> top and bottom</li>
-          <li>Card padding: <b className="text-ink">24 px</b> mobile, <b className="text-ink">32 px</b> desktop</li>
-          <li>Gap between cards: <b className="text-ink">16 px</b></li>
-        </ul>
-      </Block>
-
-      {/* ---------------- Shadows ---------------- */}
-      <Block id="shadow" title="Shadows" quiet="Soft and low, never grey haze.">
-        <div className="grid gap-6 sm:grid-cols-3">
-          {[
-            ["shadow-sm", "sm", "Nodes, inputs, small chips"],
-            ["shadow-md", "md", "Raised cards, dark key node"],
-            ["shadow-lg", "lg", "Hero panels only"],
-          ].map(([cls, name, use]) => (
-            <div key={cls} className={`rounded-lg border border-line bg-surface p-6 ${cls}`}>
-              <p className="font-medium">{name}</p>
-              <p className="text-small text-ink-2">{use}</p>
-            </div>
-          ))}
-        </div>
-      </Block>
-
-      {/* ---------------- Buttons ---------------- */}
-      <Block id="buttons" title="Buttons" quiet="One primary action per screen.">
-        <div className="grid gap-8">
-          <div className="flex flex-wrap items-center gap-3">
-            <ButtonLink href="#buttons">
-              Primary <ArrowRight aria-hidden className="size-4" />
-            </ButtonLink>
-            <ButtonLink href="#buttons" variant="secondary">
-              Secondary
-            </ButtonLink>
-            <ButtonLink href="#buttons" variant="ghost">
-              Ghost
-            </ButtonLink>
-            <span className="rounded-lg bg-brand-deep px-4 py-3">
-              <ButtonLink href="#buttons" variant="inverse">
-                Inverse (on dark)
-              </ButtonLink>
-            </span>
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <span className={buttonClass("primary", "sm")}>Small 40 px</span>
-            <span className={buttonClass("primary", "md")}>Medium 48 px</span>
-            <span className={buttonClass("primary", "lg")}>Large 56 px</span>
-          </div>
-          <div>
-            <p className="mb-3 text-tiny text-ink-3">States</p>
-            <div className="flex flex-wrap items-center gap-3">
-              <span className={buttonClass("primary")}>Default</span>
-              <span className={buttonClass("primary", "md", "!bg-brand-deep")}>Hover</span>
-              <span className={buttonClass("primary", "md", "outline-2 outline-offset-3 outline-[var(--focus)] outline")}>Focus</span>
-              <span className={buttonClass("primary", "md", "scale-[0.98]")}>Pressed</span>
-              <Button loading>Loading</Button>
-              <Button disabled>Disabled</Button>
-            </div>
-          </div>
-          <div>
-            <p className="mb-3 text-tiny text-ink-3">Try it</p>
-            <LoadingButtonDemo />
-          </div>
-          <ul className="grid max-w-3xl gap-2">
-            <Rule ok>Verb first, 2–4 words: “Book a free call”, “Check my growth”.</Rule>
-            <Rule ok>Links that go somewhere are links; things that do something are buttons.</Rule>
-            <Rule>Two primary buttons side by side, or ALL CAPS labels.</Rule>
-          </ul>
-        </div>
-      </Block>
-
-      {/* ---------------- Forms ---------------- */}
-      <Block id="forms" title="Forms" quiet="Labels above, errors in plain words.">
-        <div className="grid gap-8 lg:grid-cols-[1fr_1fr]">
-          <div className="grid gap-5 rounded-lg border border-line bg-surface p-6">
-            <p className="text-tiny text-ink-3">States</p>
-            <Input id="s1" label="Default" placeholder="yourbusiness.com" />
-            <Input id="s2" label="With hint" placeholder="you@business.com" hint="We’ll send the report here." />
-            <Input id="s3" label="Error" defaultValue="mybusiness" error="Enter a website like yourbusiness.com" />
-            <Input id="s4" label="Disabled" placeholder="Not editable" disabled />
-            <Select id="s5" label="Select" options={["A new website", "More Google calls"]} />
-          </div>
-          <div>
-            <p className="mb-3 text-tiny text-ink-3">Try it: submit empty, then fix</p>
-            <FormDemo />
-            <ul className="mt-6 grid gap-2">
-              <Rule ok>16 px text in inputs (no zoom on iPhone), 48 px tall.</Rule>
-              <Rule ok>Check on submit, then live while fixing. Focus jumps to the first error.</Rule>
-              <Rule ok>Never clear what someone typed. Success says what happens next.</Rule>
-              <Rule>Placeholder as the only label.</Rule>
-            </ul>
-          </div>
-        </div>
-      </Block>
-
-      {/* ---------------- Labels ---------------- */}
-      <Block id="badges" title="Labels" quiet="Plain text, no coloured pills.">
-        <div className="grid gap-6 rounded-lg border border-line bg-surface p-6 sm:p-8">
-          <div className="flex flex-wrap items-center gap-8">
-            <Label kind="status">Taking new clients for January</Label>
-            <Label kind="meta">Local SEO</Label>
-            <Label>Updated 12 Dec</Label>
-          </div>
-          <InlineList items={["Canadian-owned", "Websites + marketing under one roof", "Reply within one business day"]} />
-        </div>
-        <ul className="mt-6 grid max-w-3xl gap-2">
-          <Rule ok>Status: a small solid dot + text. Meta: a short hairline + text. Lists: words separated by a middot.</Rule>
-          <Rule>Tinted pill badges and chip rows. They are the first thing that makes a site look AI-made.</Rule>
-        </ul>
-      </Block>
-
-      {/* ---------------- Cards ---------------- */}
-      <Block id="cards" title="Cards" quiet="Four surfaces, that's all.">
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          <div className="panel p-6">
-            <p className="font-display text-h3 font-semibold">Panel</p>
-            <p className="mt-2 text-small text-ink-2">Radius xl, shadow lg. Hero and key features.</p>
-          </div>
-          <div className="rounded-lg border border-line bg-surface p-6">
-            <p className="font-display text-h3 font-semibold">Card</p>
-            <p className="mt-2 text-small text-ink-2">Radius lg, hairline. Lists of services, steps.</p>
-          </div>
-          <div className="rounded-lg bg-bg-alt p-6">
-            <p className="font-display text-h3 font-semibold">Well</p>
-            <p className="mt-2 text-small text-ink-2">No border. Mini UI and illustrations inside cards.</p>
-          </div>
-          <div className="rounded-lg bg-brand-deep p-6 text-brand-ink">
-            <p className="font-display text-h3 font-semibold">Dark</p>
-            <p className="mt-2 text-small opacity-75">One per page at most: the final call to action.</p>
-          </div>
-        </div>
-        <p className="mt-6 max-w-2xl text-small text-ink-2">
-          Clickable cards lift 2 px and darken their border on hover, and the whole card is one link. Cards that aren&apos;t clickable never move.
-        </p>
-      </Block>
-
-      {/* ---------------- Icons ---------------- */}
-      <Block id="icons" title="Icons" quiet="Few, small, and only next to words.">
-        <div className="grid gap-4 md:grid-cols-2">
-          <ul className="divide-y divide-line rounded-lg border border-line bg-surface">
-            {icons.slice(0, 6).map(([I, name]) => (
-              <li key={name} className="flex items-center gap-3 px-5 py-3.5 text-body">
-                <I size={20} weight="light" aria-hidden className="text-ink-2" />
-                {name}
+      <div className="sg-grid mt-16 lg:grid lg:grid-cols-[180px_1fr] lg:gap-14">
+        <nav aria-label="Design system sections" className="sg-nav hidden lg:block">
+          <ul className="sticky top-28 grid gap-1 text-small">
+            {nav.map(([id, label]) => (
+              <li key={id}>
+                <a href={`#${id}`} className="block py-1 text-ink-3 hover:text-ink">
+                  {label}
+                </a>
               </li>
             ))}
           </ul>
-          <div className="grid content-start gap-4">
-            <div className="rounded-lg border border-line bg-surface p-5">
-              <p className="text-tiny text-ink-3">Inline in a sentence</p>
-              <p className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2 text-body">
-                <span className="inline-flex items-center gap-2"><Phone size={18} weight="light" aria-hidden /> Call <span className="text-ink-2">(000) 000-0000</span></span>
-                <span className="inline-flex items-center gap-2"><WhatsappLogo size={18} weight="light" aria-hidden /> WhatsApp</span>
-                <span className="inline-flex items-center gap-2"><MapPin size={18} weight="light" aria-hidden /> Toronto, ON</span>
+        </nav>
+
+        <div className="min-w-0">
+          <Section id="principles" title="Principles" intro="Five rules that decide most design questions. When in doubt, check these first.">
+            <ol className="grid gap-x-8 gap-y-6 md:grid-cols-2">
+              {principles.map(([t, b], i) => (
+                <li key={t} className="border-t border-line pt-4">
+                  <span className="font-mono text-[12px] text-accent-text">{String(i + 1).padStart(2, "0")}</span>
+                  <p className="mt-1 font-display text-[19px] font-semibold">{t}</p>
+                  <p className="mt-1 text-small text-ink-2">{b}</p>
+                </li>
+              ))}
+            </ol>
+          </Section>
+
+          <Section id="logo" title="Logo" intro="Eagle + wordmark. Navy version on light backgrounds, white version on navy. Keep clear space equal to the eagle's height on every side. Never recolour, stretch or add effects.">
+            <div className="grid gap-4 md:grid-cols-2">
+              <div className="grid h-40 place-items-center rounded-lg border border-line bg-surface">
+                <BrandLogo height={40} />
+              </div>
+              <div className="grid h-40 place-items-center rounded-lg bg-brand">
+                <BrandLogo tone="dark" height={40} />
+              </div>
+              <div className="flex h-32 items-center justify-center gap-8 rounded-lg border border-line bg-surface">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/brand/mark.svg" alt="Eagle mark" className="h-16 w-auto" />
+                <Code>/brand/mark.svg (app icons, favicon)</Code>
+              </div>
+              <div className="flex h-32 items-center justify-center gap-8 rounded-lg bg-brand-deep">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/brand/mark-dark.svg" alt="Eagle mark on navy" className="h-16 w-auto" />
+                <span className="font-mono text-[12px] text-white/60">/brand/mark-dark.svg</span>
+              </div>
+            </div>
+            <p className="mt-4 text-small text-ink-2">
+              Files: <Code>/brand/logo.svg</Code>, <Code>/brand/logo-dark.svg</Code>, <Code>/brand/mark.svg</Code>, <Code>/brand/mark-dark.svg</Code>. The full logo kit
+              (all sizes, PNGs, favicon, social images) is in AI-Growth-Pilot-Logo-Kit.zip.
+            </p>
+          </Section>
+
+          <Section id="colour" title="Colour" intro="Palette: easyAI Growth. Use colours by their role name (bg, ink, accent...), never by hex, so a product can be re-themed in one file.">
+            <div className="grid gap-10">
+              {colourGroups.map((g) => (
+                <div key={g.title}>
+                  <h3 className="text-small font-semibold">{g.title}</h3>
+                  <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
+                    {g.names.map((n) => {
+                      const c = colour(n);
+                      return (
+                        <li key={n} className="overflow-hidden rounded-md border border-line bg-surface">
+                          <span className="block h-20 border-b border-line" style={{ background: c.value }} />
+                          <span className="block p-3">
+                            <span className="flex items-baseline justify-between gap-2">
+                              <b className="text-small font-semibold">{n}</b>
+                              <span className="font-mono text-[11px] uppercase text-ink-3">{c.value}</span>
+                            </span>
+                            <span className="mt-1 block text-tiny text-ink-2">{c.note}</span>
+                          </span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ))}
+              <div>
+                <h3 className="text-small font-semibold">Accent gradient</h3>
+                <div className="mt-3 grid gap-3 md:grid-cols-2">
+                  {tokens.gradients.map((g) => (
+                    <div key={g.name} className="overflow-hidden rounded-md border border-line bg-surface">
+                      <span className={`block h-20 ${g.name.endsWith("dark") ? "border-b-[12px] border-brand" : ""}`} style={{ background: g.value }} />
+                      <span className="block p-3 text-tiny text-ink-2">
+                        <b className="text-small text-ink">{g.name}</b> · {g.name.endsWith("dark") ? "accent words on navy (.on-dark)" : "accent words on light"}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <ul className="grid gap-2 text-small text-ink-2">
+                <li>
+                  <b className="text-ink">Ratio:</b> about 80% Ice White and white, 15% navy, 5% blue and cyan.
+                </li>
+                <li>
+                  <b className="text-ink">Small blue text</b> uses <Code>accent-text</Code> (#006fbf), never <Code>accent</Code>, so it passes contrast.
+                </li>
+                <li>
+                  <b className="text-ink">Cyan</b> is light: glows, lines, dots and numbers on navy. Never text on a light background.
+                </li>
+              </ul>
+            </div>
+          </Section>
+
+          <Section id="type" title="Typography" intro="Syne for headings (wide, confident), Inter for everything you read, JetBrains Mono for tiny labels. All free Google Fonts.">
+            <div className="grid gap-3 md:grid-cols-3">
+              {(["display", "body", "mono"] as const).map((k) => {
+                const f = tokens.fonts[k];
+                const cls = k === "display" ? "font-display" : k === "mono" ? "font-mono" : "font-sans";
+                return (
+                  <div key={k} className="rounded-lg border border-line bg-surface p-5">
+                    <p className={`${cls} text-[44px] font-semibold leading-none`}>Aa</p>
+                    <p className="mt-4 font-semibold">{f.family}</p>
+                    <p className="text-small text-ink-2">{f.use}</p>
+                    <p className="mt-2 font-mono text-[11px] text-ink-3">Weights {f.weights.join(" · ")}</p>
+                  </div>
+                );
+              })}
+            </div>
+
+            <ul className="mt-10 divide-y divide-line border-y border-line">
+              {tokens.type.map((t) => {
+                const heading = ["display", "h1", "h2", "h3"].includes(t.name);
+                return (
+                  <li key={t.name} className="grid gap-2 py-5 md:grid-cols-[140px_1fr] md:items-baseline">
+                    <span>
+                      <b className="text-small">{t.name}</b>
+                      <span className="block font-mono text-[11px] text-ink-3">
+                        {t.size.replace("clamp", "")} / {t.lineHeight}
+                        {t.letterSpacing && ` / ${t.letterSpacing}`}
+                      </span>
+                    </span>
+                    <span className={`${heading ? "font-display font-semibold" : "text-ink-2"} truncate`} style={{ fontSize: t.size, lineHeight: t.lineHeight, letterSpacing: t.letterSpacing || undefined }}>
+                      {heading ? "Get found." : "Websites, Google, ads and AI follow-up for small and growing businesses."}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <div className="mt-10 rounded-lg border border-line bg-surface p-6 sm:p-8">
+              <SectionHeading strong="Know {{what's working.}}" quiet="Every month, in plain words." intro="The house heading: a strong line, a quiet second line in ink-3, one accent phrase, then a short intro." />
+              <p className="mt-6">
+                <Code>{"<SectionHeading strong=\"Know {{what's working.}}\" quiet=\"Every month, in plain words.\" />"}</Code>
               </p>
             </div>
-            <div className="rounded-lg border border-line bg-surface p-5">
-              <p className="text-tiny text-ink-3">Checks in lists (drawn, 16 px, brand colour)</p>
-              <ul className="mt-2 grid gap-2 text-body">
-                {["Mobile-first design", "Contact form sent to your email"].map((t) => (
-                  <li key={t} className="flex gap-3">
-                    <svg viewBox="0 0 16 16" className="mt-1 size-4 shrink-0 text-brand" fill="none" aria-hidden><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            <ul className="mt-6 grid gap-2 text-small text-ink-2">
+              <li>Headings: Syne 600, tight tracking, balanced line breaks. Body: Inter 400, line height 1.65, max about 65 characters per line.</li>
+              <li>Labels: JetBrains Mono, 11 px, uppercase, 0.14em tracking, ink-3. Use them for kickers and step numbers only.</li>
+              <li>Numbers in stats use Syne 600 with -0.03em tracking.</li>
+            </ul>
+          </Section>
+
+          <Section id="radius" title="Radius" intro="Soft, friendly corners. Buttons, fields and avatars are fully round; cards use lg; big media uses xl.">
+            <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+              {tokens.radius.map((r) => (
+                <li key={r.name}>
+                  <span className="block h-24 border border-ink/15 bg-tint" style={{ borderRadius: r.value }} />
+                  <b className="mt-2 block text-small">
+                    {r.name.replace("r-", "")} · {r.value}
+                  </b>
+                  <span className="text-tiny text-ink-2">{r.note}</span>
+                </li>
+              ))}
+            </ul>
+          </Section>
+
+          <Section id="layout" title="Layout & spacing" intro="One content width, fluid side padding, and a fluid gap between sections.">
+            <ul className="grid gap-3 sm:grid-cols-3">
+              {tokens.layout.map((l) => (
+                <li key={l.name} className="rounded-lg border border-line bg-surface p-5">
+                  <b className="text-small">--{l.name}</b>
+                  <p className="mt-1 font-mono text-[12px] text-accent-text">{l.value}</p>
+                  <p className="mt-1 text-tiny text-ink-2">{l.note || (l.name === "maxw" ? "max content width (.container-site)" : "side padding, grows with the screen")}</p>
+                </li>
+              ))}
+            </ul>
+            <ul className="mt-6 grid gap-2 text-small text-ink-2">
+              <li>Spacing follows the 4 px grid (Tailwind steps): 8 / 12 / 16 / 24 / 32 / 48 / 64 / 96.</li>
+              <li>Between sections: a thin SectionDivider line, with --section padding above and below.</li>
+              <li>Breakpoints: sm 640, md 768, lg 1024, xl 1280. Design mobile first; phones are the main screen for SMB customers.</li>
+            </ul>
+          </Section>
+
+          <Section id="depth" title="Shadows & glows" intro="Shadows are soft and low. Glow is the signature: cyan light that reacts to the mouse, never decoration for its own sake.">
+            <ul className="grid gap-4 sm:grid-cols-3">
+              {tokens.shadows.map((s) => (
+                <li key={s.name} className="rounded-lg bg-surface p-6" style={{ boxShadow: s.value }}>
+                  <b className="text-small">{s.name}</b>
+                  <p className="mt-1 text-tiny text-ink-2">{s.name === "sh-sm" ? "buttons, small chips" : s.name === "sh-md" ? "floating cards, menus" : "panels, phone, big cards"}</p>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-6 grid gap-4 md:grid-cols-2">
+              <div className="glow-card rounded-lg border border-line bg-surface p-6">
+                <b className="text-small">Card glow</b>
+                <p className="mt-1 text-small text-ink-2">Move the mouse over this card. A cyan light follows it along the border.</p>
+                <p className="mt-3">
+                  <Code>.glow-card (needs the pointer script in motion/effects.ts)</Code>
+                </p>
+              </div>
+              <div className="glow-spot relative overflow-hidden rounded-lg bg-brand p-6 text-white">
+                <b className="relative text-small">Spot glow on navy</b>
+                <p className="relative mt-1 text-small text-white/75">A soft cyan light under the mouse on navy blocks.</p>
+                <p className="relative mt-3 font-mono text-[12px] text-white/50">.glow-spot</p>
+              </div>
+            </div>
+            <div className="mt-6 rounded-lg border border-line bg-surface p-6">
+              <b className="text-small">Section line</b>
+              <div className="-mx-6 mt-6">
+                <SectionDivider />
+              </div>
+              <p className="mt-6">
+                <Code>{"<SectionDivider />"} · .section-line</Code>
+              </p>
+            </div>
+          </Section>
+
+          <Section id="buttons" title="Buttons" intro="Fully round. Hover changes colour and adds the cyan glow. Buttons never move on hover. One primary button per view.">
+            <div className="grid gap-6">
+              <div className="flex flex-wrap items-center gap-3">
+                <ButtonLink href="#buttons">
+                  Primary <Arrow />
+                </ButtonLink>
+                <Button variant="secondary">Secondary</Button>
+                <Button variant="ghost">Ghost</Button>
+                <span className="rounded-lg bg-brand p-3">
+                  <Button variant="inverse">Inverse on navy</Button>
+                </span>
+              </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <Button size="sm">Small</Button>
+                <Button>Medium</Button>
+                <Button size="lg">Large</Button>
+                <button type="button" className="cta-glow h-11 rounded-full bg-accent px-5 text-small font-semibold text-white">
+                  Accent (forms)
+                </button>
+              </div>
+              <div className="flex flex-wrap items-center gap-6 rounded-lg bg-brand-deep p-6">
+                <button type="button" className="cta-glow inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 font-semibold text-brand-deep transition-colors hover:bg-accent hover:text-white">
+                  Check my growth <Arrow />
+                </button>
+                <span className="text-small text-white/70">On navy: white button, turns Electric Blue on hover.</span>
+              </div>
+              <LoadingButtonDemo />
+              <p>
+                <Code>{"<Button variant=\"primary|secondary|ghost|inverse\" size=\"sm|md|lg\" loading />"} · .cta-glow</Code>
+              </p>
+            </div>
+          </Section>
+
+          <Section id="fields" title="Fields" intro="Round fields. Focus shows as a soft blue ring on the field's wrapper, never a square browser outline.">
+            <div className="grid gap-8 lg:grid-cols-2">
+              <div className="grid content-start gap-4">
+                <Input id="sg-name" label="Your name" placeholder="Jane Doe" />
+                <Input id="sg-err" label="Email" defaultValue="jane@" error="Add a full email address, like jane@company.com" />
+              </div>
+              <div className="grid content-start gap-6">
+                <div>
+                  <p className="text-small font-semibold">Field + button (footer)</p>
+                  <div className="mt-2.5 flex items-center gap-1.5 rounded-full border border-line bg-surface p-1 pl-4 transition-[border-color,box-shadow] focus-within:border-accent focus-within:shadow-[0_0_0_3px_rgb(0_153_255_/_0.18)]">
+                    <label htmlFor="sg-site" className="sr-only">
+                      Website
+                    </label>
+                    <input id="sg-site" placeholder="Your website" className="h-10 min-w-0 flex-1 bg-transparent text-small placeholder:text-ink-3 focus:outline-none" />
+                    <button type="button" className="cta-glow h-10 shrink-0 rounded-full bg-accent px-4 text-small font-semibold text-white">
+                      Check
+                    </button>
+                  </div>
+                </div>
+                <div className="rounded-lg bg-brand-deep p-5">
+                  <p className="text-small font-semibold text-white">Dark glass (hero)</p>
+                  <div className="mt-3 overflow-hidden rounded-[20px] border border-white/15 bg-white/[0.06] shadow-[0_0_0_1px_rgb(0_229_255/0.08),0_30px_80px_-30px_rgb(0_153_255/0.5)] backdrop-blur-md">
+                    <label htmlFor="sg-dark" className="sr-only">
+                      Website
+                    </label>
+                    <input id="sg-dark" placeholder="Add your website..." className="field-dark h-14 w-full bg-transparent px-4 text-white placeholder:text-white/55 focus:outline-none" />
+                    <div className="flex items-center justify-between border-t border-white/10 p-2">
+                      <span className="grid size-9 place-items-center rounded-full border border-white/20 text-white/70">
+                        <Plus className="size-4" />
+                      </span>
+                      <span className="cta-glow inline-flex h-10 items-center gap-2 rounded-full bg-white px-4 text-small font-semibold text-brand-deep">
+                        Check my growth <Arrow />
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="mt-8">
+              <FormDemo />
+            </div>
+          </Section>
+
+          <Section id="surfaces" title="Surfaces" intro="White cards on Ice White, navy bands for moments that matter, paper for anything 'printed' like letters.">
+            <div className="grid gap-4 md:grid-cols-3">
+              <div className="rounded-lg border border-line bg-surface p-6">
+                <b className="text-small">Card</b>
+                <p className="mt-1 text-small text-ink-2">surface, 1 px line border, radius lg. The default box.</p>
+              </div>
+              <div className="panel p-6">
+                <b className="text-small">Panel</b>
+                <p className="mt-1 text-small text-ink-2">radius xl + sh-lg. Hero cards, big media, the report.</p>
+              </div>
+              <div className="paper rounded-lg border border-line p-6 shadow-md">
+                <b className="text-small">Paper</b>
+                <p className="mt-1 text-small text-ink-2">Warm white with a faint texture. Letters, notes, the included list.</p>
+              </div>
+            </div>
+            <div className="on-dark mt-4 rounded-xl bg-brand px-6 py-10 text-white sm:px-10">
+              <p className="font-display text-h3 font-semibold">
+                <T>{"Navy band with {{an accent.}}"}</T>
+              </p>
+              <p className="mt-2 max-w-lg text-small text-white/75">
+                Used for the hero, call-to-action bands and the AI edge block. Add <span className="font-mono text-[12px]">.on-dark</span> so accent words switch to the
+                brighter blue to cyan.
+              </p>
+            </div>
+          </Section>
+
+          <Section id="labels" title="Labels & lists" intro="Labels are plain text, never coloured pills. Lists use hairlines and simple ticks.">
+            <div className="grid gap-6 md:grid-cols-2">
+              <div className="grid content-start gap-4 rounded-lg border border-line bg-surface p-6">
+                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-3">Stage 01 · Mono kicker</p>
+                <Label kind="meta">Meta label (hairline)</Label>
+                <Label kind="status">Status label (dot)</Label>
+                <InlineList items={["Website design", "Local SEO", "Ads"]} />
+              </div>
+              <ul className="grid content-start gap-3.5 rounded-lg border border-line bg-surface p-6">
+                {["SEO built in, on every page", "Mobile-first design", "30 days of free fixes after launch"].map((t) => (
+                  <li key={t} className="flex items-center gap-3 border-b border-dashed border-line pb-3.5 text-body last:border-0 last:pb-0">
+                    <span className="grid size-6 shrink-0 place-items-center rounded-full border border-brand">
+                      <Check className="size-3.5 text-brand" weight="bold" />
+                    </span>
                     {t}
                   </li>
                 ))}
               </ul>
             </div>
-          </div>
-        </div>
-        <ul className="mt-6 grid max-w-3xl gap-2">
-          <Rule ok>Phosphor Light, 18–20 px, ink colour, always beside a word: contact details, list rows, buttons (arrow).</Rule>
-          <Rule ok>Show services with real mini UI (a phone with a call button, a ranking list, an email) instead of icons.</Rule>
-          <Rule>Icons in tinted circles or boxes, icon grids for features, emoji, 3D icons.</Rule>
-        </ul>
-      </Block>
+          </Section>
 
-      {/* ---------------- Illustration ---------------- */}
-      <Block id="illustration" title="Illustration" quiet="Show how it works, drawn as a flow.">
-        <Reveal>
-          <FlowDiagram
-            label="A customer searches on Google, finds your website, calls or fills the form, gets an instant follow-up, and books a job."
-            height={380}
-            nodes={[
-              { id: "g", kind: "doc", x: 110, y: 110, tag: "Google", caption: "Search" },
-              { id: "m", kind: "doc", x: 110, y: 270, tag: "Maps", caption: "Maps" },
-              { id: "w", kind: "box", x: 380, y: 190, title: "Your website", sub: "fast + clear" },
-              { id: "c", kind: "box", x: 600, y: 190, w: 150, title: "Call or form", sub: "24/7" },
-              { id: "a", kind: "key", x: 780, y: 190, w: 120, title: "Follow-up", sub: "in 1 min" },
-              { id: "b", kind: "result", x: 925, y: 190, w: 100, tag: "Booked", caption: "New customer" },
-            ]}
-            edges={[
-              { from: "g", to: "w" },
-              { from: "m", to: "w" },
-              { from: "w", to: "c" },
-              { from: "c", to: "a" },
-              { from: "a", to: "b" },
-            ]}
-          />
-        </Reveal>
-        <div className="mt-8 grid gap-6 md:grid-cols-2">
-          <ul className="grid gap-2">
-            <Rule ok>Dotted canvas, white rounded nodes (radius md), 2 px hairline connectors.</Rule>
-            <Rule ok>Exactly one dark “key step” node: the thing we do for them.</Rule>
-            <Rule ok>Signal dots travel the lines slowly; they stop for reduced motion.</Rule>
-            <Rule ok>Real words from the business world: Google, Maps, call, booked.</Rule>
-          </ul>
-          <ul className="grid gap-2">
-            <Rule>3D blobs, glowing gradients, robots, brains, floating people.</Rule>
-            <Rule>Fake dashboards full of invented numbers.</Rule>
-            <Rule>More than 7 nodes in one diagram.</Rule>
-          </ul>
-        </div>
-      </Block>
+          <Section id="icons" title="Icons" intro="Phosphor icons, inline with text, in ink-3 or the text colour. Never inside tinted circles. Brand marks come from Simple Icons.">
+            <div className="flex flex-wrap items-center gap-8 rounded-lg border border-line bg-surface p-6 text-small text-ink-2">
+              <span className="flex items-center gap-2.5">
+                <MapPin className="size-4 text-ink-3" /> Toronto, Canada
+              </span>
+              <span className="flex items-center gap-2.5">
+                <Phone className="size-4 text-ink-3" /> +1 (647) 939-0530
+              </span>
+              <span className="flex items-center gap-2.5">
+                <EnvelopeSimple className="size-4 text-ink-3" /> Email
+              </span>
+              <span className="grid size-8 place-items-center rounded-full border border-line">
+                <ArrowUp className="size-4" />
+              </span>
+            </div>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {social
+                .filter((s) => s.id !== "whatsapp" && s.id !== "email")
+                .map((s) => (
+                  <li key={s.id}>
+                    <a href={s.href} aria-label={s.label} {...extProps(s.href)} className="grid size-11 place-items-center rounded-full border border-line bg-surface/70 text-ink transition-colors hover:border-accent hover:text-accent-text">
+                      <SocialIcon id={s.id} className="size-5" />
+                    </a>
+                  </li>
+                ))}
+            </ul>
+            <p className="mt-3">
+              <Code>@phosphor-icons/react (dist/ssr in server components) · simple-icons for tool logos</Code>
+            </p>
+          </Section>
 
-      {/* ---------------- Photos ---------------- */}
-      <Block id="photos" title="Photos" quiet="Real people, real work.">
-        <div className="grid gap-4 md:grid-cols-3">
-          <PhotoFrame src="/images/amit-workspace.jpg" alt="Amit Parmar at his desk in Toronto" ratio="4/3" />
-          <PhotoFrame alt="Local business owner at their counter" assetId="P2" ratio="4/3" />
-          <PhotoFrame alt="Phone showing a client website" assetId="P4" ratio="4/3" />
-        </div>
-        <div className="mt-8 grid gap-6 md:grid-cols-2">
-          <ul className="grid gap-2">
-            <Rule ok>Natural light, real places, people mid-task. Slight imperfection is good.</Rule>
-            <Rule ok>Our own work: real screenshots of sites we built, in a simple device frame.</Rule>
-            <Rule ok>No filters, no colour overlays; the frame (radius xl, hairline) does the styling.</Rule>
-          </ul>
-          <ul className="grid gap-2">
-            <Rule>Stock handshakes, posed teams pointing at laptops, glossy “AI” art.</Rule>
-            <Rule>Faces that look generated (waxy skin, odd hands, garbled text).</Rule>
-          </ul>
-        </div>
-        <p className="mt-6 text-small text-ink-2">Every image needed is listed with a ready prompt in <b className="text-ink">docs/ASSETS.md</b>.</p>
-      </Block>
-
-      {/* ---------------- Motion ---------------- */}
-      <Block id="motion" title="Motion" quiet="Helpful, quick, optional.">
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[600px] text-left text-small">
-            <thead className="text-ink-3">
-              <tr>
-                <th className="pb-3 font-medium">What</th>
-                <th className="pb-3 font-medium">Duration</th>
-                <th className="pb-3 font-medium">Notes</th>
-              </tr>
-            </thead>
-            <tbody className="text-ink-2">
-              {[
-                ["Hover, colour, press", "150 ms", "Ease-out. Buttons scale to 98% on press."],
-                ["Menus, toggles, accordions", "250 ms", "Height + fade. Esc closes."],
-                ["Reveal on scroll", "500 ms", "16 px rise + fade, once. Stagger 60 ms in lists."],
-                ["Work strip", "60–80 s loop", "Pauses on hover and focus."],
-                ["Diagram signal dots", "2.6 s loop", "Slow; never more than one moving thing per screen."],
-                ["Reduced motion", "0", "All loops stop, reveals show instantly."],
-              ].map((r) => (
-                <tr key={r[0]} className="border-t border-line">
-                  {r.map((c, i) => (
-                    <td key={i} className={`py-3 pr-4 ${i === 0 ? "font-medium text-ink" : ""}`}>
-                      {c}
-                    </td>
-                  ))}
-                </tr>
+          <Section id="motion" title="Motion" intro="Calm and quick. Things rise, draw and glow into place once; nothing loops for attention. Everything turns off with reduced motion.">
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {tokens.motion.css.map((m) => (
+                <div key={m.name} className="rounded-lg border border-line bg-surface p-5">
+                  <b className="text-small">--{m.name}</b>
+                  <p className="mt-1 break-all font-mono text-[12px] text-accent-text">{m.value}</p>
+                  <p className="mt-1 text-tiny text-ink-2">{m.note || "the house easing curve"}</p>
+                </div>
               ))}
-            </tbody>
-          </table>
-        </div>
-      </Block>
+            </div>
+            <ul className="mt-6 divide-y divide-line border-y border-line">
+              {effects.map(([name, code, body]) => (
+                <li key={name} className="grid gap-1 py-4 md:grid-cols-[180px_200px_1fr] md:gap-6">
+                  <b className="text-small">{name}</b>
+                  <Code>{code}</Code>
+                  <span className="text-small text-ink-2">{body}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 text-small text-ink-2">
+              Timings for site-wide effects live in <Code>src/components/motion/config.ts</Code>:{" "}
+              {Object.entries(tokens.motion.settings)
+                .map(([k, v]) => `${k} ${v}`)
+                .join(" · ")}
+              .
+            </p>
+          </Section>
 
-      {/* ---------------- Voice ---------------- */}
-      <Block id="voice" title="Voice" quiet="Talk like a helpful local expert.">
-        <div className="grid gap-6 md:grid-cols-2">
-          <ul className="grid gap-2">
-            <Rule ok>Short sentences. Outcome first: calls, bookings, reviews.</Rule>
-            <Rule ok>“We” for the agency, “you” for the owner. Canadian spelling.</Rule>
-            <Rule ok>Only real numbers, with a source. Until then: placeholder.</Rule>
-          </ul>
-          <ul className="grid gap-2">
-            <Rule>Hype: “revolutionary”, “unleash”, “supercharge”, “cutting-edge AI”.</Rule>
-            <Rule>Invented reviews, logos or results.</Rule>
-          </ul>
+          <Section id="voice" title="Words" intro="How the brand talks. Short, warm, specific.">
+            <div className="grid gap-4 md:grid-cols-2">
+              <div className="rounded-lg border border-line bg-surface p-6">
+                <b className="text-small text-success">Say</b>
+                <ul className="mt-3 grid gap-2 text-body">
+                  {words.yes.map((w) => (
+                    <li key={w}>{w}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className="rounded-lg border border-line bg-surface p-6">
+                <b className="text-small text-danger">Don&apos;t</b>
+                <ul className="mt-3 grid gap-2 text-body text-ink-2">
+                  {words.no.map((w) => (
+                    <li key={w}>{w}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </Section>
+
+          <Section id="reuse" title="Use it in another product" intro="Four steps to make a new product (CRM, app, landing page) look like AI Growth Pilot.">
+            <ol className="grid gap-4 md:grid-cols-2">
+              {[
+                ["Add the tokens", "Download tokens.css and load it first. It brings the fonts, every colour, radius, shadow and the signature effects."],
+                ["Tailwind projects", "Also add tailwind-theme.css. Classes like bg-surface, text-ink-2, rounded-lg and text-h2 then work the same as on the site."],
+                ["Copy the components", "Button, Field, SectionHeading, SectionDivider and T (accent words) live in src/components/ui. They only use tokens."],
+                ["Keep the rules", "Principles above: light with a little navy, one accent phrase, buttons that never move, plain words."],
+              ].map(([t, b], i) => (
+                <li key={t} className="rounded-lg border border-line bg-surface p-6">
+                  <span className="font-mono text-[12px] text-accent-text">{String(i + 1).padStart(2, "0")}</span>
+                  <p className="mt-1 font-semibold">{t}</p>
+                  <p className="mt-1 text-small text-ink-2">{b}</p>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-6 text-small text-ink-2">
+              Single source: <Code>src/app/globals.css</Code>. After changing a token run <Code>npm run tokens</Code> (it also runs before every build) and the files above update.
+            </p>
+          </Section>
         </div>
-      </Block>
-      <div className="h-24" />
-    </>
+      </div>
+    </div>
   );
 }

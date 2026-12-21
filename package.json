@@ -4,6 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "tokens": "node scripts/export-tokens.mjs",
+    "prebuild": "node scripts/export-tokens.mjs",
     "build": "next build",
     "start": "next start",
     "preview:static": "STATIC_EXPORT=1 next build",

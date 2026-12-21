@@ -410,3 +410,14 @@ div:has(> .phone-screen.is-on > .sb-light) > .status-bar { color: #fff; }
 .wf-run { animation: wf-run 1s ease-in-out infinite; }
 @keyframes wf-run { 50% { box-shadow: 0 0 0 6px rgb(255 109 90 / 0.18); } }
 @media (prefers-reduced-motion: reduce) { .wf-flow, .wf-run { animation: none; } }
+
+/* Print (design system PDF and any page): content only, no site chrome, no animation states */
+@media print {
+  body > header, body > footer, .sg-nav, .wipe, .intro-screen { display: none !important; }
+  [data-anim], .reveal { clip-path: none !important; opacity: 1 !important; transform: none !important; animation: none !important; }
+  .text-grad { background: none !important; color: var(--accent-text) !important; -webkit-text-fill-color: var(--accent-text); }
+  .on-dark .text-grad { color: #33adff !important; -webkit-text-fill-color: #33adff; }
+  .sg-grid { display: block !important; }
+  .sg-section li, .sg-section .rounded-lg, .sg-section .rounded-md { break-inside: avoid; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

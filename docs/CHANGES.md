@@ -135,3 +135,7 @@ Two kinds: **review changes** (Omkar's feedback during the build, included) and 
 - Footer address: Toronto, Canada.
 - Meet Amit (mobile): booking card no longer covers the photo caption.
 - WhatsApp CRM shown as a live product (no Coming soon); short product page chosen by missing `blocks`.
+
+## R58 (21 Dec 2026) Design system
+- /styleguide rebuilt as the full design system (principles, logo, colour, type, radius, layout, shadows + glows, buttons, fields, surfaces, labels, icons, motion, words, reuse steps).
+- Tokens pack generated from globals.css: tokens.css, tailwind-theme.css, tokens.json; PDF copy. Print styles added.

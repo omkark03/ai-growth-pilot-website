@@ -38,3 +38,4 @@ Not included: new pages/features/tools, content writing, SEO work, third-party i
 | Our numbers (KPIs + About stats) | src/content/stats.ts |
 | Phone sample images | public/images/samples/ (paths in src/content/home-samples.ts) |
 | Service "AI edge" points | `aiEdge` in each src/content/services/<slug>.ts |
+| Design system page + files | /styleguide, scripts/export-tokens.mjs, public/design-system/ (see docs/DESIGN-SYSTEM.md) |

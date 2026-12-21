@@ -1,0 +1,296 @@
+{
+  "name": "AI Growth Pilot design system",
+  "source": "src/app/globals.css",
+  "fonts": {
+    "display": {
+      "family": "Syne",
+      "use": "Headings, big numbers, footer wordmark",
+      "weights": [
+        500,
+        600,
+        700
+      ],
+      "google": "https://fonts.google.com/specimen/Syne"
+    },
+    "body": {
+      "family": "Inter",
+      "use": "Body text, UI, buttons, fields",
+      "weights": [
+        400,
+        500,
+        600
+      ],
+      "google": "https://fonts.google.com/specimen/Inter"
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "use": "Small uppercase labels, step numbers, codes",
+      "weights": [
+        400,
+        600
+      ],
+      "google": "https://fonts.google.com/specimen/JetBrains+Mono"
+    },
+    "signature": {
+      "family": "Mrs Saint Delafield",
+      "use": "Hand signature only (one place)",
+      "weights": [
+        400
+      ],
+      "google": "https://fonts.google.com/specimen/Mrs+Saint+Delafield"
+    }
+  },
+  "colors": [
+    {
+      "name": "bg",
+      "value": "#f5f8fa",
+      "note": "Ice White: page background"
+    },
+    {
+      "name": "bg-alt",
+      "value": "#eaf0f5",
+      "note": "alternate band, inset wells"
+    },
+    {
+      "name": "surface",
+      "value": "#ffffff",
+      "note": "cards, panels, inputs"
+    },
+    {
+      "name": "ink",
+      "value": "#0a1a2c",
+      "note": "Deep Navy: headings, main text"
+    },
+    {
+      "name": "ink-2",
+      "value": "#44576c",
+      "note": "body copy, secondary text"
+    },
+    {
+      "name": "ink-3",
+      "value": "#5a6d82",
+      "note": "Slate Blue, darkened to pass 4.5:1 for small text"
+    },
+    {
+      "name": "line",
+      "value": "#dce4ec",
+      "note": "Ice Grey: borders, dividers"
+    },
+    {
+      "name": "brand",
+      "value": "#0a1a2c",
+      "note": "Deep Navy: primary buttons, dark panels"
+    },
+    {
+      "name": "brand-ink",
+      "value": "#ffffff",
+      "note": "text on brand"
+    },
+    {
+      "name": "brand-deep",
+      "value": "#061423",
+      "note": "Midnight Navy: hover on brand, darkest panels"
+    },
+    {
+      "name": "accent",
+      "value": "#0099ff",
+      "note": "Electric Blue: highlight buttons, shapes (never small text)"
+    },
+    {
+      "name": "accent-text",
+      "value": "#006fbf",
+      "note": "blue safe for small text on light"
+    },
+    {
+      "name": "tint",
+      "value": "#e0f1ff",
+      "note": "soft blue highlight background"
+    },
+    {
+      "name": "signal",
+      "value": "#00b8e6",
+      "note": "live dots in flow diagrams (cyan, readable on light)"
+    },
+    {
+      "name": "cyan",
+      "value": "#00ffff",
+      "note": "Electric Cyan: glows, lines and accents on navy (never text on light)"
+    },
+    {
+      "name": "success",
+      "value": "#1f7a4d",
+      "note": ""
+    },
+    {
+      "name": "danger",
+      "value": "#b42318",
+      "note": ""
+    },
+    {
+      "name": "focus",
+      "value": "#006fbf",
+      "note": ""
+    }
+  ],
+  "gradients": [
+    {
+      "name": "grad-accent",
+      "value": "linear-gradient(100deg, #0099ff 0%, #0062c4 55%, #00a9d4 100%)",
+      "note": ""
+    },
+    {
+      "name": "grad-accent-dark",
+      "value": "linear-gradient(100deg, #33adff 0%, #00e5ff 100%)",
+      "note": ""
+    }
+  ],
+  "radius": [
+    {
+      "name": "r-xs",
+      "value": "6px",
+      "note": "tiny tags, bars"
+    },
+    {
+      "name": "r-sm",
+      "value": "10px",
+      "note": "inputs, inset wells"
+    },
+    {
+      "name": "r-md",
+      "value": "16px",
+      "note": "small cards, diagram nodes, images in cards"
+    },
+    {
+      "name": "r-lg",
+      "value": "24px",
+      "note": "cards"
+    },
+    {
+      "name": "r-xl",
+      "value": "32px",
+      "note": "hero panels, big media"
+    },
+    {
+      "name": "r-full",
+      "value": "999px",
+      "note": "buttons, pills, badges, avatars"
+    }
+  ],
+  "shadows": [
+    {
+      "name": "sh-sm",
+      "value": "0 1px 2px rgb(27 27 26 / 0.06), 0 1px 1px rgb(27 27 26 / 0.04)",
+      "note": ""
+    },
+    {
+      "name": "sh-md",
+      "value": "0 12px 28px -16px rgb(27 27 26 / 0.22)",
+      "note": ""
+    },
+    {
+      "name": "sh-lg",
+      "value": "0 30px 60px -36px rgb(27 27 26 / 0.32)",
+      "note": ""
+    }
+  ],
+  "layout": [
+    {
+      "name": "maxw",
+      "value": "1240px",
+      "note": ""
+    },
+    {
+      "name": "gutter",
+      "value": "clamp(18px, 4vw, 40px)",
+      "note": ""
+    },
+    {
+      "name": "section",
+      "value": "clamp(36px, 4.2vw, 56px)",
+      "note": "vertical padding of a section (top and bottom), so the gap between two sections is 2x this"
+    }
+  ],
+  "motion": {
+    "css": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.22, 0.8, 0.24, 1)",
+        "note": ""
+      },
+      {
+        "name": "t-fast",
+        "value": "150ms",
+        "note": "hover, colour"
+      },
+      {
+        "name": "t-base",
+        "value": "250ms",
+        "note": "menus, toggles"
+      },
+      {
+        "name": "t-slow",
+        "value": "500ms",
+        "note": "reveals"
+      }
+    ],
+    "settings": {
+      "wipeCover": 420,
+      "wipeReveal": 520,
+      "introMs": 1100,
+      "lerp": 0.09,
+      "anchorOffset": 96,
+      "marqueeBoost": 4,
+      "countMs": 1400
+    }
+  },
+  "type": [
+    {
+      "name": "display",
+      "size": "clamp(2.75rem, 6vw, 5rem)",
+      "lineHeight": "1.02",
+      "letterSpacing": "-0.04em"
+    },
+    {
+      "name": "h1",
+      "size": "clamp(2.4rem, 5vw, 4.25rem)",
+      "lineHeight": "1.04",
+      "letterSpacing": "-0.035em"
+    },
+    {
+      "name": "h2",
+      "size": "clamp(2rem, 4.2vw, 3.5rem)",
+      "lineHeight": "1.06",
+      "letterSpacing": "-0.035em"
+    },
+    {
+      "name": "h3",
+      "size": "1.375rem",
+      "lineHeight": "1.25",
+      "letterSpacing": "-0.02em"
+    },
+    {
+      "name": "lead",
+      "size": "1.125rem",
+      "lineHeight": "1.65",
+      "letterSpacing": ""
+    },
+    {
+      "name": "body",
+      "size": "1rem",
+      "lineHeight": "1.65",
+      "letterSpacing": ""
+    },
+    {
+      "name": "small",
+      "size": "0.875rem",
+      "lineHeight": "1.5",
+      "letterSpacing": ""
+    },
+    {
+      "name": "tiny",
+      "size": "0.8125rem",
+      "lineHeight": "1.4",
+      "letterSpacing": ""
+    }
+  ]
+}
