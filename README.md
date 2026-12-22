@@ -5,7 +5,7 @@ Next.js 16 (App Router) + TypeScript + Tailwind v4.
 ## Run
     npm install
     npm run dev              # http://localhost:3000
-    npm run preview:static   # static HTML preview in ./out
+    npm run build && npm start   # production preview on localhost:3000
 
 ## Where things live
 - `src/app/globals.css`: ALL colours (design tokens). Change the palette here only.

@@ -7,16 +7,16 @@ import { Button } from "@/components/ui/Button";
 import { contact, routes, extProps } from "@/content/links";
 import { T } from "@/components/ui/T";
 import { Arrow } from "@/components/ui/Arrow";
+import { HONEYPOT, readContact, validateContact, type ContactErrors } from "@/lib/contact-form";
 
-type Field = "name" | "email" | "mobile" | "service" | "message";
-type Errors = Partial<Record<Field, string>>;
 const f = c.form;
 
-/** Enquiry form. TODO(phase 1): send via server action + email to Amit and auto-reply (Resend). */
+/** Enquiry form. Posts to /api/contact, which emails the lead to Amit and sends an auto-reply. */
 export function ContactForm() {
   const [email, setEmail] = useState("");
-  const [errors, setErrors] = useState<Errors>({});
+  const [errors, setErrors] = useState<ContactErrors>({});
   const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
+  const [sendError, setSendError] = useState("");
   const thanks = useRef<HTMLDivElement>(null);
 
   // Focus the thank-you message so screen readers announce it and it scrolls into view
@@ -30,23 +30,33 @@ export function ContactForm() {
     if (e) setEmail(e.slice(0, 120));
   }, []);
 
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const d = new FormData(e.currentTarget);
-    const v = (k: Field) => String(d.get(k) || "").trim();
-    const next: Errors = {};
-    if (!v("name")) next.name = f.errors.name;
-    if (!/^\S+@\S+\.\S+$/.test(v("email"))) next.email = f.errors.email;
-    if (v("mobile").replace(/\D/g, "").length < 7) next.mobile = f.errors.mobile;
-    if (!v("service")) next.service = f.errors.service;
-    if (v("message").length < 5) next.message = f.errors.message;
+    const form = e.currentTarget;
+    const d = new FormData(form);
+    const data = readContact((k) => d.get(k));
+    const next = validateContact(data);
     setErrors(next);
+    setSendError("");
     if (Object.keys(next).length) {
-      e.currentTarget.querySelector<HTMLElement>("[aria-invalid=true]")?.focus();
+      requestAnimationFrame(() => form.querySelector<HTMLElement>("[aria-invalid=true]")?.focus());
       return;
     }
     setState("sending");
-    setTimeout(() => setState("sent"), 900);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...data, [HONEYPOT]: d.get(HONEYPOT) ?? "" }),
+      });
+      const out = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; errors?: ContactErrors };
+      if (out.ok) return setState("sent");
+      if (out.errors) setErrors(out.errors);
+      setSendError(out.error === "rate_limited" ? f.rateLimited : f.sendError);
+    } catch {
+      setSendError(f.sendError);
+    }
+    setState("idle");
   }
 
   if (state === "sent") {
@@ -81,14 +91,28 @@ export function ContactForm() {
   }
 
   return (
-    <form noValidate onSubmit={onSubmit} className="grid content-start gap-4 rounded-xl border border-line bg-surface p-5 shadow-md sm:grid-cols-2 sm:p-7">
+    <form noValidate onSubmit={onSubmit} className="relative grid content-start gap-4 rounded-xl border border-line bg-surface p-5 shadow-md sm:grid-cols-2 sm:p-7">
       <Input id="c-name" name="name" label={f.name} autoComplete="name" maxLength={80} error={errors.name} />
       <Input id="c-email" name="email" type="email" label={f.email} autoComplete="email" maxLength={120} value={email} onChange={(e) => setEmail(e.target.value)} error={errors.email} />
       <Input id="c-mobile" name="mobile" type="tel" label={f.mobile} autoComplete="tel" inputMode="tel" maxLength={30} error={errors.mobile} />
       <Select id="c-service" name="service" label={f.service} placeholder={f.servicePlaceholder} options={f.services} defaultValue="" error={errors.service} />
+      {/* Spam trap: hidden from people and screen readers, bots fill it in */}
+      <div aria-hidden className="absolute -left-[9999px] size-px overflow-hidden">
+        <label htmlFor="c-hp">Company website</label>
+        <input id="c-hp" name={HONEYPOT} type="text" tabIndex={-1} autoComplete="off" />
+      </div>
       <div className="sm:col-span-2">
         <Textarea id="c-msg" name="message" label={f.message} maxLength={2000} placeholder={f.messagePlaceholder} error={errors.message} />
       </div>
+      {sendError && (
+        <p role="alert" className="rounded-md border border-danger/30 bg-danger/5 px-4 py-3 text-small text-danger sm:col-span-2">
+          {sendError}{" "}
+          <a href={`mailto:${contact.email}`} className="font-semibold underline underline-offset-2">
+            {contact.email}
+          </a>
+          .
+        </p>
+      )}
       <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
         <Button type="submit" size="lg" loading={state === "sending"}>
           {f.submit}

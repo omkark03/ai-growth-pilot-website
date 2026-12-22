@@ -139,3 +139,10 @@ Two kinds: **review changes** (Omkar's feedback during the build, included) and 
 ## R58 (21 Dec 2026) Design system
 - /styleguide rebuilt as the full design system (principles, logo, colour, type, radius, layout, shadows + glows, buttons, fields, surfaces, labels, icons, motion, words, reuse steps).
 - Tokens pack generated from globals.css: tokens.css, tailwind-theme.css, tokens.json; PDF copy. Print styles added.
+
+## R59 (22 Dec 2026) Contact form sends email
+- Contact form now posts to `/api/contact` (server route). It checks the fields again on the server, emails the lead to Amit (Reply goes to the customer) and sends the customer an auto-reply.
+- Uses Resend with the env vars already in Amit's Vercel: `RESEND_API_KEY`, `AUDIT_TO_EMAIL` (inbox for leads), `AUDIT_FROM_EMAIL` (sender). If they are missing, the form shows "didn't go through, email us at support@..." and nothing breaks.
+- Spam: hidden trap field (bots get a fake success) + max 5 sends per visitor per 10 minutes.
+- Form rules shared by browser and server: `src/lib/contact-form.ts`. Email text: `src/content/emails.ts`. Email layout: `src/lib/email/templates.ts`.
+- Static export mode (`STATIC_EXPORT=1`, `preview:static`) removed: the site needs its server route. Local preview = `npm run build && npm start`.

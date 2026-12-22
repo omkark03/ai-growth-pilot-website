@@ -1,8 +1,6 @@
 import type { NextConfig } from "next";
 
-// STATIC_EXPORT=1 builds a plain HTML preview (local screenshots only).
-// The real deploy (Vercel/Hostinger Node) leaves it off so headers and server features work.
-const isStatic = process.env.STATIC_EXPORT === "1";
+// Runs as a normal Next.js server on Vercel: the contact form needs /api/contact.
 const isDev = process.env.NODE_ENV === "development";
 const isPreview = process.env.VERCEL_ENV === "preview"; // staging: allow Vercel's review toolbar
 
@@ -34,9 +32,7 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  ...(isStatic
-    ? { output: "export", trailingSlash: true, images: { unoptimized: true } }
-    : { headers: async () => [{ source: "/:path*", headers: securityHeaders }] }),
+  headers: async () => [{ source: "/:path*", headers: securityHeaders }],
 };
 
 export default nextConfig;

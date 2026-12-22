@@ -23,6 +23,9 @@ export const contactPage = {
       service: "Pick the service you need",
       message: "Tell us a little about what you need",
     },
+    // Shown above the button when sending fails. The email address is added after it.
+    sendError: "Sorry, your message didn't go through. Please try again, or email us at",
+    rateLimited: "You've sent a few messages already. Please wait a few minutes, or email us at",
   },
   success: {
     label: "Message received",

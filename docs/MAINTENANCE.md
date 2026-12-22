@@ -26,7 +26,8 @@ Not included: new pages/features/tools, content writing, SEO work, third-party i
 | Home page text | `src/content/home.ts` |
 | 3D hero eagle (pose, flap, size) | `POSE` in `src/components/hero3d/scene.ts`; model `public/models/eagle.glb` (rebuild with Blender script agp-website-assets/eagle-3d/model_eagle.py); trail in `eagle.ts` |
 | About page | `src/content/about.ts` |
-| Contact page (form options, ways to reach us) | `src/content/contact.ts` |
+| Contact page (form options, ways to reach us, error messages) | `src/content/contact.ts` |
+| Contact form emails (lead email to Amit, auto-reply text) | `src/content/emails.ts`; layout in `src/lib/email/templates.ts`; inbox + sender = Vercel env vars `AUDIT_TO_EMAIL`, `AUDIT_FROM_EMAIL`, key `RESEND_API_KEY` |
 | Chat widget text | `src/content/chat.ts` |
 | Privacy, Terms, Cookies, Accessibility text | `src/content/legal.ts` |
 | Colours, radius, fonts | `src/app/globals.css` (tokens), `src/app/layout.tsx` (fonts) |
